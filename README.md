@@ -69,7 +69,7 @@ taken from the Flyspeck repository (commit `32948714`, MIT licence, see
 
 The text compiles with `pdflatex` (run twice in `AnalyticArguments/`).  The certificates were
 produced and checked on a Linux server with at most 16 cores and 30 GB of memory; each folder's
-README gives the commands.  Checking alone takes about a day of CPU time for (C1) (546 files,
-parallel), about 1.5 hours on 16 cores for the generation in (C2), and a few hours for (C3).
+README gives the commands.  Checking alone takes about 53 CPU hours for (C1) (about 6 hours on
+16 cores), about 1.5 hours on 16 cores for the generation in (C2), and a few hours for (C3).
 The C programs need only a C compiler and `libm`; the Python checkers need Python 3 and its
 standard library.

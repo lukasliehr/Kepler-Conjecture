@@ -37,7 +37,8 @@
   Computation `cluster`, Section 5 of the text): matching coefficients of the four cell
   inequalities and the combination inequality of each record, and coverage of the configuration
   space by the record boxes (2240 elementary cells).  Output: `prep/ox3q1h_output.txt`.
-* `check_all_v6.sh`: re-checks every certificate file with the final checker.
+* `check_all.sh`, `finish.sh`: run `nlcheck check` on all certificate files in parallel, and pack
+  the certificates, logs and results.
 
 ## The sharp inequalities (`sharp/`)
 Five inequalities are sharp: they hold with equality at a point.  They are not part of the
@@ -65,10 +66,12 @@ Section 10 of the text) and 6 ordinary cases.  All 11 are proved and checked (`s
 
 ## Status
 Done.  All 23,237 cases and the 11 sharp cases are verified, and `nlcheck check` accepts all 546
-certificate files with no failures (`results/`).  A final re-check of all 546 files with the binary
-built from the present `src/nlcheck.c` (which differs from the one that produced them only in the
-parsing of `corner` flags, see above) is reported in `results/check_output.txt`.  The search examined 1.46e9 boxes in about
-171 CPU hours, counting discarded first attempts.  Most early certificates use the plain
+certificate files with no failures (`results/`).  `results/check_output.txt` is the output of a
+final re-check of all 546 files with the binary built from the present `src/nlcheck.c` (which
+differs from the one that produced them only in the parsing of `corner` flags, see above): it
+accepts all 23,237 problems, with the same box counts as the first check.  Checking visits 1.01e9
+boxes and takes about 53 CPU hours (about 6 hours on 16 cores).  The search examined 1.46e9 boxes
+in about 171 CPU hours, counting discarded first attempts.  Most early certificates use the plain
 evaluation (header `C`); those produced after the improvements of the prover use the centred
 mode (header `CF`).
 
