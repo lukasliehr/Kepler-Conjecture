@@ -1,0 +1,549 @@
+%======================================================================
+\section{Local fans and the main estimate for faces}\label{sec:local}
+%======================================================================
+
+\subsection{Local fans}
+
+Let $k\ge3$.  A \emph{polygon} is a cyclically indexed tuple $\v=(\v_i)_{i\in\Z/k}$ of points of
+$\BB$ with $\abs{\v_i-\v_j}\ge2$ for $i\ne j$.  The pairs $\{i,i+1\}$ are its \emph{edges}, the
+other pairs $\{i,j\}$, $i\ne j$, its \emph{diagonals}.  It is a \emph{nonreflexive local fan} if
+the radial projections $\hat\v_i=\v_i/\abs{\v_i}$ are the vertices, in counterclockwise order, of
+a convex spherical polygon $P(\v)$ with all interior angles
+$\angle_i=\azim(\v_i,\v_{i+1},\v_{i-1})\le\pi$ (for $k=3$ we only require that no
+$\v_i$ is parallel to another).  We put
+\[
+\tau(\v)=\sum_i\rho(\abs{\v_i})\angle_i-(\pi+\solz)(k-2),\qquad
+\sol(\v)=\mathrm{area}\,P(\v)=\sum\angle_i-(k-2)\pi .
+\]
+For $k=3$ and a triple $(\v_1,\v_2,\v_3)$ we set $\tau_3(\v)=\sum_i\rho(\abs{\v_i})\dih_i-(\pi+\solz)$,
+with $\dih_i$ the dihedral angles of the simplex $\{\0,\v_1,\v_2,\v_3\}$ along $\0\v_i$; in terms
+of edge lengths this is the function
+\[
+\tau_{tri}(y_1,\dots,y_6)=\sum_{i=1}^3\rho(y_i)\dih_i(y_1,\dots,y_6)-(\pi+\solz).
+\]
+A local fan is \emph{circular} if some $\hat\v_i$ lies in the interior of the arc
+$\hat\v_j\hat\v_{j+1}$ of another edge seen from the antipode, i.e.\ the polygon is a hemisphere;
+\emph{lunar} if it is not circular and some pair $\hat\v_p,\hat\v_q$ is antipodal (the polygon is a
+lune with poles $\v_p,\v_q$); \emph{generic} otherwise.  A vertex is \emph{straight} if
+$\angle_i=\pi$.  Edges are \emph{standard} if $2\le\abs{\v_i-\v_{i+1}}\le2\hz$ and
+\emph{protracted} if $2\hz\le\abs{\v_i-\v_{i+1}}\le\sqrt8$.
+
+If $F$ is a face of $G(W)$ for a contravening $W$, its boundary cycle is a generic nonreflexive local
+fan with all interior angles $<\pi$, all edges standard, all diagonals of length $>2\hz$
+(Lemma~\ref{lem:faces}; a pair at distance $\le2\hz$ is an edge of $G$, and an edge cannot cross
+the interior of a face), and $\tau(\v)=\tau(F)$.
+
+\begin{theorem}[main estimate for faces]\label{thm:main-local}
+Let $\v$ be a nonreflexive local fan with $3\le k\le6$ vertices, all diagonals of length $\ge2\hz$.
+\begin{enumerate}
+\item If all edges are standard, then $\tau(\v)\ge d(k)$, where
+$d(3)=0$, $d(4)=0.206$, $d(5)=0.4819$, $d(6)=0.712$.
+\item If $k=5$, all edges are standard and all diagonals are $\ge\sqrt8$, then
+$\tau(\v)\ge0.616$.
+\item If $k=5$, one edge is protracted and the others standard, then $\tau(\v)\ge0.616$.
+\item If $k=4$, one edge is protracted and the others standard, and both diagonals are $\ge\sqrt8$,
+then $\tau(\v)\ge0.477$.
+\item If $k=4$, all edges are standard and both diagonals are $\ge3$, then $\tau(\v)\ge0.467$.
+\end{enumerate}
+\end{theorem}
+
+For $k=3$, part (1) is reduced below to terminal systems (Computation~\ref{comp:term3});
+the case with all three edges of length $2$ is the sharp inequality $\tau_{tri}\ge0$ on
+$[2,2\hz]^3\times\{2\}^3$ (\ID{OMKYNLT 3336871894}), with equality for the regular simplex of
+edge $2$.  The constants in (1) are slightly below the values of $\tau$ for the
+polygons whose vertices have norm $2$, whose edges have length $2$ and whose shortest diagonals have
+length $2\hz$ ($0.20612$, $0.48356$, $0.76099$).
+
+The rest of this section proves Theorem~\ref{thm:main-local}.  The configuration spaces have
+dimension up to $3k-3=15$; the proof reduces them, by minimality and deformation arguments, to
+finitely many \emph{terminal} problems of dimension at most six, which are computations.
+
+\subsection{Stable constraint systems}
+
+Let $\stab=3.01$.  A \emph{stable constraint system} (SCS) $s$ consists of $k\in\{3,4,5,6\}$, a
+$\Z/k$-torsor $I$ (a cyclically ordered index set), a number $d<0.9$, constants
+$0=a_{ii}$, $2\le a_{ij}\le b_{ij}$ ($i\ne j$, symmetric), a set $J$ of edges of $I$ with
+$[a_{ij},b_{ij}]=[\sqrt8,\stab]$ for $\{i,j\}\in J$, such that $b_{i,i+1}<4$ if $k=3$ and
+$b_{i,i+1}\le\stab$ if $k>3$, and $m(s)+k\le6$, where $m(s)$ is the number of edges with
+$a_{i,i+1}>2$ or $b_{i,i+1}>2\hz$.  (We only need \emph{basic} systems, i.e.\ with the soft
+constraints of~\cite{DSP} absent; $J$ is used for ears.)  Let
+$\BB_s$ be the set of $\v:I\to\BB$ with $a_{ij}\le\abs{\v_i-\v_j}\le b_{ij}$ for all $i,j$ which,
+if $k>3$, are nonreflexive local fans.  An \emph{ear} is the SCS with $k=3$, $d=0.11$, one edge
+$\{i,j\}\in J$ with range $[\sqrt8,\stab]$ and the other two edges standard.  Put
+\[
+d(s,\v)=d(s)+0.1\,\sigma(s)\sum_{\{i,j\}\in J}(\stab-\abs{\v_i-\v_j}),\qquad
+\tau^*(s,\v)=\begin{cases}\tau(\v)-d(s,\v),&k>3,\\ \tau_3(\v)-d(s,\v),&k=3,\end{cases}
+\]
+with $\sigma=1$ for ears and $\sigma=-1$ otherwise.
+
+\begin{lemma}\label{lem:scs-basic}
+For an SCS $s$: $\BB_s$ is compact and $\tau^*(s,\cdot)$ is continuous on it; if $k>3$ and
+$\tau^*(s,\v)<0$, the local fan $\v$ is not circular and $\sol(\v)<\pi$; and if
+$\{i,j\}$ is a diagonal with $2\le\abs{\v_i-\v_j}\le\stab$, the segment of the diagonal projects
+into the interior of $P(\v)$.
+\end{lemma}
+
+\begin{proof}
+Compactness: all defining conditions are closed; the fan conditions survive limits because two
+vertices cannot become parallel ($\abs{\v_i-\v_j}\in[2,\stab]$ excludes both $\abs{\v_i-\v_j}\le
+2\hz-2$ and $\ge4$), and an edge cannot pass through a vertex or cross another edge in the limit by
+the argument of Lemma~\ref{lem:segment-triangle} with $s=\stab$ (here the relevant rhombus bound
+is $\stab^2+(2\hz)^2<16$).  Continuity is clear.  Since $\rho\ge1$,
+$\tau(\v)\ge\sol(\v)-(k-2)\solz\ge\sol(\v)-4\solz$; if $\sol\ge\pi$ then
+$\tau\ge\pi-4\solz>0.93>d(s,\v)$, because $d(s,\v)\le d(s)+0.1(\stab-\sqrt8)<0.92$.  A circular
+fan has $\sol=2\pi$.  The last statement is the same rhombus argument.
+\end{proof}
+
+Let $\BB'_s$ be the set of minimizers of $\tau^*(s,\cdot)$ on $\BB_s$ at which the minimum is
+negative, let the \emph{index} of $\v$ be the number of edges $\{i,i+1\}$ with
+$\abs{\v_i-\v_{i+1}}=a_{i,i+1}$, and let $\MM_s\subset\BB'_s$ be the minimizers of smallest index.
+By Lemma~\ref{lem:scs-basic}, $\MM_s\ne\emptyset$ iff $\tau^*(s,\v)<0$ for some $\v\in\BB_s$.
+For sets $S,T$ of SCSs write $S\Ra T$ if either $\MM_s=\emptyset$ for all $s\in S$ or
+$\MM_t\ne\emptyset$ for some $t\in T$.  This relation is reflexive and transitive.
+Theorem~\ref{thm:main-local} says $\MM_s=\emptyset$ for the SCSs $s\in\smain$ encoding its five
+cases (Table~\ref{tab:init}, with diagonal upper bounds $4\hz^+$ for some $\hz^+>\hz$, which is
+harmless since $\abs{\v_i-\v_j}\le\abs{\v_i}+\abs{\v_j}\le4\hz$).
+
+\begin{lemma}[operations]\label{lem:operations}
+\begin{enumerate}
+\item (subdivision) If $s_1,s_2$ are obtained from $s$ by replacing $[a_{pq},b_{pq}]$ by $[a_{pq},c]$
+and $[c,b_{pq}]$, then $\{s\}\Ra\{s_1,s_2\}$.
+\item (transfer) If $I(t)=I(s)$, $d(t)\ge d(s)$, $J(t)\subset J(s)$, $[a_{ij}(s),b_{ij}(s)]\subset
+[a_{ij}(t),b_{ij}(t)]$ for all $i,j$, and $s$ is not an ear, then $\{s\}\Ra\{t\}$.  The same holds
+if $t$ is obtained from $s$ by an automorphism or a reversal of the torsor.
+\item (slice) Let $\{p,q\}$ be a diagonal of $s$ with $b_{pq}<4$, and $b_{pq}\le\stab$ if $k>4$.
+Let $s',s''$ be SCSs on the arcs $I[p,q]=\{p,p+1,\dots,q\}$ and $I[q,p]$ (with the induced cyclic
+orders) whose constraints agree with those of $s$ except on $\{p,q\}$, where they are
+$[a_{pq}(s),b_{pq}(s)]$, with $d(s)\le d(s')+d(s'')$, $J(s'),J(s'')\subset J(s)\cup\{\{p,q\}\}$,
+and $\{p,q\}\in J(s')\iff\{p,q\}\in J(s'')\iff$ $s'$ or $s''$ is an ear.  Then
+$\{s\}\Ra\{s',s''\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $\BB_s=\BB_{s_1}\cup\BB_{s_2}$; a minimizer of $s$ of smallest index lies in one of them and is
+a minimizer there; the index does not increase (the edge constants are unchanged except possibly
+$a_{pq}=c$ for a diagonal).  (2) $\BB_s\subset\BB_t$ and $\tau^*(t,\cdot)\le\tau^*(s,\cdot)$ on
+$\BB_s$, so $\tau^*(t,\cdot)$ takes a negative value.  (3) For $\v\in\MM_s$ the diagonal projects
+into $P(\v)$ (Lemma~\ref{lem:scs-basic}), so $P(\v)$ is cut into $P(\v')$ and $P(\v'')$, angles at
+$\v_p,\v_q$ add up, $\tau(\v)=\tau(\v')+\tau(\v'')$ (the term $(\pi+\solz)(k-2)$ is additive), and
+$d(s,\v)\le d(s',\v')+d(s'',\v'')$ by the conditions on $J$ and $d$.  Hence
+$\tau^*(s',\v')<0$ or $\tau^*(s'',\v'')<0$.
+\end{proof}
+
+\subsection{Deformations}
+
+The following lemmas restrict the shape of $\v\in\MM_s$.  Each is proved by exhibiting a
+continuous deformation $t\mapsto\v(t)\in\BB_s$, $\v(0)=\v$, along which $\tau^*$ decreases, or
+stays constant while the index decreases, contradicting the definition of $\MM_s$.  That a small
+deformation stays in $\BB_s$ (in particular, that the local fan conditions persist) follows from
+genericity and the strict inequalities assumed, using the explicit constructions of a fourth
+point from three points and six distances (Cayley--Menger, Lemma~\ref{lem:CM}) or from two
+points within a plane, which depend continuously on the parameters.  Throughout, $\v\in\MM_s$,
+$\ell\in I$, $\v_\ell$ is not a pole of a lunar fan, and $b_{\ell i}>4\hz$ for the diagonals at
+$\ell$ (so that diagonal upper bounds are not active).
+
+\begin{lemma}[radial contraction]\label{lem:odx}
+One of the following holds: some $\abs{\v_\ell-\v_i}=a_{\ell i}$, or $\abs{\v_\ell}=2$, or an edge
+at $\ell$ is in $J$.
+\end{lemma}
+
+\begin{proof}
+Move $\v_\ell$ to $(1-t)\v_\ell$: the angles are unchanged and $\tau^*$ decreases strictly since
+$\rho$ is increasing; no constraint becomes violated.
+\end{proof}
+
+\begin{lemma}[straight vertices]\label{lem:imj}
+If $\v_\ell$ is straight and $\v_\ell$ lies in the cone spanned by $\v_{\ell\pm1}$, then both
+edges at $\ell$ attain their lower bounds, or $\abs{\v_\ell}=2$, or an edge at $\ell$ is in $J$, or
+a diagonal at $\ell$ attains its lower bound.  If moreover one edge at $\ell$ attains its lower
+bound and $\abs{\v_\ell}=2$, then both edges at $\ell$ attain their lower bounds (or an edge is in
+$J$ or a diagonal at $\ell$ attains its lower bound).
+\end{lemma}
+
+\begin{proof}
+Rotate $\v_\ell$ in the plane of $\0,\v_{\ell-1},\v_{\ell+1}$ about $\v_{\ell+1}$ (decreasing
+$\abs{\v_\ell}$, $\tau^*$ decreases linearly) or about $\0$ (constant $\tau^*$, increasing an edge
+length, so the index drops).
+\end{proof}
+
+For the next deformations, let $p\in I$, and move $\v_p$ on the circle of points at fixed distances
+from $\0$ and $\v_{p-1}$ (``lateral motion''), the other vertices fixed.  Then $\tau^*$ depends on
+the motion only through $\tau_{tri}$ of the triangle $\{\v_{p-1},\v_p,\v_{p+1}\}$ (more generally
+of the triangles of a triangulation containing $\v_p$), and its derivative is a multiple of
+$\partial\tau_{tri}/\partial y_4$ where $y_4=\abs{\v_p-\v_{p+1}}$.  In the coordinates
+$x_i=y_i^2$, the vanishing of the first derivative and the sign of the second derivative at a
+critical point are controlled by the polynomials \ID{num1} and \ID{dnum1} of the inequality list,
+evaluated at $(\rho(y_1),\rho(y_2),\rho(y_3))$ and the squared lengths of the projected
+triangle.
+
+\begin{claim}[\ID{4828966562}, \ID{6843920790}, \ID{1834976363}, \ID{1117202051},
+\ID{4559601669}, \ID{4559601669b}, \ID{2485876245a,b}, \ID{6459846571}]\label{comp:deform}
+On the stated domains the second derivative of $\tau_{tri}$ along lateral motion is negative at
+every critical point, so lateral motion admits no interior local minimum; the interior angle at
+the moving vertex stays obtuse (resp.\ acute) in the situations where non-reflexivity has to be
+maintained; and two consecutive edges of length $2$ in $\BB$ force the opposite diagonal to be at
+most $3.915$.
+\end{claim}
+
+\begin{lemma}[lateral motions]\label{lem:482}
+Let $s$ be basic, $\v\in\MM_s$ generic, and all diagonals except possibly $\{p-1,p+1\}$ strictly
+above their lower bounds.
+\begin{enumerate}
+\item (482) If $\abs{\v_{p-1}-\v_{p+1}}\ge3$, $\angle_p<\pi$, either $\angle_p>\pi/2$ or
+$\angle_{p+1}<\pi$, the edge $\{p,p+1\}$ is standard and $2\le\abs{\v_p-\v_{p-1}}\le\stab$, then
+$\abs{\v_p-\v_{p+1}}=2$.  The same holds with $p+1$ and $p-1$ interchanged.
+\item (1834) If $k\le4$, all diagonals lie in $(\stab,4\hz]$ and all angles except
+$\angle_{p+2}$ are $<\pi$, then $\abs{\v_p-\v_{p+1}}\in\{a_{p,p+1},b_{p,p+1}\}$; likewise with
+$\angle_{p-1}$ in place of $\angle_{p+2}$.
+\item (684) If $k=4$, all diagonals lie in $(\stab,4\hz]$, all angles except $\angle_{p+2}$ are
+$<\pi$, $\arc(\v_{p-1},\v_{p+1})\le\arc(2,2,\sqrt{15.53})$ and $a_{p,p+1}<\stab$, then
+$\abs{\v_p-\v_{p+1}}<\stab$ or $\abs{\v_p-\v_{p-1}}<\stab$.  For $k=5$ with all edges but
+$\{p+2,p+3\}$ of length $2$, angles $<\pi$ at $p+2,p+3$ and diagonals in $(\stab,4\hz]$:
+$\abs{\v_{p+2}-\v_{p+3}}=a_{p+2,p+3}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In each case use lateral motion of the indicated vertex, with the base triangle formed by $\0$
+and its neighbours (for 684 with $k=5$ two successive constructions).  By
+Computation~\ref{comp:deform} the function has no interior local minimum along the motion, so a
+minimizer of smallest index has the edge at an end of its range; the angle conditions guarantee
+that the deformed polygon stays nonreflexive.
+\end{proof}
+
+\begin{lemma}\label{lem:generic}
+Let $s$ be basic and $\v\in\MM_s$.
+\begin{enumerate}
+\item $\{\0\}\cup\{\v_i\}$ is not coplanar, and at most $k-3$ vertices are straight.
+\item If $b_{ij}\le\stab$ for all edges and all diagonals lie in $(\stab,4\hz]$, then $\v$ is
+generic; if $k=4$, $\v$ is always generic.
+\item If $k>3$, all diagonals lie in $(\stab,4\hz]$, $m(s)\le1$ and $a_{ij}=2$ on all edges, then
+some edge has length $2$, and then every edge not counted in $m(s)$ has length $2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Coplanarity would make all angles $\pi$ and $\sol=2\pi$, contrary to
+Lemma~\ref{lem:scs-basic}; with $k-2$ straight vertices the remaining two would make the polygon
+planar.  (2) A pole $(p,q)$ of a lune would need $\arc(\v_p,\v_q)=\pi$, while the arcs along the
+boundary are bounded by $\arc(2,2,2\hz)$ (standard edges) or $\arc(2,2,\stab)$; for $k<6$ or
+non-opposite poles this sum is $<\pi$ (polar test), and for $k=6$ with opposite poles
+Lemma~\ref{lem:odx}, Lemma~\ref{lem:imj} and the obtuseness of the pole angle
+(\ID{1117202051}, \ID{4559601669}) contradict $\sol<\pi$.  For $k=4$,
+$\arc(2,2,2\hz)+\arc(2,2,\stab)<\pi$.  (3) If all edges were longer than $2$, then by
+Lemma~\ref{lem:odx} all $\abs{\v_i}=2$, all angles at vertices away from the nonstandard edge are
+obtuse (\ID{1117202051}), hence straight by Lemma~\ref{lem:482}(1), giving $k-2$ straight
+vertices, contrary to (1).  Propagation from an edge of length $2$ to its neighbours along
+standard edges follows from Lemmas~\ref{lem:imj} and~\ref{lem:482}(1).
+\end{proof}
+
+\subsection{Reduction to terminal systems}
+
+We name SCSs by $k$, a letter (I initial, M intermediate, T terminal) and a number.  Ranges:
+std $=[2,2\hz]$, pro $=[2\hz,\sqrt8]$, pro$^+=[2\hz,\stab]$, pro$_8=[\sqrt8,\stab]$; $r^+$ means
+$[r,4\hz^+]$.  For an SCS $s$ and a diagonal $\{i,j\}$ with $a_{ij}\le\stab$, $D(s,\{i,j\})$ is $s$
+with $b_{ij}$ replaced by $\stab$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llllll}
+\toprule
+name&$k$&$d$&diagonals&edges&distinguished edge\\
+\midrule
+6I1&6&0.712&$2\hz^+$&std&--\\
+5I1&5&0.4819&$2\hz^+$&std&--\\
+5I2&5&0.616&$\sqrt8^+$&std&--\\
+5I3&5&0.616&$2\hz^+$&std&pro\\
+4I1&4&0.206&$2\hz^+$&std&--\\
+4I2&4&0.467&$3^+$&std&--\\
+4I3&4&0.477&$\sqrt8^+$&std&pro\\
+3I1&3&0&--&std&--\\
+\midrule
+6T1&6&0.712&$\stab^+$&$2$&--\\
+5T1&5&0.616&$\stab^+$&$2$&--\\
+4T1&4&0.467&$3^+$&$2$&--\\
+4T2&4&0.467&$3$&std&--\\
+4T3&4&0.513&$\stab^+$&$2$&$\stab$\\
+4T4&4&0.477&$\sqrt8^+$; pro$_8$&std&pro\\
+4T5&4&0.513&$\stab$; $\stab^+$&std&pro$^+$\\
+3T1&3&0.11&--&std&pro$_8$\\
+3T2&3&0&--&$2$&--\\
+3T3&3&0.476&--&pro$^+$&--\\
+3T4&3&0.2759&--&pro$^+$&std\\
+3T5&3&0.103&--&std&pro\\
+3T6&3&0.4348&--&pro$_8$&std\\
+3T7&3&0.2565&--&$2$&$\stab$;\ $[\stab,3.62]$\\
+\midrule
+6M1&6&0.712&$2\hz^+$&std&--\\
+5M1&5&0.616&$2\hz^+$&std&pro$^+$\\
+5M2&5&0.616&$\stab^+$&std&$[2,\stab]$\\
+4M2&4&0.3789&$2\hz^+$&std&pro$^+$\\
+4M3&4&0.513&$\sqrt8^+$&std&pro$_8$\\
+4M4, 4M5&4&0.513&$2\hz^+$&2 std, 2 pro$^+$ (adjacent, opposite)&\\
+4M6&4&0.513&$\stab^+$&std&pro$^+$\\
+4M7, 4M8&4&0.513&$\stab^+$&2 std, 2 pro$^+$ (adjacent, opposite)&\\
+3M1&3&0.103&--&std&pro$^+$\\
+\bottomrule
+\end{tabular}
+\caption{Initial (top), terminal (middle) and intermediate (bottom) SCSs.  The set $\smain$
+consists of the initial ones; 3T1 is the ear.}\label{tab:init}
+\end{table}
+
+\begin{proposition}\label{prop:completeness}
+$\smain\Ra\sterm$, where $\sterm$ is the set of terminal SCSs of Table~\ref{tab:init}.
+\end{proposition}
+
+\begin{proof}
+We record the arrows; each is an instance of Lemma~\ref{lem:operations} (subdivision of a
+diagonal at $\stab$, transfer, slice along a diagonal of length $\le\stab$, equivalence) or of
+Lemmas~\ref{lem:odx}--\ref{lem:generic}, which show that a minimizer lies in the smaller system.
+\begin{itemize}
+\item Hexagons.  If some diagonal is $\le\stab$, subdivide and slice:
+$D(6I1,\{0,2\})\Ra\{5M1,3M1\}$ and $D(6I1,\{0,3\})\Ra\{4M2\}$ (the two halves are equivalent).
+Otherwise all diagonals exceed $\stab$, $\v$ is generic, some edge has length $2$, and by
+propagation all edges have length $2$: $6I1\Ra6T1$.
+\item Pentagons.  For $s\in\{5I1,5I2,5I3,5M1\}$: if all diagonals exceed $\stab$, $s$ transfers to
+5M2; otherwise subdivide and slice:
+$D(5I1,\{0,2\})\Ra\{4M2,3M1\}$, $D(5I2,\{0,2\})\Ra\{4M3,3T1\}$, $D(5M1,\{0,2\})\Ra\{4M2,3T4\}$,
+$D(5M1,\{0,3\})\Ra\{4M4,3M1\}$, $D(5M1,\{2,4\})\Ra\{4M5,3M1\}$, and $5I3$ transfers to $5M1$.
+For 5M2: a diagonal $\le\stab$ leads, according to the length of the distinguished edge, to the
+previous systems or to $\{4M6,3T4\}$, $\{3T1,4M7\}$, $\{3T1,4M8\}$; otherwise $\v$ is generic, all
+standard edges have length $2$ (Lemma~\ref{lem:generic}), and the distinguished edge is minimal by
+Lemma~\ref{lem:imj} or Lemma~\ref{lem:482}(3): $5M2\Ra5T1$.
+\item Quadrilaterals.  $4I1\Ra\{4I2,D(4I1,\{0,2\})\}$ and $D(4I1,\{0,2\})\Ra3M1$ by slicing.
+$4I2\Ra\{4T1,4T2\}$: if both diagonals exceed $\stab$, all edges are $2$; otherwise the shorter
+diagonal lies in $[3,\stab]$, no vertex is straight (\ID{2485876245b}), and either both diagonals
+are $3$ (4T2) or Lemma~\ref{lem:482}(1) makes all edges $2$ (4T1).  $4I3\Ra\{4T4,4M6\}$ since
+$D(4I3,\{0,2\})$ is equivalent to 4T4.  $4M2\Ra\{3M1,3T4,4M6\}$, $4M3\Ra\{3T1,3T6,4M6\}$,
+$4M4\Ra\{3T4,3M1,3T3,4M7\}$, $4M5\Ra\{3T4,4M8\}$ by slicing along a diagonal $\le\stab$ or transfer.
+For $4M6,4M7,4M8$ with both diagonals $>\stab$: $\v$ is generic with at most one straight vertex;
+by Lemma~\ref{lem:482}(2),(3) each edge is extremal and standard edges have length $2$ (for a
+straight vertex both of its edges are minimal, by Lemma~\ref{lem:imj} and the computations
+\ID{6184614449}, \ID{1348932091}, \ID{5557288534}, \ID{2073661826}, \ID{8405387449},
+\ID{9368433105}, \ID{5550839403} that exclude the remaining configurations).  A nonstandard edge
+of length $2\hz$ transfers the system to 4M6 (resp.\ is excluded by \ID{8495326405}), and two
+nonstandard edges of length $\stab$ give 4T3 or, after slicing along the shorter diagonal, which is
+$\le3.62$ (\ID{2171548893}), 3T7.  If a diagonal equals $\stab$, slicing gives
+$\{4T5\}$, $\{3M1,3T3,3T4\}$ or $\{3T4\}$.
+\item Triangles.  $3I1\Ra\{3T2,3T5\}$ and $3M1\Ra\{3T1,3T5\}$: by Lemma~\ref{lem:482}(2) the edges
+are extremal, i.e.\ of length $2$ or $2\hz$.
+\end{itemize}
+Transitivity of $\Ra$ completes the proof.
+\end{proof}
+
+\subsection{Terminal systems}
+
+In this subsection $y_1,y_2,y_3$ are the norms of the vertices of a triangle and $y_4,y_5,y_6$ the
+opposite edges; $\tau_{tri}(y)$ is $\tau$ of the triangle, so that $\tau^*(s,\v)=\tau_{tri}-d(s,\v)$
+for $k=3$.  All norms lie in $[2,2\hz]$.
+
+\begin{claim}[terminal triangles]\label{comp:term3}
+For $s=3T1,\dots,3T7$ and $\v\in\BB_s$, $\tau^*(s,\v)>0$ (for 3T2, $\ge0$).  After relabelling,
+this is the following inequality of the list on the indicated box ($\stab=3.01$):
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+$s$&identifier, edges&statement\\
+\midrule
+3T1&\ID{3603097872}: $y_4\in[\sqrt8,\stab]$, $y_5,y_6\in[2,2\hz]$&$\tau_{tri}-0.1(\stab-y_4)>0.11$\\
+3T2&\ID{OMKYNLT 3336871894}: $y_4=y_5=y_6=2$&$\tau_{tri}\ge0$\\
+3T3&\ID{4010906068}: $y_4,y_5,y_6\in[2\hz,\stab]$&$\tau_{tri}>0.476$\\
+3T4&\ID{6833979866}: $y_4\in[2,2\hz]$, $y_5,y_6\in[2\hz,\stab]$&$\tau_{tri}>0.2759$\\
+3T5&\ID{5541487347}: $y_4,y_5\in[2,2\hz]$, $y_6\in[2\hz,\sqrt8]$&$\tau_{tri}>0.103$\\
+3T6&\ID{5026777310a}: $y_4,y_5\in[\sqrt8,\stab]$, $y_6\in[2,2\hz]$&$\tau_{tri}>0.4348$\\
+3T7&\ID{2468307358}: $y_4\in[\stab,3.62]$, $y_5=\stab$, $y_6=2$&$\tau_{tri}>0.2565$\\
+\bottomrule
+\end{tabular}
+\end{center}
+(For the ear 3T1, $d(s,\v)=0.11+0.1(\stab-y_4)$; for 3T6, $d(s,\v)\le0.4348$; in the other cases
+$d(s,\v)=d(s)$.)
+\end{claim}
+
+\begin{lemma}[terminal quadrilaterals]\label{lem:term4}
+$\MM_s=\emptyset$ for $s=4T1,4T2,4T4,4T5$.
+\end{lemma}
+
+\begin{proof}
+\emph{4T1.}  For any four points, $\sum_i\abs{\v_i-\v_{i+1}}^2=\abs{\v_0-\v_2}^2+\abs{\v_1-\v_3}^2
++4\abs{\mathbf m-\mathbf m'}^2$ ($\mathbf m,\mathbf m'$ the midpoints of the diagonals).  With
+edges $2$ this gives $\min(\abs{\v_0-\v_2},\abs{\v_1-\v_3})\le\sqrt8<3$, so $\BB_s=\emptyset$.
+
+In the remaining cases we slice along a diagonal: if $\v_0\v_2$ is a diagonal, $\tau(\v)$ is the
+sum of $\tau_{tri}$ of the triangles $\v_0\v_1\v_2$ and $\v_0\v_2\v_3$.
+
+\emph{4T2} (both diagonals $3$, edges standard, $d=0.467$).  By \ID{5691615370} (a quadrilateral
+with both diagonals $3$, its four vertices spanning a simplex, has perimeter $>8.472$; the
+inequality is stated with the longest edge in a fixed position, which can be arranged by a symmetry of
+the quadrilateral) the perimeter exceeds $8.472$.  If all edges are $\le2.472$,
+\ID{9563139965 d} gives $\tau_{tri}+\tfrac12(4.236-y_5-y_6)>0.2335$ for both triangles ($y_4=3$);
+adding, $\tau(\v)>0.467+\frac12(\text{perimeter}-8.472)>0.467$.  Otherwise an edge lies in
+$[2.472,2\hz]$; for its triangle \ID{9563139965 e} gives $\tau_{tri}>0.352$, and for the other
+\ID{9563139965 f} gives $\tau_{tri}>0.115$.
+
+\emph{4T4} ($d=0.477$; diagonal $\v_1\v_3\in[\sqrt8,\stab]$, the protracted edge $\v_0\v_1$).
+\ID{5405130650} gives $\tau_{tri}(\v_0\v_3\v_1)+0.1(\stab-y)>0.367$ and the ear inequality
+\ID{3603097872} gives $\tau_{tri}(\v_2\v_3\v_1)-0.1(\stab-y)>0.11$, $y=\abs{\v_1-\v_3}$.
+
+\emph{4T5} ($d=0.513$; diagonal $\v_1\v_3=\stab$, the edge $\v_0\v_1\in[2\hz,\stab]$).
+\ID{9096461391} gives $\tau_{tri}(\v_1\v_3\v_0)+0.12(\abs{\v_1}-2)>0.403$ and \ID{2445657182} gives
+$\tau_{tri}(\v_1\v_3\v_2)>0.11+0.12(\abs{\v_1}-2)$.
+
+In each case $\tau^*(s,\v)>0$ on $\BB_s$, hence $\MM_s=\emptyset$.
+\end{proof}
+
+\begin{lemma}[4T3]\label{lem:4T3}
+$\MM_s=\emptyset$ for $s=4T3$.
+\end{lemma}
+
+\begin{proof}
+Let $\v\in\BB_s$: three edges have length $2$, the distinguished edge $\v_2\v_3$ has length
+$\stab$, and both diagonals exceed $\stab$.  Let $\v_0\v_2$ be the shorter diagonal, $y=\abs{\v_0-\v_2}$, and
+$S_1=\{\0,\v_0,\v_1,\v_2\}$, $S_2=\{\0,\v_0,\v_2,\v_3\}$; then $\tau(\v)=\tau(S_1)+\tau(S_2)$,
+where $\tau(S)$ is $\tau_{tri}$ of the triangle of $S$.  We use, besides the identities of the list:
+\[
+\tau_d(y)=\solz\frac{y_1-2\hz}{2\hz-2}+\sqrt{\Delta(y)}\,\bigl(0.012+0.07(2.52-y_1)+0.01(5.04-y_2-y_3)\bigr).
+\]
+\emph{(a) $y\le3.166$.}  Otherwise both diagonals are $\ge3.166$, and the four points
+$\v_0,\dots,\v_3$ (edges $2,2,2,\stab$) violate \ID{4680581274 delta top issue}, which states
+$\Delta<0$ for such distances; but $\Delta\ge0$ for four points of $\R^3$.
+
+\emph{(b) $\Delta(S_1)>10$.}  By \ID{4559601669}, $\Delta_4(S_1)<0$.  The five points
+$\0,\v_0,\dots,\v_3$ lie in $\R^3$, so their Cayley--Menger determinant vanishes; as a function of
+the squared cross diagonal $X=\abs{\v_1-\v_3}^2$ it is a quadratic $q(X)=aX^2+bX+c$ with
+$a=\upsilon(\abs{\v_0}^2,\abs{\v_2}^2,y^2)>0$.  If $\Delta(S_1)\le10$, the inequalities
+\ID{4680581274 delta issue-cayleytr} and \ID{4680581274 delta issue-cayleyR} give
+$q'(\stab^2)>0$ and $q(\stab^2)>0$, hence $q>0$ on $[\stab^2,\infty)$, so $X<\stab^2$, contrary to
+the hypothesis on the diagonals.
+
+\emph{(c)} By \ID{2314572187} (if $\Delta(S_1)\ge80$) and \ID{7796879304} (if $\Delta(S_1)\le80$;
+it bounds $(\tau(S_1)-\solz\frac{y_1-2\hz}{2\hz-2})/\sqrt{\Delta(S_1)}$ from below), $\tau(S_1)>\tau_d(S_1)$, and by
+\ID{4680581274 1x}, $\tau_d(S_1)>-0.028$ since $\Delta(S_1)\ge10$ and $y\in[\stab,3.166]$.
+By \ID{4680581274 2x}, $\tau(S_2)>0.541$.  Hence $\tau(\v)>0.513=d(s)$.
+\end{proof}
+
+\subsubsection*{Outer triangles}
+An \emph{outer simplex} is $T=\{\0,\v,\u,\w\}$ with $\abs{\v-\u}=\abs{\v-\w}=2$ and
+$\abs{\u-\w}\in[\stab,3.915]$, all norms in $[2,2\hz]$; $\v$ is its \emph{apex}, $z=\abs\v$.  Put
+$\phi(z)=\solz\frac{z-2\hz}{2\hz-2}$, $\mu=0.012+0.07(2\hz-z)+0.01(4\hz-\abs\u-\abs\w)$ and
+$\tau_d(T)=\phi(z)+\mu\sqrt{\Delta(T)}$ (as in Lemma~\ref{lem:4T3}).  By the computation
+\ID{outer signs} ($\Delta_4<0$ at the apex and $\Delta_4>0$ at $\u$ and $\w$ on the whole range),
+the dihedral angle of $T$ at $\0\v$ is obtuse and the two others are acute.  Writing each dihedral
+angle by Lemma~\ref{lem:CM} as $\frac\pi2-\arctan\frac{\Delta_4}{\sqrt{4x\Delta}}$ and using
+$\frac\pi2-\arctan s=\arctan\frac1s$ for $s>0$ and $=\pi+\arctan\frac1s$ for $s<0$, one gets
+\[
+\tau(T)=\sum\rho(y_i)\dih_i-(\pi+\solz)=\phi(z)+\sqrt{\Delta(T)}\,R(T),
+\]
+where $R$ is the function \texttt{tau\_residual} of the list (the constant term is
+$\pi(\rho(z)-1)-\solz=\phi(z)$).  Hence $\tau(T)>\tau_d(T)$: by \ID{2314572187} if
+$\Delta(T)\ge80$, and by \ID{7796879304} ($R>\mu$) if $\Delta(T)\le80$.
+
+\begin{lemma}[minimizers]\label{lem:taud-min}
+Fix the base $\u,\w$ and $d\ge0$, and let $z$ range over $Z=\{z\in[2,2\hz]:\Delta\ge d\}$ (the apex
+moving so that $\abs{\v-\u}=\abs{\v-\w}=2$).  If $Z\ne\emptyset$, $\tau_d$ attains its minimum on
+$Z$ at a point $z_1$ with $z_1\in\{2,2\hz\}$, or $\Delta=d$ at $z_1$, or $\tau_d(z_1)\ge0.12$.
+\end{lemma}
+
+\begin{proof}
+$Z$ is compact and $\tau_d$ continuous, so a minimum exists.  At an interior minimum with
+$\Delta>d$ the first derivative in $z$ vanishes and the second is $\ge0$; these are the numerators
+\texttt{taud\_D1\_num}, \texttt{taud\_D2\_num} of the list, whose denominators are positive.  By
+\ID{6601228004} then $\Delta>20$, and by \ID{1347067436} $\tau_d(z_1)>0.12$.
+\end{proof}
+
+\begin{lemma}[5T1]\label{lem:5T1}
+$\MM_s=\emptyset$ for $s=5T1$.
+\end{lemma}
+
+\begin{proof}
+Let $\v\in\BB_s$: a pentagon $\v_0,\dots,\v_4$ with edges $2$ and diagonals $>\stab$, $d(s)=0.616$.
+
+\emph{(a) A vertex with two short diagonals.}  Let $t=\abs{\v_0-\v_2}$ be a shortest diagonal.
+Ptolemy's inequality for $\v_0,\v_2,\v_3,\v_4$ gives
+$\abs{\v_0-\v_3}\abs{\v_2-\v_4}\le2t+4$; both factors are $\ge t$, so $t\le1+\sqrt5$, and the
+smaller factor is $\le\sqrt{2t+4}\le1+\sqrt5$.  Relabelling, both diagonals at $\v_0$ lie in
+$[\stab,1+\sqrt5]\subset[\stab,3.237]$.
+
+\emph{(b) Decomposition.}  Slicing along $\v_0\v_2$ and $\v_0\v_3$,
+$\tau(\v)=\tau(T_1)+\tau(S)+\tau(T_4)$, where $S=\{\0,\v_0,\v_2,\v_3\}$ (edge $\v_2\v_3$ of length
+$2$) and $T_1=\{\0,\v_1,\v_0,\v_2\}$, $T_4=\{\0,\v_4,\v_0,\v_3\}$ are outer simplices with apexes
+$\v_1,\v_4$.  By the above, $\tau(\v)>\tau_d(T_1)+\tau(S)+\tau_d(T_4)=:F$.
+
+\emph{(c) One outer simplex has $\Delta\ge20$.}  Otherwise \ID{7175074394} gives
+$4x\Delta<0.110186\,\Delta_4^2$ at the vertex $\v_0$ of $T_1$ and of $T_4$, where the angles are
+acute, so both angles at $\v_0$ are $<\arctan\sqrt{0.110186}<0.3205$ (as
+$\tan0.3205>0.331944>\sqrt{0.110186}$); and $\dih(S)<1.109$ at
+$\v_0$ (\ID{6789182745}).  But the angle of the pentagon at $\v_0$ is the sum of these three, and
+it is at least the dihedral angle of $\{\0,\v_0,\v_1,\v_4\}$ with $\abs{\v_1-\v_4}$ replaced by
+$\stab$ (Lemma~\ref{lem:CM}(4)), which is $>1.75$ (\ID{4887115291}); since
+$1.109+2\cdot0.3205=1.75$ and the three bounds are strict, this is a contradiction.  Say
+$\Delta(T_1)\ge20$.
+
+\emph{(d) Minimization.}  $\tau(S)$ does not depend on the apexes.  Apply
+Lemma~\ref{lem:taud-min} to $T_1$ with $d=20$ and to $T_4$ with $d=0$; it suffices to show
+$F>0.616$ when both apexes are minimizers of their types.  At the special points
+$\tau_d=\phi(2)+\mu\sqrt\Delta=\mu\sqrt\Delta-\solz$ ($z=2$), $\tau_d=\mu\sqrt\Delta\ge0$
+($z=2\hz$), $\tau_d=\phi(z)$ where $\Delta=0$, and
+$\tau_d\ge0.705\,\phi(z)+4.47\,(0.012+0.01(4\hz-\abs\u-\abs\w))$ where $\Delta=20$ (as
+$0.07\sqrt{20}<0.29528\,\solz/(2\hz-2)$ and $\sqrt{20}>4.47$); and
+$\tau_d\ge0.012\cdot4.47>0.053$ at $z=2\hz$ when $\Delta\ge20$.  The inequalities of the list
+cover all combinations ($\tau(S)>0.541$ is \ID{3665919985}):
+\begin{center}\small
+\begin{tabular}{l|l}
+type of $T_1$ ($d=20$)&types of $T_4$ ($d=0$) and identifiers\\\hline
+$\tau_d\ge0.12$&$\tau_d\ge0$: \ID{3665919985};\ $z=2$: \ID{7903347843};\ $\Delta=0$: \ID{5546286427}\\
+$z=2$&$\tau_d\ge0.12$: as above;\ $z=2$: \ID{7997589055};\ $\Delta=0$: \ID{2565248885};\
+$\Delta\ge20$: \ID{2320951108};\ else \ID{5429238960}\\
+$z=2\hz$&$\Delta=0$: \ID{1948775510};\ $\Delta\ge20$: \ID{3665919985};\ else \ID{5708641738}\\
+$\Delta=20$&$\Delta=0$: \ID{1008824382};\ $\Delta\le20$: \ID{1586903463};\ else \ID{8875146520}
+\end{tabular}
+\end{center}
+(the remaining combinations are those of the first two rows with $T_1$ and $T_4$ exchanged).
+Hence $\tau(\v)>0.616=d(s)$.
+\end{proof}
+
+\begin{lemma}[6T1]\label{lem:6T1}
+$\MM_s=\emptyset$ for $s=6T1$.
+\end{lemma}
+
+\begin{proof}
+Suppose $\v\in\MM_s$: a hexagon $\v_0,\dots,\v_5$ with edges $2$, diagonals $>\stab$, and
+$\tau(\v)<d(s)=0.712$.
+
+\emph{(a)} Since $\rho\ge1$, $\tau(\v)\ge\sigma(\v)-4\solz$, so the area satisfies
+$\sigma(\v)<0.712+4\solz<\pi$.  By \ID{6459846571} (a triangle with two edges $2$ and norms in
+$[2,2\hz]$ has third side $<3.915$), $\abs{\v_i-\v_{i+2}}\in[\stab,3.915)$.
+
+\emph{(b) Decomposition.}  Let $C=\{\0,\v_0,\v_2,\v_4\}$ and, for $i=1,3,5$, $T_i$ the outer
+simplex with apex $\v_i$ and base $\v_{i-1}\v_{i+1}$.  Then $\tau(\v)=\tau(C)+\sum_i\tau(T_i)$, and
+$\sigma(C)<\sigma(\v)<\pi$, so $\mathcal A(C)>0$ by the Euler--Eriksson formula of
+Lemma~\ref{lem:CM} ($\mathcal A$ the function \texttt{eulerA} of the list).
+
+\emph{(c) The outer simplices.}  For an outer simplex $T$ with base $\u,\w$ let
+$D_0=\Delta$ of $T$ with apex norm $2$ and $\mu_2=0.012+0.07(2\hz-2)+0.01(4\hz-\abs\u-\abs\w)$.
+We claim $\tau(T)\ge\beta$ for one of the following values $\beta$, valid under the stated
+condition (the five \emph{regimes} $0,\dots,4$):
+$\beta_0=\phi(z_0)$, where $z_0\in[2,2\hz]$ is the apex norm with $\Delta=0$ (if $D_0\ge0$ and
+$\Delta\le0$ at apex norm $2\hz$); $\beta_1=0$; $\beta_2=\mu_2\sqrt{D_0}-\solz$ (if $D_0\ge100$);
+$\beta_3=\mu_2(\frac{D_0-16}{14}+4)-\solz$ (if $16\le D_0\le100$); $\beta_4=-\solz$ (if
+$0\le D_0\le16$).  If $\tau(T)\ge0$, take $\beta_1$.  Otherwise $\tau(T)>\tau_d(T)\ge\tau_d(z_1)$ for a
+minimizer $z_1$ of $\tau_d$ over the apex norms with $\Delta\ge0$.  At an interior critical
+point $\tau_d>0$ (\ID{9692636487} gives $\Delta>15$ there, then \ID{6877738680}), and at $z=2\hz$,
+$\tau_d=\mu\sqrt\Delta\ge0$; both contradict $\tau(T)<0$.  Hence $z_1=2$, where
+$\tau_d=\mu_2\sqrt{D_0}-\solz\ge\beta_2,\beta_3,\beta_4$ according to $D_0$ (on $[16,100]$ the
+square root lies above its secant), or $\Delta=0$ at $z_1$, where $\tau_d=\phi(z_1)=\beta_0$.
+
+\emph{(d)} The inequalities \ID{7550003505 a b c} ($0\le a\le b\le c\le4$, $35$ statements) state
+$\tau(C)+\beta_a+\beta_b+\beta_c>0.712$ for the three outer simplices on the box
+$[2,2\hz]^3\times[\stab,3.915]^3$, unless a regime condition fails or $\mathcal A(C)<0$; when two
+regimes coincide, the corresponding diagonals are ordered, which is no loss since the symmetries
+of $C$ permute the outer simplices together with their regimes.  Hence $\tau(\v)>0.712$, a
+contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-local}]
+By Lemma~\ref{lem:scs-basic}, a counterexample gives $\MM_s\ne\emptyset$ for some $s\in\smain$;
+by Proposition~\ref{prop:completeness} then $\MM_t\ne\emptyset$ for some $t\in\sterm$, contrary
+to Computation~\ref{comp:term3} and Lemmas~\ref{lem:term4}, \ref{lem:4T3}, \ref{lem:5T1},
+\ref{lem:6T1}.
+\end{proof}

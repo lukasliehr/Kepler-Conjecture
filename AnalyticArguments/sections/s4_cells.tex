@@ -1,0 +1,299 @@
+%======================================================================
+\section{Rogers simplices and Marchal cells}\label{sec:cells}
+%======================================================================
+
+Throughout this section $V$ is a saturated packing.  For a finite set $S$ let $h(S)$ be its
+circumradius (if it has a circumcentre, i.e.\ a point of $\aff S$ equidistant from $S$); for a
+list $\mathbf u=[\u_0,\dots,\u_k]$ we write $h(\mathbf u)=h(\{\u_0,\dots,\u_k\})$ and
+$d_j\mathbf u=[\u_0,\dots,\u_j]$ for $j\le k$.  For an edge $\{\u,\v\}$ we put
+$h(\{\u,\v\})=\abs{\u-\v}/2$.
+
+\subsection{Faces of Voronoi cells}
+
+For $S\subset V$ let $\Omega(V,S)=\bigcap_{\u\in S}\Omega(V,\u)$, and for a list put
+$\Omega(V,\mathbf u)=\Omega(V,\{\u_0,\dots,\u_k\})$.  Let $\bar V(k)$ ($0\le k\le 3$) be the set
+of lists $\mathbf u=[\u_0,\dots,\u_k]$ of points of $V$ with
+$\dim\aff\Omega(V,d_j\mathbf u)=3-j$ for $0\le j\le k$.  The bisector of $\u\ne\w$ is
+$A(\u,\w)=\{\x:\abs{\x-\u}=\abs{\x-\w}\}$.
+
+\begin{lemma}\label{lem:voronoi-faces}
+Let $\mathbf u=[\u_0,\dots,\u_k]\in\bar V(k)$ and $S=\{\u_0,\dots,\u_k\}$.
+\begin{enumerate}
+\item $\Omega(V,\mathbf u)$ is a face of the polyhedron $\Omega(V,\u_0)$, and its facets are
+exactly the sets $\Omega(V,\mathbf v)$ with $\mathbf v\in\bar V(k+1)$, $d_k\mathbf v=\mathbf u$
+($k<3$).
+\item $S$ is affinely independent, $\aff\Omega(V,\mathbf u)=\bigcap_{i\ge1}A(\u_0,\u_i)$, and this
+affine space meets $\aff S$ orthogonally in exactly one point, the circumcentre of $S$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $\Omega(V,\mathbf u)=\Omega(V,\u_0)\cap\bigcap_{i\ge1}A(\u_0,\u_i)$ and each
+$A(\u_0,\u_i)$ is a supporting plane of $\Omega(V,\u_0)$, so this is a face.  A facet of the
+polyhedron $\Omega(V,\mathbf u)$ is its intersection with one of the bounding planes
+$A(\u_0,\w)$, $\w\in V$, i.e.\ equals $\Omega(V,[\mathbf u,\w])$, and has dimension one less;
+conversely each such set of dimension $2-k$ is a facet.  (2) Induction on $k$.  For $k=0$ all is
+clear.  Let $\mathbf u\in\bar V(k+1)$, $A_j=\bigcap_{i=1}^jA(\u_0,\u_i)$,
+$C_j=\aff\{\u_0,\dots,\u_j\}$, and let $\q_k$ be the circumcentre of $d_k\mathbf u$.  If
+$\u_{k+1}\in C_k$, then for $\p\in A_k$ the orthogonality hypothesis gives
+$\abs{\p-\u_{k+1}}^2-\abs{\p-\u_0}^2=\abs{\q_k-\u_{k+1}}^2-\abs{\q_k-\u_0}^2$, a constant;
+so either $A_k\cap A(\u_0,\u_{k+1})=\emptyset$ or $A_k\subset A(\u_0,\u_{k+1})$, and both contradict
+$\dim\Omega(V,\mathbf u)=\dim\Omega(V,d_k\mathbf u)-1\ge0$.  Hence $S$ is affinely independent.
+Since $\Omega(V,\mathbf u)\subset A_{k+1}\subsetneq A_k$ (if $A_{k+1}=A_k$ then
+$\Omega(V,\mathbf u)=\Omega(V,d_k\mathbf u)$) and the dimensions match,
+$\aff\Omega(V,\mathbf u)=A_{k+1}$.  A point of $A_{k+1}\cap C_{k+1}$ is equidistant from $S$ and
+lies in $\aff S$: it is the circumcentre $\q_{k+1}$, which exists and is unique because $S$ is
+affinely independent.  Finally for $\p\in A_{k+1}$,
+$0=\abs{\p-\u_i}^2-\abs{\p-\u_0}^2=-2(\p-\q_{k+1})\cdot(\u_i-\u_0)$.
+\end{proof}
+
+\subsection{Rogers simplices}
+
+\begin{definition}
+For $\mathbf u\in\bar V(k)$ define $\omega_0=\u_0$ and let $\omega_{j+1}$ be the point of the
+compact convex set $\Omega(V,d_{j+1}\mathbf u)$ nearest to $\omega_j$.  Write
+$\omega(\mathbf u)=\omega_k$.  For $\mathbf u\in\bar V(3)$ the \emph{Rogers simplex} is
+$R(\mathbf u)=\conv\{\omega_0,\omega_1,\omega_2,\omega_3\}$.
+\end{definition}
+
+\begin{lemma}\label{lem:rogers}
+For every $\u_0\in V$, $\Omega(V,\u_0)=\bigcup\{R(\mathbf u):\mathbf u\in\bar V(3),\
+\mathbf u=[\u_0,\dots]\}$.  If $R(\mathbf u)\ne R(\mathbf v)$, then $R(\mathbf u)\cap
+R(\mathbf v)$ lies in a plane.  Hence the Rogers simplices cover $\R^3$ and overlap in null sets.
+\end{lemma}
+
+\begin{proof}
+A compact convex polyhedron $P$ and a point $\p\in P$ satisfy
+$P=\bigcup_F\conv(\{\p\}\cup F)$, $F$ running over the facets of $P$ not containing $\p$, together
+with $P=\conv\{\p\}$ if $P=\{\p\}$.  Applying this to $\Omega(V,d_j\mathbf u)$ and the point
+$\omega_j$ (which, being nearest to $\omega_{j-1}$, is in it) for $j=0,1,2$, and using
+Lemma~\ref{lem:voronoi-faces}(1) for the facets, gives the covering by induction; facets through
+$\omega_j$ contribute degenerate simplices only.
+For the second statement let $j$ be the first index with
+$\Omega(V,d_j\mathbf u)\ne\Omega(V,d_j\mathbf v)$; then $\omega_i(\mathbf u)=\omega_i(\mathbf v)$
+for $i<j$.  Let $\x=\sum s_i\omega_i(\mathbf u)=\sum t_i\omega_i(\mathbf v)$ be a common point
+(barycentric coordinates).  Since $\omega_{i+1},\dots,\omega_3$ lie in a facet of
+$\Omega(V,d_i\mathbf u)$ that does not contain $\omega_i$ for $i<j$, induction gives $s_i=t_i$
+for $i<j$, and then the remaining part of $\x$ lies in
+$\Omega(V,d_j\mathbf u)\cap\Omega(V,d_j\mathbf v)$, a set of dimension at most $2-j$.  Hence $\x$
+lies in the convex hull of $\omega_0,\dots,\omega_{j-1}$ and a set of dimension $2-j$, which has
+dimension at most $2$.
+\end{proof}
+
+\begin{lemma}[nondegeneracy]\label{lem:sqrt2}
+Let $S\subset V$ be affinely independent with circumcentre $\p$ and $h(S)<\sqrt2$.  Then
+$\abs{\v-\p}>h(S)$ for every $\v\in V\setminus S$.
+\end{lemma}
+
+\begin{proof}
+Suppose $\w\in V\setminus S$ with $\abs{\w-\p}\le h(S)$.  For distinct $\u,\v\in S\cup\{\w\}$,
+$\abs{\u-\p},\abs{\v-\p}<\sqrt2$ and $\abs{\u-\v}\ge2$ force $(\u-\p)\cdot(\v-\p)<0$.  If
+$\card S=1$ this is impossible ($\p\in S$).  If $\card S=2$, $\p$ is the midpoint of the two points
+and they cannot both make an obtuse angle with $\w-\p$.  If $\card S=3$, project $\w-\p$ to the
+plane of $S$: four vectors in a plane with pairwise obtuse angles do not exist.  If
+$\card S=4$, order $S$ cyclically around the axis $\R(\w-\p)$; by the spherical law of cosines
+each of the four consecutive azimuth angles exceeds $\pi/2$, contradicting their sum $2\pi$.
+\end{proof}
+
+\begin{lemma}\label{lem:circumcentre}
+Let $\mathbf u\in\bar V(k)$ with $h(\mathbf u)<\sqrt2$, $S$ its point set.
+\begin{enumerate}
+\item $\omega(\mathbf u)$ is the circumcentre of $S$ and lies in $\conv S$;
+$\abs{\omega(\mathbf u)-\u_0}=h(\mathbf u)$.
+\item $\omega_0,\dots,\omega_k$ are affinely independent and $h(d_j\mathbf u)$ is strictly
+increasing in $j$.
+\item Every rearrangement $\mathbf v$ of $\mathbf u$ lies in $\bar V(k)$ and
+$\omega(\mathbf v)=\omega(\mathbf u)$; and
+$\conv S=\bigcup_{\mathbf v}R_k(\mathbf v)$ over the $(k+1)!$ rearrangements, where
+$R_k(\mathbf v)=\conv\{\omega(d_0\mathbf v),\dots,\omega(d_k\mathbf v)\}$, with
+pairwise null intersections.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By induction, $\omega_k$ is the point of $\aff\Omega(V,\mathbf u)$ nearest to the circumcentre
+$\omega_{k-1}$ of $d_{k-1}\mathbf u$, which by Lemma~\ref{lem:voronoi-faces}(2) is the circumcentre $\q$ of
+$S$, provided $\q\in\Omega(V,\mathbf u)$; and this holds by Lemma~\ref{lem:sqrt2}.  If
+$\q\notin\conv S$, some face plane $\aff(S\setminus\{\v\})$ separates $\q$ from $\v$; with $\q'$
+the circumcentre of $S\setminus\{\v\}$, Pythagoras gives $\abs{\v-\q'}\le\abs{\u-\q'}$ for
+$\u\in S\setminus\{\v\}$, contrary to Lemma~\ref{lem:sqrt2}.  (2) The differences
+$\omega_{i+1}-\omega_i$ are mutually orthogonal (Lemma~\ref{lem:voronoi-faces}(2)) and nonzero by
+Lemma~\ref{lem:sqrt2}; Pythagoras gives the monotonicity.  (3) Near the circumcentre $\q_j$ of
+any subset $S_j\subset S$, Lemma~\ref{lem:sqrt2} shows that $\Omega(V,S_j)$ coincides with the
+affine space of points equidistant from $S_j$; this gives the dimension conditions for every
+ordering.  The decomposition of $\conv S$ follows by induction on $k$ from the decomposition of
+a simplex into the cones from the interior point $\q$ over its facets.
+\end{proof}
+
+\subsection{Marchal cells}
+
+For points $\u\ne\v$ and $0<a\le1$ let
+$\mathrm{rc}(\u,\v,a)=\{\x:(\x-\u)\cdot(\v-\u)\ge a\abs{\x-\u}\abs{\v-\u}\}$ (a closed circular
+cone with apex $\u$) and $\mathrm{rc}^0$ the same with strict inequality.  For points
+$\u,\v,\p,\q$ let $W(\u,\v;\p,\q)$ be the closed wedge bounded by the half-planes from the line
+$\u\v$ through $\p$ and through $\q$ (the convex one).
+
+\begin{definition}[Marchal cells]\label{def:cells}
+Let $\mathbf u=[\u_0,\u_1,\u_2,\u_3]\in\bar V(3)$, $h_j=h(d_j\mathbf u)$, $a=h_1/\sqrt2$.
+Define $\xi=\xi(\mathbf u)$ by $\xi=\omega(d_2\mathbf u)$ if $\sqrt2\le h_2$, and otherwise, if
+$h_2<\sqrt2\le h_3$, as the point of $[\omega(d_2\mathbf u),\omega(\mathbf u)]$ at distance
+$\sqrt2$ from $\u_0$.  The \emph{$k$-cell} $\cell(\mathbf u,k)$ is empty unless the condition
+on the right holds, and then:
+\begin{align*}
+\cell(\mathbf u,0)&=R(\mathbf u)\setminus B(\u_0,\sqrt2), & &\sqrt2\le h_3,\\
+\cell(\mathbf u,1)&=\bigl(R(\mathbf u)\cap\bar B(\u_0,\sqrt2)\bigr)\setminus\mathrm{rc}^0(\u_0,\u_1,a),
+& &\sqrt2\le h_3,\\
+\cell(\mathbf u,2)&=\mathrm{rc}(\u_0,\u_1,a)\cap\mathrm{rc}(\u_1,\u_0,a)\cap
+W(\u_0,\u_1;\xi,\omega(\mathbf u)), & & h_1<\sqrt2\le h_3,\\
+\cell(\mathbf u,3)&=\conv\{\u_0,\u_1,\u_2,\xi\}, & &h_2<\sqrt2\le h_3,\\
+\cell(\mathbf u,4)&=\conv\{\u_0,\u_1,\u_2,\u_3\}, & & h_3<\sqrt2.
+\end{align*}
+The \emph{vertex set} of $X=\cell(\mathbf u,k)\ne\emptyset$ is $V(X)=\{\u_0,\dots,\u_{k-1}\}$
+($V(X)=\emptyset$ for $k=0$) and its \emph{edges} are the pairs $E(X)$ of distinct elements of
+$V(X)$.
+\end{definition}
+
+Thus $4$-cells are Delaunay simplices of circumradius $<\sqrt2$, $3$-cells are tetrahedra
+$\u_0\u_1\u_2\xi$ with $\abs{\xi-\u_i}=\sqrt2$, $2$-cells are wedges of the double cone
+$\mathrm{rc}(\u_0,\u_1,a)\cap\mathrm{rc}(\u_1,\u_0,a)$, whose rim is the circle of points at
+distance $\sqrt2$ from $\u_0$ and $\u_1$, $1$-cells are parts of the ball $\bar B(\u_0,\sqrt2)$,
+and $0$-cells lie outside all balls $B(\v,\sqrt2)$.
+
+\begin{lemma}\label{lem:cell-partition}
+\begin{enumerate}
+\item For $\mathbf u\in\bar V(3)$, every point of $R(\mathbf u)$ lies in some $\cell(\mathbf u,k)$,
+and the five sets $\cell(\mathbf u,k)\cap R(\mathbf u)$ overlap in null sets.
+\item If $\mathbf v$ is obtained from $\mathbf u$ by permuting $\u_0,\dots,\u_{k-1}$ and
+$\cell(\mathbf u,k)\ne\emptyset$, then $\mathbf v\in\bar V(3)$ and
+$\cell(\mathbf v,k)=\cell(\mathbf u,k)$; moreover $\cell(\mathbf u,k)$ is contained in the union of
+the $R(\mathbf v)$ over these permutations.
+\item If $\cell(\mathbf u,k)\cap\cell(\mathbf v,k')$ has positive measure, then $k=k'$ and the two
+cells are equal.  Consequently the cells partition $\R^3$ up to null sets.
+\item $V\cap X=V(X)$ for every nonempty cell $X$, and $X\subset\bar B(\v,3)$ for
+every $\v\in V(X)$ (for $k=0$: $X\subset\bar B(\u_0,2)$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use: $\omega_1,\omega_2,\omega_3$ lie in the bisector $A(\u_0,\u_1)$, so $R(\mathbf u)$ is
+the cone from $\u_0$ over the triangle $T=\conv\{\omega_1,\omega_2,\omega_3\}\subset
+A(\u_0,\u_1)$, a plane at distance $h_1$ from $\u_0$; $\abs{\omega_j-\u_0}\ge h_j$ with
+equality if $h_j<\sqrt2$ (Lemma~\ref{lem:circumcentre}; in general $\omega_j$ lies in
+$\Omega(V,d_j\mathbf u)$, whose points are equidistant from $\u_0,\dots,\u_j$, and its distance
+to $\u_0$ is at least that of its projection to $\aff\{\u_0,\dots,\u_j\}$, the circumcentre).
+If $h_1<\sqrt2$ then $\omega_1$ is the midpoint of $\u_0\u_1$; the rim circle
+$\{\x:\abs{\x-\u_0}=\abs{\x-\u_1}=\sqrt2\}$ bounds a disk $D\subset A(\u_0,\u_1)$ centred at
+$\omega_1$, and the half of the double cone on the side of $\u_0$ is the cone from $\u_0$ over
+$D$.
+
+(1) Let $\x\in R(\mathbf u)$.  If $h_3<\sqrt2$, $\x$ lies in the $4$-cell by
+Lemma~\ref{lem:circumcentre}(3).  Let $h_3\ge\sqrt2$.  If $\abs{\x-\u_0}\ge\sqrt2$ the point is in
+the $0$-cell, and if $\x\notin\mathrm{rc}^0(\u_0,\u_1,a)$ in the $1$-cell (if $h_1\ge\sqrt2$ the cone
+is empty).  Let $\x\in R(\mathbf u)\cap\bar B(\u_0,\sqrt2)\cap\mathrm{rc}^0(\u_0,\u_1,a)$, so
+$h_1<\sqrt2$ and $\x$ lies in the cone from $\u_0$ over $D$.  If $h_2\ge\sqrt2$, then
+$\xi=\omega_2$ and $R(\mathbf u)$ lies in the wedge $W(\u_0,\u_1;\xi,\omega_3)$; so $\x$ is in
+the $2$-cell.  If $h_2<\sqrt2$, then $\xi\in(\omega_2,\omega_3]$, the plane
+$P=\aff\{\u_0,\u_1,\xi\}$ cuts $R(\mathbf u)$ into $R'=\conv\{\u_0,\omega_1,\omega_2,\xi\}$ and
+$R''=\conv\{\u_0,\omega_1,\xi,\omega_3\}$; $R'\subset\conv\{\u_0,\u_1,\u_2,\xi\}$ since
+$\omega_1,\omega_2\in\conv\{\u_0,\u_1,\u_2\}$, and $R''\subset W(\u_0,\u_1;\xi,\omega_3)$.  So
+$\x$ lies in the $3$-cell or in the $2$-cell.  The pieces are separated by the sphere
+$\abs{\x-\u_0}=\sqrt2$, the boundary of $\mathrm{rc}(\u_0,\u_1,a)$ and the plane $P$; the
+$3$-cell lies on the side of $P$ containing $\u_2$ and $\omega_2$, the $2$-cell on the side of
+$\omega_3$.
+
+(2) For $k\le1$ there is nothing to prove.  For $k\ge2$ we have $h_{k-1}<\sqrt2$; by
+Lemma~\ref{lem:circumcentre}(3) every permutation $\mathbf v$ of $\u_0,\dots,\u_{k-1}$ gives a list
+in $\bar V(3)$ with the same $\omega_j$, $j\ge k-1$ (the faces $\Omega(V,d_j\mathbf u)$ depend only
+on point sets), hence the same $\xi$ (all points of $[\omega_2,\omega_3]$ are equidistant from
+$\u_0,\u_1,\u_2$) and the same cell.  Containment: for $k=4$ it is
+Lemma~\ref{lem:circumcentre}(3); for $k=3$, $\conv\{\u_0,\u_1,\u_2,\xi\}\subset
+\conv\{\u_0,\u_1,\u_2,\omega_3\}$, which is the union of the six Rogers simplices obtained from the
+decomposition of the triangle $\u_0\u_1\u_2$.  For $k=2$ we show that the half of the $2$-cell on
+the side of $\u_0$ lies in $R(\mathbf u)$, i.e.\ that $D\cap W\subset T$, where $W$ is the planar
+wedge at $\omega_1$ spanned by $\xi$ and $\omega_3$.  The segment $[\omega_2,\omega_3]$ lies in the
+convex set $\Omega(V,d_2\mathbf u)$, whose point nearest to $\omega_1$ is $\omega_2$; hence
+$\abs{\p-\omega_1}$ is nondecreasing along $[\omega_2,\omega_3]$, and every $\p\in[\xi,\omega_3]$
+satisfies $\abs{\p-\omega_1}^2\ge\abs{\xi-\omega_1}^2=\abs{\xi-\u_0}^2-h_1^2\ge 2-h_1^2$, the
+squared radius of $D$.  So the ray from $\omega_1$ through a point of $D\cap W$ leaves $D$ before
+or when it meets $[\xi,\omega_3]$, and the point lies in $T$.  The other half lies in the Rogers
+simplex of $[\u_1,\u_0,\u_2,\u_3]$.
+
+(3) By (2) and Lemma~\ref{lem:rogers} there is a three-dimensional Rogers simplex $R$ that meets
+both cells in positive measure and equals $R(\mathbf w)=R(\mathbf w')$ with $\mathbf w$
+($\mathbf w'$) a permutation of $\mathbf u$ ($\mathbf v$) as in (2).  The vertices
+$\omega_0,\dots,\omega_3$ of $R$ are determined by $R$ (the vertex $\omega_0\in V$ is the only point
+of $V$ in $R$, and $\omega_{i+1}$ is the point of the opposite face nearest to $\omega_i$), and by
+Lemma~\ref{lem:sqrt2}, $\u_{i+1}$ is the unique point of $V\setminus\{\u_0,\dots,\u_i\}$ at
+distance $\abs{\omega_{i+1}-\u_0}$ from $\omega_{i+1}$ whenever $h_{i+1}<\sqrt2$.  Hence the data
+defining the cells of $\mathbf w$ and $\mathbf w'$ (the points $\u_0,\dots,\u_{k-1}$ for the
+relevant $k$, the $\omega_i$ and $\xi$) agree, so $\cell(\mathbf w,j)=\cell(\mathbf w',j)$ for all
+$j$, and (1) forces $k=k'$.
+
+(4) Each $k$-cell lies in $\bigcup_{\v\in V(X)}\Omega(V,\v)$ (in $\Omega(V,\u_0)$ for $k=0$) by
+(2), and $\Omega(V,\v)\cap V=\{\v\}$.  The vertices lie in the cell.  The diameter bound follows
+from $\Omega(V,\v)\subset B(\v,2)$ for $k\le1$, and for $k\ge2$ from the explicit shape: all
+points of a $k$-cell are within $\max(\sqrt2,2h_{k-1})<2\sqrt2$ of each vertex.
+\end{proof}
+
+\subsection{Angle sums}
+A measurable set $X$ is \emph{radial at} $\v$ if there is $\epsilon>0$ with
+$X\cap B(\v,\epsilon)=(\v+K)\cap B(\v,\epsilon)$ for a cone $K$; its solid angle at $\v$ is then
+$\sol(X,\v)=\mathrm{area}(K\cap S^2)$.  Each cell $X$ is radial at each $\v\in V(X)$.  For a
+$k$-cell with $k\ge2$ and an edge $e=\{\u_0,\u_1\}\in E(X)$ (with $X=\cell(\mathbf u,k)$, a
+permutation of $\mathbf u$ having this edge in front) the dihedral angle $\dih(X,e)$ is the
+dihedral angle along $\u_0\u_1$ of the wedge $W(\u_0,\u_1;\p,\q)$, where
+$\{\p,\q\}=\{\xi,\omega(\mathbf u)\}$, $\{\u_2,\xi\}$, $\{\u_2,\u_3\}$ for $k=2,3,4$.
+
+\begin{lemma}\label{lem:angle-sums}
+For $\v\in V$, $\sum_{X:\v\in V(X)}\sol(X,\v)=4\pi$.  For $\u_0,\u_1\in V$ with
+$0<\abs{\u_0-\u_1}<2\sqrt2$, $\sum_{X:\{\u_0,\u_1\}\in E(X)}\dih(X,\{\u_0,\u_1\})=2\pi$.
+\end{lemma}
+
+\begin{proof}
+Only finitely many cells meet a bounded set.  For small $\epsilon$ the cells meeting
+$B(\v,\epsilon)$ in positive measure are exactly those with $\v\in V(X)$, and they partition the
+ball up to null sets; compare the solid angles.  For the edge, take
+$C=B(\u_0,\epsilon)\cap\mathrm{rc}^0(\u_0,\u_1,1-\epsilon)$.  For small $\epsilon$ the cells
+meeting $C$ in positive measure are the $k$-cells, $k\ge2$, having $\{\u_0,\u_1\}$ as an edge, and
+each meets $C$ in $C\cap W$ with $W$ its wedge; the wedges partition a neighbourhood of the axis.
+\end{proof}
+
+\subsection{The functional $\gamma$}\label{sec:gamma}
+
+For a nonempty cell $X$ put $\tsol(X)=\sum_{\v\in V(X)}\sol(X,\v)$, and for
+$f:\R\to\R$
+\begin{equation}\label{eqn:gamma}
+\gamma(X,f)=\vol(X)-\frac{2m_1}{\pi}\tsol(X)+\frac{8m_2}{\pi}\sum_{e\in E(X)}\dih(X,e)\,f(h(e)).
+\end{equation}
+
+\begin{lemma}\label{lem:gamma-formulas}
+\begin{enumerate}
+\item If $X$ is a $0$-cell, $\gamma(X,f)=\vol X\ge0$.
+\item If $X$ is a $1$-cell with vertex $\v$, then $X$ is the union of the segments from $\v$ of
+length $\sqrt2$ in the directions of its cone at $\v$; hence
+$\gamma(X,f)=\sol(X,\v)\bigl(\tfrac{2\sqrt2}{3}-\tfrac{2m_1}{\pi}\bigr)\ge0$.
+\item If $X$ is a $2$-cell with edge of length $y$ and dihedral angle $\alpha$, then
+\[
+\gamma(X,f)=\alpha\Bigl(\frac{(8-y^2)y}{24}-\frac{4m_1}{\pi}\Bigl(1-\frac{y}{\sqrt8}\Bigr)
++\frac{8m_2}{\pi}f(y/2)\Bigr).
+\]
+\item If $X$ is a $3$-cell whose triangle $\u_0\u_1\u_2$ has edge lengths $y_4,y_5,y_6$, then
+$\gamma(X,f)=\gamma_3(y_4,y_5,y_6;f)$, the value of \eqref{eqn:gamma} for the simplex with
+squared edge lengths $(2,2,2,y_4^2,y_5^2,y_6^2)$ (apex $\xi$), counting solid angles at the three
+vertices $\u_i$ and dihedral angles along the three edges of the triangle.
+\item If $X$ is a $4$-cell with edge lengths $y_1,\dots,y_6$, then $\gamma(X,f)=\gamma_4(y;f)$,
+the value of \eqref{eqn:gamma} for the simplex with these edge lengths (all four solid angles and
+all six dihedral angles).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(2) $R(\mathbf u)$ is the cone from $\u_0$ over a triangle in the plane $A(\u_0,\u_1)$, at
+distance $h_1$ from $\u_0$; a ray from $\u_0$ outside $\mathrm{rc}^0(\u_0,\u_1,a)$ meets that
+plane at distance at least $h_1/a=\sqrt2$ (or not at all).  So $X$ is a cone truncated by the
+sphere of radius $\sqrt2$, of volume $\sol\cdot(\sqrt2)^3/3$, and
+$\frac{2\sqrt2}3-\frac{2m_1}\pi\approx0.2985>0$.  (3) The double cone over the rim circle of radius
+$\sqrt{2-y^2/4}$ has volume $\frac\pi3(2-\frac{y^2}4)y$ and solid angle
+$2\pi(1-\frac{y}{\sqrt8})$ at each apex; take the fraction $\alpha/(2\pi)$.  (4), (5) are the
+definitions.
+\end{proof}

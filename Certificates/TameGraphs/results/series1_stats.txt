@@ -1,0 +1,1 @@
+series 1 (seed face with 4 vertices): nodes 70971611 tame 1142 (after identification up to isomorphism)

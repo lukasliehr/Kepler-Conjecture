@@ -1,0 +1,548 @@
+%======================================================================
+\section{The cell inequalities and the reduction to the main estimate}\label{sec:clusters}
+%======================================================================
+
+Throughout, $V$ is a saturated packing and ``cell'' means a Marchal cell of $V$ of positive
+measure.
+
+\subsection{Accounting}
+
+\begin{lemma}\label{lem:accounting}
+Let $f:\R\to[0,\infty)$ be bounded with $f(h)=0$ for $h\ge\sqrt2$.  For $\v\in V$ put
+\[
+G(\v)=-\vol\Omega(V,\v)+8m_1-8m_2\sum_{\w\in V\setminus\{\v\}}f\bigl(\abs{\w-\v}/2\bigr).
+\]
+\begin{enumerate}
+\item If $\sum_{\w\ne\v}f(\abs{\w-\v}/2)\le12$ for all $\v\in V$, then $G$ is fcc-compatible.
+\item There is $C$ such that for all $r\ge1$, with $\mathcal X_r$ the set of cells contained in
+$B(\0,r)$,
+\[
+\sum_{\v\in V\cap B(\0,r)}G(\v)\le-\sum_{X\in\mathcal X_r}\gamma(X,f)+Cr^2 .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By \eqref{eqn:m1m2}, $4\sqrt2=8m_1-96m_2\le 8m_1-8m_2\sum f=\vol\Omega(V,\v)+G(\v)$.
+
+(2) Write $V_r=V\cap B(\0,r)$.  Cells have diameter less than $3$ and each cell lies within
+distance $2$ of a point of $V$ (Lemma~\ref{lem:cell-partition}); constants $C_i$ below depend only
+on these bounds and Lemma~\ref{lem:count}.
+
+\emph{Volume.}  The Voronoi cells of $V_r$ cover $B(\0,r-2)$, so
+$\sum_{V_r}\vol\Omega\ge\sum_{X\subset B(\0,r-2)}\vol X\ge\sum_{X\in\mathcal X_r}\vol X-C_1r^2$,
+because the cells in $\mathcal X_r$ not contained in $B(\0,r-2)$ lie in the shell
+$r-5\le\abs\x\le r$.
+
+\emph{Solid angles.}  If $\v\in V_{r-3}$, every cell with $\v\in V(X)$ lies in $B(\v,3)\subset
+B(\0,r)$, so by Lemma~\ref{lem:angle-sums}
+$\sum_{X\in\mathcal X_r}\tsol(X)\ge 4\pi\card V_{r-3}\ge 4\pi\card V_r-4\pi C_2r^2$.
+
+\emph{Edges.}  An edge $e\in E(X)$ of a cell $X\in\mathcal X_r$ joins two points of $V_r$ at
+distance $<2\sqrt2$, and the dihedral angles of the cells of $\mathcal X_r$ along $e$ add up to
+at most $2\pi$ (Lemma~\ref{lem:angle-sums}).  As $f\ge0$,
+\[
+\sum_{X\in\mathcal X_r}\sum_{e\in E(X)}\dih(X,e)f(h(e))\le2\pi\sum_{\{\u,\v\}\subset V_r}
+f\bigl(\tfrac{\abs{\u-\v}}2\bigr)\le\pi\sum_{\v\in V_r}\sum_{\w\ne\v}f\bigl(\tfrac{\abs{\w-\v}}2\bigr).
+\]
+Multiplying the three estimates by $-1$, $2m_1/\pi$ and $-8m_2/\pi$ and adding gives (2).
+\end{proof}
+
+\subsection{Critical edges and clusters}
+
+An edge $e$ (of some cell) is \emph{critical} if $h(e)\in[\hm,\hp]$, \emph{subcritical} if
+$h(e)<\hm$ and \emph{supercritical} if $h(e)>\hp$.  For a cell $X$ let $\EC(X)\subset E(X)$ be
+the set of its critical edges and, if $\EC(X)\ne\emptyset$, $\wt(X)=1/\card\EC(X)$.  Let
+\[
+\beta_0(h)=0.005\Bigl(1-\frac{(h-\hz)^2}{(\hp-\hz)^2}\Bigr).
+\]
+If $X$ is a $4$-cell with exactly two critical edges $e,e'$ and they are opposite, put
+$\beta(e,X)=\beta_0(h(e))-\beta_0(h(e'))$; in all other cases $\beta(e,X)=0$.  Thus
+$\sum_{e\in\EC(X)}\beta(e,X)=0$ for every cell.  For a critical edge $e$ the \emph{cluster} is
+$\CL(e)=\{X:e\in\EC(X)\}$ and
+\[
+\Gamma(e)=\sum_{X\in\CL(e)}\bigl(\gamma(X,L)\wt(X)+\beta(e,X)\bigr).
+\]
+
+\begin{theorem}[cell and cluster inequalities]\label{thm:cluster}
+\begin{enumerate}
+\item $\gamma(X,L)\ge0$ for every cell $X$ with $\EC(X)=\emptyset$.
+\item $\Gamma(e)\ge0$ for every critical edge $e$.
+\end{enumerate}
+\end{theorem}
+
+The proof occupies Sections~\ref{sec:noncritical}--\ref{sec:cluster-proof}.
+
+\subsection{The main estimate implies the Kepler conjecture}
+
+\begin{theorem}[main estimate]\label{thm:main-estimate}
+For every packing $V$ and every $\v\in V$,
+$\cL(V,\v)=\sum_{\w\in V,\,0<\abs{\w-\v}\le2\hz}L(\abs{\w-\v}/2)\le12$.
+\end{theorem}
+
+The proof of Theorem~\ref{thm:main-estimate} occupies Sections~\ref{sec:annulus}--\ref{sec:lp}.
+
+\begin{theorem}\label{thm:G}
+Every saturated packing $V$ admits a negligible fcc-compatible function, namely
+$G$ of Lemma~\ref{lem:accounting} with $f=L$.
+\end{theorem}
+
+\begin{proof}
+$L\ge0$ vanishes on $[\hz,\infty)$, so Lemma~\ref{lem:accounting} applies, and fcc-compatibility
+is Theorem~\ref{thm:main-estimate}.  For negligibility it suffices by
+Lemma~\ref{lem:accounting}(2) to show $\sum_{X\in\mathcal X_r}\gamma(X,L)\ge -C'r^2$.  Cells
+without critical edges contribute $\ge0$ (Theorem~\ref{thm:cluster}(1)).  For the others,
+$\gamma(X,L)=\sum_{e\in\EC(X)}(\gamma(X,L)\wt(X)+\beta(e,X))$, hence
+\[
+\sum_{X\in\mathcal X_r,\ \EC(X)\ne\emptyset}\gamma(X,L)=
+\sum_{e}\ \sum_{X\in\CL(e)\cap\mathcal X_r}\bigl(\gamma(X,L)\wt(X)+\beta(e,X)\bigr),
+\]
+$e$ running over critical edges with both ends in $B(\0,r)$.  If $\CL(e)\subset\mathcal X_r$, the
+inner sum is $\Gamma(e)\ge0$.  Otherwise both ends of $e$ lie within distance $3$ of the sphere
+$\abs\x=r$; there are $O(r^2)$ such edges (Lemma~\ref{lem:count}), each cluster has a bounded
+number of cells (all of them lie in $B(\u,3)$ for an end $\u$ of $e$), and
+$\abs{\gamma(X,L)}+\abs{\beta}$ is bounded.  Hence the sum is $\ge-C'r^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:kepler}, given Theorems~\ref{thm:cluster} and
+\ref{thm:main-estimate}]
+Combine Theorem~\ref{thm:G} with Lemma~\ref{lem:reduction} and the remark at the beginning of
+Section~\ref{sec:reduction}.
+\end{proof}
+
+%----------------------------------------------------------------------
+\subsection{Cells without critical edges}\label{sec:noncritical}
+
+By Lemma~\ref{lem:gamma-formulas}, $\gamma\ge0$ for $0$- and $1$-cells.  For a $2$-cell with edge
+length $y\in[2,2\sqrt2)$ and angle $\alpha$ we have $\gamma=\alpha\,t(y)$ with
+\[
+t(y)=\frac{(8-y^2)y}{24}-c_1\Bigl(1-\frac{y}{\sqrt8}\Bigr)+c_2L(y/2),\qquad
+c_1=\frac{4m_1}{\pi},\ c_2=\frac{8m_2}{\pi}.
+\]
+
+\begin{lemma}\label{lem:2cell}
+$t(y)>0.008$ for $2\le y\le 2\hp$ and $t(y)\ge0$ for $2\hp\le y\le\sqrt8$.
+\end{lemma}
+
+\begin{proof}
+On each of $[2,2\hz]$ and $[2\hz,\sqrt8]$ the function $t$ is a cubic with
+$t''(y)=-y/4<0$, hence concave, so it is bounded below by its values at the endpoints of any
+subinterval.  With $c_1\in[1.28862,1.28863]$ and $c_2\in[0.064718,0.064719]$ one computes
+$t(2)>0.0206$, $t(2\hz)>0.0326$, $t(2\hp)>0.0265$, and $t(\sqrt8)=0$.
+\end{proof}
+
+\begin{claim}[\ID{TSKAJXY}]\label{comp:tskajxy}
+For a $3$-cell with triangle edges $y_4,y_5,y_6\in[2,2\sqrt2)$, none of them in $[2\hm,2\hp]$,
+and circumradius $\eta(y_4,y_5,y_6)<\sqrt2$, one has $\gamma_3(y_4,y_5,y_6;L)\ge0$.  For a
+$4$-cell with edge lengths $y_1,\dots,y_6\in[2,2\sqrt2]$, none in $[2\hm,2\hp]$, with
+$\Delta>0$ and circumradius $<\sqrt2$, one has $\gamma_4(y;L)\ge0$.
+\end{claim}
+
+Together with Lemma~\ref{lem:2cell} this proves Theorem~\ref{thm:cluster}(1).  (The
+statement is derived from the entries \ID{TSKAJXY-*} and \ID{QZECFIC wt*} of the list in
+Section~\ref{sec:derive}.)
+
+%----------------------------------------------------------------------
+\subsection{The cells around a critical edge}\label{sec:cluster-structure}
+
+Fix a critical edge $e=\{\u_0,\u_1\}$.  A \emph{leaf} of $e$ is a point $\v\in V$ such that
+$[\u_0,\u_1,\v]\in\bar V(2)$ and $h(\{\u_0,\u_1,\v\})<\sqrt2$.  Order the leaves
+$\v_1,\dots,\v_n$ cyclically by azimuth around the axis $\u_0\u_1$, and let $W_i$ be the closed
+wedge with edge $\u_0\u_1$ between the half-planes through $\v_i$ and $\v_{i+1}$ (indices mod
+$n$), with azimuth $\alpha_i=\azim(\u_1-\u_0,\v_i-\u_0,\v_{i+1}-\u_0)$, so $\sum\alpha_i=2\pi$.
+
+\begin{lemma}\label{lem:wedges}
+Every cell $X$ with $e\in E(X)$ lies in one of the wedges $W_i$, and the dihedral angles along
+$e$ of the cells in $W_i$ add up to $\alpha_i$.  In each wedge $W_i$ exactly one of the
+following holds:
+\begin{enumerate}
+\item $h(\{\u_0,\u_1,\v_i,\v_{i+1}\})<\sqrt2$, and the only cell in $W_i$ with edge $e$ is the
+$4$-cell $\conv\{\u_0,\u_1,\v_i,\v_{i+1}\}$;
+\item there are no $4$-cells; there are exactly two $3$-cells with edge $e$, namely
+$\conv\{\u_0,\u_1,\v_i,\xi_i\}$ and $\conv\{\u_0,\u_1,\v_{i+1},\xi'_{i}\}$, where
+$\xi_i,\xi'_i$ are the points at distance $\sqrt2$ from the three vertices on the side of the
+wedge, and the remaining cells in $W_i$ with edge $e$ are $2$-cells.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The $k$-cells ($k\ge2$) with edge $e$ are the cells $\cell(\mathbf u,k)$ with
+$d_1\mathbf u=[\u_0,\u_1]$ (Lemma~\ref{lem:cell-partition}(2)); a $3$- or $4$-cell has a third
+vertex $\u_2$ with $h(d_2\mathbf u)<\sqrt2$, i.e.\ a leaf, and its intersection with a small
+neighbourhood of a point in the interior of $e$ is the wedge of its two faces through $e$.
+A cell with edge $e$ cannot meet the open half-plane through $e$ and a leaf $\v$ in an interior
+point unless it is a $3$- or $4$-cell having $\v$ as a vertex (such points lie in the Rogers
+simplices of lists $[\u_0,\u_1,\v,\dots]$); and $3$- and $4$-cells lie on one side of each of their
+faces.  Hence every cell lies in one wedge.  The angle sum is
+Lemma~\ref{lem:angle-sums} restricted to a wedge (the same local argument).  The dichotomy:
+the Voronoi edge $\Omega(V,\{\u_0,\u_1,\v_i\})$ has an endpoint $\p$ on the side of $W_i$; the
+Rogers simplices on that side are those of lists $[\u_0,\u_1,\v_i,\w]$ with $\omega_3=\p$.  If the
+circumradius of $\{\u_0,\u_1,\v_i,\v_{i+1}\}$ is $<\sqrt2$, then $\v_{i+1}=\w$ and the cells are
+the $4$-cell; otherwise the construction of Definition~\ref{def:cells} yields the $3$-cell at
+$\v_i$, the $3$-cell at $\v_{i+1}$ and $2$-cells in between.
+\end{proof}
+
+In case (1) we call the cell in $W_i$ a $4$-cell of the cluster, in case (2) we call the union
+of the cells of $W_i$ with edge $e$ a \emph{$23$-cell}.  Put
+$g_i=\sum_{X\subset W_i,\ X\in\CL(e)}(\gamma(X,L)\wt(X)+\beta(e,X))$, so $\Gamma(e)=\sum_ig_i$.
+
+We parametrize a $4$-cell of the cluster by $y_1=\abs{\u_0-\u_1}$,
+$y_2=\abs{\v_i-\u_0}$, $y_6=\abs{\v_i-\u_1}$, $y_3=\abs{\v_{i+1}-\u_0}$,
+$y_5=\abs{\v_{i+1}-\u_1}$, $y_4=\abs{\v_i-\v_{i+1}}$, so that the leaves are the triangles
+$(y_1,y_2,y_6)$ and $(y_1,y_3,y_5)$ and $\alpha_i=\dih(y_1,\dots,y_6)$.  A $4$-cell is a
+\emph{quarter} if $y_2,\dots,y_6<2\hm$; other $4$-cells of the cluster are called
+\emph{non-quarters}.  A leaf is \emph{small} if both its edges other than $e$ are subcritical, and
+it has type $\eta^+$ or $\eta^-$ according as its circumradius is $>1.34$ or $\le1.34$.  Put
+$\varepsilon=0.0057$.
+
+%----------------------------------------------------------------------
+\subsection{Inequalities for the cluster}\label{sec:cluster-ineqs}
+
+For a $23$-cell and one of its leaves $\ell$, let $g_3(\ell)$ be the contribution
+$\gamma(X,L)\wt(X)$ of its $3$-cell $X$ at $\ell$.
+
+\begin{claim}\label{comp:cluster}
+The following hold for the $4$-cells and $23$-cells of every cluster ($\alpha$ is the azimuth of
+the wedge and $g$ its contribution; identifiers refer to the inequality list, items in parentheses
+name groups of entries, and Section~\ref{sec:derive} derives each item from the entries).
+\begin{enumerate}[label=\textup{(Q\arabic*)}]
+\item\label{q:qu} \ID{BIXPCGW 9455898160}: a quarter has $g>-0.00569>-\varepsilon$.
+\item\label{q:azim1} \ID{QITNPEA 5653753305}, \ID{6206775865}, \ID{3848804089}: a quarter has
+$g>0.042\alpha-0.0659$, $g>0.00609451\alpha-0.0142852$ and $g>0.161517-0.119482\alpha$.
+\item\label{q:fhbv2} \ID{FHBVYXZv2 a}: a quarter with a leaf of type $\eta^+$ has $g>\varepsilon$.
+\item\label{q:c4} \ID{BIXPCGW 6652007036 a2}, \ID{GCKBQEA}: every $4$-cell has $\alpha<2.8$; every
+wedge has $\alpha>0.606$.
+\item\label{q:qx} (\ID{GLFVCVK4}, \ID{BIXPCGW}, \ID{QITNPEA1 $i$ $j$ 9063653052 A}, \ID{CIHTIUM}):
+every non-quarter has $g\ge0$;
+a non-quarter with $\alpha\ge2.3$ has $g>\varepsilon$; a non-quarter with exactly one small leaf
+has $g>\varepsilon$.
+\item\label{q:gaz9} \ID{QITNPEA 2134082733}, \ID{9939613598} (and \ID{GLFVCVK4}): a non-quarter with
+two small leaves
+has $g>0.213849-0.119482\alpha$; if moreover $y_4>2\hp$, then $g>0.00457511+0.00609451\alpha$.
+\item\label{q:ztg4} (\ID{ZTGIJCF4 $i_3$ $i_4$ $i_5$ $i_6$ 1821661595}, \ID{MKFKQWU},
+\ID{GLFVCVK4}): every $4$-cell has $g>a_5+b_5\alpha$, where $a_5=0.0560305$ and
+$b_5=-0.0445813$.
+\item\label{q:cell3} (\ID{QZECFIC wt$*$}, \ID{CIHTIUM}): every $3$-cell $X$ of a cluster has
+$\gamma(X,L)\wt(X)\ge0.008\dih(X,e)$; with Lemma~\ref{lem:2cell}, every $23$-cell has
+$g\ge0.008\alpha$ and $g\ge g_3(\ell)+g_3(\ell')$ for its leaves $\ell,\ell'$, where
+$g_3\ge0$.
+\item\label{q:quqy} \ID{FHBVYXZ a,b}, \ID{QITNPEA 5400790175 a,b} (and \ID{GLFVCVK4},
+\ID{QZECFIC wt$*$}): if a $4$-cell shares the leaf $\ell$ with a $23$-cell, then
+$g_4+g_3(\ell)>0$ if the $4$-cell is a quarter, and $g_4+g_3(\ell)>\varepsilon$ if it is a
+non-quarter with two small leaves.
+\item\label{q:pem} \ID{PEMKWKU}, \ID{TEWNSCJ}: a $23$-cell with $\alpha\le1.074$ that has a small
+leaf of type $\eta^-$ has $g>a_5+b_5\alpha$.
+\item\label{q:txq} \ID{TXQTPVC}, \ID{IXPOTPA}: a $23$-cell with two small leaves of type $\eta^-$ and
+$1.946\le\alpha\le2.089$ has $g>3\varepsilon$.
+\item\label{q:jsp} \ID{JSPEVYT}: a leaf that is not small has type $\eta^+$.
+\item\label{q:ox3q1h} (\ID{OXLZLEZ 6346351218 $i$ $n$}): if there are four $4$-cells, three of them
+quarters and the
+fourth with exactly two critical edges, which are opposite, then $\sum g>0$.
+\end{enumerate}
+\end{claim}
+
+A quarter has two small leaves.  A $4$-cell with exactly two critical edges that are opposite
+(a \emph{$\beta$-cell}) and all other edges subcritical has two small leaves; so a non-quarter with
+exactly one small leaf is not a $\beta$-cell.  We say that a quarter $Q$ with $g_Q<0$ is
+\emph{cancelled} by a cell or part of a cell with contribution $c$ if $g_Q+c>0$; by~\ref{q:qu}
+any contribution $c>\varepsilon$ cancels a quarter.
+
+\subsection{Proof of the cluster inequality}\label{sec:cluster-proof}
+
+Suppose $\Gamma(e)=\sum g_i<0$.  Non-quarters and $23$-cells contribute $\ge0$
+(\ref{q:qx}, \ref{q:cell3}), so there is a quarter with $g<0$.
+
+\emph{Step 1: shape.}  If every quarter with $g<0$ shares a leaf with a $23$-cell, each such
+quarter is cancelled by the $3$-cell at that leaf (\ref{q:quqy}); different quarters use different
+$3$-cells, and by~\ref{q:cell3} all other contributions are $\ge0$, so $\Gamma>0$.  Hence some
+quarter $Q$ with $g_Q<0$ has $4$-cells on both sides.  Since every $4$-cell has $\alpha<2.8$
+and $2(2.8)<2\pi$, there are $k\ge3$ $4$-cells.  If $k\ge5$, then by~\ref{q:ztg4},
+\ref{q:cell3} and $0.008>b_5$, $\Gamma>k a_5+2\pi b_5\ge5a_5+2\pi b_5>0$.  If $k\in\{3,4\}$ and the
+$4$-cells do not form one block of consecutive wedges, then $k=4$ in blocks of $3$ and $1$, there
+are two $23$-cells, each with $\alpha>0.606$ (\ref{q:c4}), and
+$\Gamma>2(0.606)(0.008)+4a_5+(2\pi-1.212)b_5>0.0077$.  Thus the configuration is one of
+$C_{3,3},C_{4,4},C_{4,3},C_{5,4}$, where $C_{n,k}$ has $n$ leaves, $k$ consecutive $4$-cells and
+$n-k\le1$ $23$-cells.
+
+\emph{Step 2: all leaves are small.}  Let $\ell$ be a non-small leaf; it is $\eta^+$
+(\ref{q:jsp}) and no quarter has $\ell$ as a leaf.  A non-quarter with exactly one small leaf
+cancels a quarter (\ref{q:qx}); a $4$-cell next to the $23$-cell is either a quarter cancelled by
+the adjacent $3$-cell or a non-quarter $\ge0$ (\ref{q:quqy}, \ref{q:qx}).
+\begin{itemize}
+\item $C_{3,3}$: with at least two quarters every leaf is a leaf of a quarter.  With one quarter
+$Q$, the leaf $\ell$ lies between the two non-quarters, each of which then has exactly one small
+leaf and cancels $Q$.
+\item $C_{4,4}$: with two non-adjacent or at least three quarters every leaf is a leaf of a
+quarter.  With two adjacent quarters, $\ell$ lies between the two non-quarters, each of which has
+exactly one small leaf and cancels one quarter.  With one quarter $Q$, a non-quarter adjacent to
+$Q$ has $\ell$ as its other leaf, or $\ell$ lies between two non-quarters whose other leaves are
+small; in both cases a neighbour of $Q$ or a cell next to it has exactly one small leaf and cancels
+$Q$.
+\item $C_{4,3}$ (cells $D|A|B|C$, $D$ the $23$-cell, $B$ the quarter flanked by $4$-cells): the
+leaves of quarters are small; a non-small leaf belongs to a non-quarter $A$ or $C$ with exactly
+one small leaf, which cancels $B$; a quarter among $A,C$ is cancelled by $D$.
+\item $C_{5,4}$ (cells $E|A|B|C|D$, $E$ the $23$-cell): quarters among $A,D$ are cancelled by $E$.
+If at most one of $B,C$ is a quarter with $g<0$, it is cancelled by a non-quarter with exactly one
+small leaf (the non-quarter cells around $\ell$ have this property, and the remaining cells are
+$\ge0$).  So $B$ and $C$ are quarters with $g<0$; the leaves of $B,C$ are small, and $\ell$ is a
+leaf of $E$, say the one between $E$ and $A$, where $A$ is a non-quarter with exactly one small
+leaf, cancelling $B$.  Let $\ell'$ be the other leaf of $E$.  If $\ell'$ is not small, $D$
+cancels $C$ likewise; so $\ell'$ is small.  If $\alpha_E>1.074$, then by~\ref{q:ztg4},
+\ref{q:cell3},
+$\Gamma>0.008\alpha_E+4a_5+b_5(2\pi-\alpha_E)\ge0.008(1.074)+4a_5+b_5(2\pi-1.074)>0.00048$.
+If $\alpha_E\le1.074$ and $\ell'$ is $\eta^-$, then~\ref{q:pem} and \ref{q:ztg4} give
+$\Gamma>5a_5+2\pi b_5>0$.  If $\ell'$ is $\eta^+$, then $D$ is a quarter with an $\eta^+$ leaf
+($g_D>\varepsilon$, \ref{q:fhbv2}) or a non-quarter with two small leaves adjacent to $E$
+($g_D+g_3(\ell')>\varepsilon$, \ref{q:quqy}); either way $C$ is cancelled.
+\end{itemize}
+In all cases $\Gamma>0$; hence all leaves are small.
+
+\emph{Step 3: $C_{5,4}$ does not occur.}  Let $\ell_A,\ell_D$ be the leaves of $E$.  If
+$\alpha_E>1.074$, conclude as in Step~2.  If $\ell_A$ or $\ell_D$ is $\eta^-$, then~\ref{q:pem}
+and~\ref{q:ztg4} give $\Gamma>5a_5+2\pi b_5>0$.  If both are $\eta^+$ and all four $4$-cells are
+quarters, $A$ and $D$ have $\eta^+$ leaves and cancel $B$ and $C$ (\ref{q:fhbv2}).  Otherwise
+some $4$-cell is a non-quarter (with two small leaves), and by~\ref{q:gaz9}, \ref{q:azim1},
+\ref{q:cell3}, \ref{q:c4}, with $\alpha_E\ge0.606$,
+\[
+\Gamma>0.213849+3(0.161517)-0.119482(2\pi-\alpha_E)+0.008\alpha_E>0.0249 .
+\]
+
+\emph{Step 4: $C_{4,3}$ does not occur.}  The cells are $D|A|B|C$ with $D$ the $23$-cell and $B$
+a quarter with $g_B<0$, whose leaves are therefore $\eta^-$ (\ref{q:fhbv2}).  If $A$ (or $C$) is a
+non-quarter, it has two small leaves and shares a leaf with $D$, so it cancels $B$
+(\ref{q:quqy}), while $C$ (or $A$) is $\ge0$ or cancelled by $D$.  If the leaf between $D$ and $A$
+is $\eta^+$ and $A$ is a quarter, $A$ cancels $B$ (\ref{q:fhbv2}); similarly for $C$.  It remains
+that $A,B,C$ are quarters and all leaves are $\eta^-$.  Let $\alpha=\alpha_D$.  If
+$\alpha\ge2.089$, then by~\ref{q:azim1}, \ref{q:cell3},
+$\Gamma>0.008\alpha+3(0.161517)-0.119482(2\pi-\alpha)>0.00013$.  If $\alpha\le1.946$, then
+$\Gamma>0.008\alpha-3(0.0659)+0.042(2\pi-\alpha)\ge0.015568-0.1977+0.042(2\pi-1.946)>0.00002$.
+If $1.946\le\alpha\le2.089$, then $\Gamma>3\varepsilon-3\varepsilon=0$
+by~\ref{q:txq}, \ref{q:qu}.
+
+\emph{Step 5: $C_{3,3}$ does not occur.}  By~\ref{q:azim1} a quarter with $g<0$ has
+$\alpha<0.0659/0.042<1.57$, and a quarter or a non-quarter with $\alpha\ge2.3$ has
+$g>0.042(2.3)-0.0659>\varepsilon$, resp.\ $g>\varepsilon$ (\ref{q:qx}), and cancels a quarter.
+Every $4$-cell has $\alpha<2.8$.  Two quarters with $g<0$ give $2\pi<1.57+1.57+2.8$; one
+quarter with $g<0$ that is not cancelled gives $2\pi<1.57+2.3+2.3$; both are false.
+
+\emph{Step 6: $C_{4,4}$ does not occur.}  All leaves are small; let $q$ be the number of quarters.
+If $q\le2$, then by~\ref{q:azim1}, \ref{q:gaz9},
+$\Gamma>q(0.161517)+(4-q)(0.213849)-2\pi(0.119482)\ge0.750732-0.750728>0$.  If $q=4$,
+$\Gamma>-4(0.0659)+2\pi(0.042)>0.00029$.  If $q=3$, the fourth cell has $y_4\ge2\hm$ and its
+other edges subcritical.  If $y_4\le2\hp$, it is a $\beta$-cell and~\ref{q:ox3q1h} applies.  If
+$y_4>2\hp$, then by~\ref{q:azim1}, \ref{q:gaz9},
+$\Gamma>-3(0.0142852)+0.00457511+2\pi(0.00609451)>0.00001$.
+
+Every case contradicts $\Gamma(e)<0$; this proves Theorem~\ref{thm:cluster}(2).\qed
+
+%----------------------------------------------------------------------
+\subsection{Derivation of Computations~\ref{comp:tskajxy} and~\ref{comp:cluster}}\label{sec:derive}
+
+The statements of Computations~\ref{comp:tskajxy} and~\ref{comp:cluster} follow from entries of the
+inequality list (Section~\ref{sec:cap-nl}) by the deductions below.  An entry states that a property
+$P(y)$ holds for all $y$ in a box; we quote it by its box and by $P$.  For
+$y=(y_1,\dots,y_6)$, the edge lengths of a simplex $\{\v_0,\dots,\v_3\}$ numbered as in
+Section~\ref{sec:geometry}, write $\gamma_4(y)=\gamma_4(y;L)$, $\alpha(y)=\dih_1(y)$, $\Delta(y)$, and
+$R(y)$ for the circumradius; for a triangle with sides $a,b,c$ write $\eta(a,b,c)$ for its
+circumradius and $\gamma_3(a,b,c)=\gamma_3(a,b,c;L)$.  Put $I_-=[2,2\hm)$, $I_0=[2\hm,2\hp]$ and
+$I_+=(2\hp,\sqrt8\,]$ (subcritical, critical and supercritical lengths), and $\varepsilon=0.0057$.
+
+\emph{Symmetries.}  $\gamma_4$, $\Delta$ and $R$ are invariant under the $24$ permutations of the
+vertices.  The transpositions $\v_2\leftrightarrow\v_3$ and $\v_0\leftrightarrow\v_1$ act by
+$y\mapsto(y_1,y_3,y_2,y_4,y_6,y_5)$ and $y\mapsto(y_1,y_6,y_5,y_4,y_3,y_2)$; they fix $\alpha$, the
+group they generate acts transitively on $\{y_2,y_3,y_5,y_6\}$, and the first exchanges the faces
+$(y_1,y_2,y_6)$ and $(y_1,y_3,y_5)$ through $\v_0\v_1$.  $\gamma_3$ and $\eta$ are symmetric.
+
+\emph{Cells of a cluster.}  A $4$-cell of $\CL(e)$, parametrized as in
+Section~\ref{sec:cluster-structure}, has $y_1\in I_0$, $y_2,\dots,y_6\in[2,\sqrt8)$ (an edge of a
+simplex of circumradius $<\sqrt2$ is shorter than $2\sqrt2$), $R(y)<\sqrt2$, $\Delta(y)>0$, azimuth
+$\alpha(y)$ and contribution $g=\gamma_4(y)/k(y)+\beta(y)$, where $k(y)\ge1$ is the number of
+critical edges and $\beta(y)=\beta(e,X)$.  As $0\le\beta_0\le0.005$ on $[\hm,\hp]$, $\beta(y)\ge-0.005$,
+and $\beta(y)=0$ unless $y_4\in I_0$ and $y_2,y_3,y_5,y_6\in I_-$ (a \emph{$\beta$-cell}).  Its
+faces through $e$ are its leaves; they have circumradius $\le R(y)<\sqrt2$, since a face of a
+simplex has circumradius at most that of the simplex.  The $3$-cell of a $23$-cell at a leaf $\ell$
+with edges $y_1=\abs e$, $y_2$, $y_6$ is the simplex with edge lengths
+$(y_1,y_2,\sqrt2,\sqrt2,\sqrt2,y_6)$; here $\eta(\ell)<\sqrt2$, its contribution is
+$g_3(\ell)=\gamma_3(y_1,y_2,y_6)/k_3$, $k_3$ being the number of critical edges among $y_1,y_2,y_6$, and
+its dihedral angle along $e$ is $d(\ell)=\dih_1(y_1,y_2,\sqrt2,\sqrt2,\sqrt2,y_6)$.  By
+Lemmas~\ref{lem:wedges} and~\ref{lem:gamma-formulas}(3), a $23$-cell with leaves $\ell,\ell'$ and
+azimuth $\alpha$ has $\alpha\ge d(\ell)+d(\ell')$ and
+\begin{equation}\label{eqn:g23}
+g=g_3(\ell)+g_3(\ell')+\bigl(\alpha-d(\ell)-d(\ell')\bigr)\,t(y_1),\qquad t(y_1)>0.008
+\end{equation}
+by Lemma~\ref{lem:2cell}.
+
+\emph{Rescaled forms.}  Let $m(t)=\arctan(\sqrt t)/\sqrt t$ for $t>0$ and $m(0)=1$.  Let $\Delta>0$.
+By Lemma~\ref{lem:CM}(3),(5), if the number $a$ of Lemma~\ref{lem:CM}(5) at a vertex is positive,
+the solid angle there is $(\sqrt\Delta/a)\,m(\Delta/4a^2)$, and if $\Delta_4>0$, then
+$\dih_1=(\sqrt{4x_1\Delta}/\Delta_4)\,m(4x_1\Delta/\Delta_4^2)$; likewise at the other vertices and
+edges.  Hence, if these hypotheses hold at the vertices and edges that occur in~\eqref{eqn:gamma},
+$\gamma_4=\sqrt\Delta\,G_4$ and $\gamma_3=\sqrt\Delta\,G_3$, where $G_4,G_3$ arise from~\eqref{eqn:gamma}
+by dividing each term by $\sqrt\Delta$ and using these expressions (the edges with $L(y_e/2)=0$ are
+omitted); these are the functions \texttt{\dots\_div\_sqrtdelta} of the list.  For a $3$-cell with
+$\eta<\sqrt2$ and edges in $[2,\sqrt8)$ the hypotheses hold: the triangle is acute
+($c^2<8\le a^2+b^2$ for its longest side $c$), so the apex projects to an interior point of the
+triangle and the dihedral angles along the triangle's edges are $<\pi/2$; and at each vertex of the
+triangle the three edge vectors have pairwise positive inner products (the angles of an acute
+triangle and the base angles of isosceles triangles are acute), so $a>0$.
+
+\begin{lemma}[$23$-cells]\label{lem:23cell}
+Let $W_i$ be a wedge of type~(2) in Lemma~\ref{lem:wedges} with azimuth $\alpha<\pi$, and let $y$ be
+the edge lengths of $\{\u_0,\u_1,\v_i,\v_{i+1}\}$, parametrized as for $4$-cells.  Then
+$\Delta(y)>0$, $\alpha=\alpha(y)$ and $R(y)\ge\sqrt2$.  If $y_4>\sqrt8$, then $y'=(y_1,y_2,y_3,\sqrt8,
+y_5,y_6)$ satisfies $\Delta(y')>0$, $R(y')\ge\sqrt2$ and $\alpha(y')<\alpha$.
+\end{lemma}
+
+\begin{proof}
+The four points are not coplanar since $0<\alpha<\pi$, so $\alpha(y)=\alpha$; by Lemma~\ref{lem:wedges}
+their circumradius is $\ge\sqrt2$.  Rotate $\v_{i+1}$ about the line $\u_0\u_1$; at azimuth
+$\theta\in[0,\pi]$ from $\v_i$ its distance $y_4(\theta)$ from $\v_i$ increases strictly with $\theta$,
+and $y_4(\alpha)=y_4$.  Let $\mathbf c$ be the midpoint of $\u_0\u_1$ and $\mathbf e$ the unit vector
+from $\u_0$ to $\u_1$.  A point $\x$ with $\abs{\x-\u_0},\abs{\x-\u_1}\in[2,\sqrt8]$ has
+$\abs{(\x-\mathbf c)\cdot\mathbf e}\le2/y_1$ and $\abs{\x-\mathbf c}^2\in[4-y_1^2/4,\,8-y_1^2/4]$.  So
+for $\theta=0$, writing the two points in coordinates along $\mathbf e$ and orthogonal to it,
+$y_4(0)^2\le(4/y_1)^2+\bigl(\sqrt{8-y_1^2/4}-\sqrt{4-y_1^2/4-4/y_1^2}\bigr)^2
+\le(2/\hm)^2+\bigl(\sqrt{8-\hm^2}-\sqrt{4-\hp^2-1/\hm^2}\bigr)^2<4.3<8$.  If $y_4>\sqrt8$, there is
+$\theta_0\in(0,\alpha)$ with $y_4(\theta_0)=\sqrt8$; the simplex there has $\Delta(y')>0$, dihedral
+angle $\alpha(y')=\theta_0<\alpha$, and circumradius at least half its edge $\sqrt8$.
+\end{proof}
+
+\emph{Computation~\ref{comp:tskajxy}, $3$-cells, and $\gamma_3\ge0$.}  The entries
+\ID{QZECFIC wt0 corner}, \ID{QZECFIC wt0}, \ID{QZECFIC wt0 sqrt8}, \ID{QZECFIC wt1}, \ID{QZECFIC wt2 A}
+state, with $(a,b,c)$ the sides of the triangle and $D$ the rescaled dihedral angle along the side
+$a$ (so $\dih=\sqrt\Delta\,D$ and $D>0$):
+$G_3\ge0$ on $[2,2.01]^3$; $G_3>0$ on $[2.01,2\hm]\times[2,2\hm]^2$;
+$G_3>0$ or $\eta^2>2$ on $[2\hp,\sqrt8]\times[2,2\hm]^2$; $G_3>0.008D$ or $\eta^2>2$ on
+$[2\hm,2\hp]\times[2,2\hm]^2$; $G_3/2>0.008D$ or $\eta^2>2$ on $[2\hm,\sqrt8]^2\times[2,2\hm]$.
+Here the weights $L(y/2)$ of $G_3$ are those of $\gamma_3$ (they vanish for $y\ge2\hz$, which the
+list expresses by the factors \texttt{h0cut}).  \ID{CIHTIUM} states $\eta^2>2$ on $[2\hm,\sqrt8]^3$.
+Let $a\ge b\ge c$ be the sides of a triangle with $\eta<\sqrt2$ and sides in $[2,\sqrt8)$.  Then
+$c<2\hm$ by \ID{CIHTIUM}.  If $a<2\hm$, the first or second entry applies; if $b\ge2\hm$, the fifth;
+if $b<2\hm\le a$, the fourth or third.  In all cases $G_3\ge0$, hence $\gamma_3=\sqrt\Delta\,G_3\ge0$.
+This proves the first statement of Computation~\ref{comp:tskajxy}, and moreover
+\begin{equation}\label{eqn:g3pos}
+\gamma_3(a,b,c)\ge0\quad\text{for every triangle with sides in }[2,\sqrt8)\text{ and }\eta<\sqrt2.
+\end{equation}
+
+\emph{Computation~\ref{comp:tskajxy}, $4$-cells.}  Let $y$ be as stated.  By symmetry we may assume
+$y_1=\max_iy_i$ and $y_2=\max(y_2,y_3,y_5,y_6)$.  The entries used are the following (each on the
+stated box, every other variable in $[2,2\hm]$, and with the additional disjuncts $y_1<y_j$ or
+$y_2<y_j$, $j\in\{3,5,6\}$, where indicated by ``sym''): \ID{TSKAJXY-RIBCYXU sharp}: $\gamma_4\ge0$
+on $[2,2.001]^6$; \ID{TSKAJXY-RIBCYXU sym}: $\gamma_4>0$ for $y_1\in[2.001,2\hm]$ (sym in $y_1$ and
+$y_2$); \ID{TSKAJXY-TADIAMB}: $R^2>2$ for $y_1,y_2\in[2\hp,\sqrt8]$, all other $y_j\in[2,\sqrt8]$;
+\ID{TSKAJXY-IYOUOBF sym}: $\gamma_4\ge0$ for $y_1\in[2\hp,\sqrt8]$, $y_2\in[2.001,2\hm]$ (sym in $y_2$);
+\ID{TSKAJXY-IYOUOBF sharp v2}: $\gamma_4\ge0$ for $y_1\in[2\hp,\sqrt8]$, $y_2,y_3,y_5,y_6\in[2,2.001]$;
+\ID{TSKAJXY-WKGUESB sym}: $\gamma_4>0$ for $y_1,y_4\in[2\hp,\sqrt8]$, $y_2\in[2.01,2\hm]$ (sym in $y_2$,
+and the disjunct $y_1<y_4$); \ID{TSKAJXY-XLLIPLS}: $\gamma_4>0$ for $y_1\in[2\hp,\sqrt8]$,
+$y_4\in[2\hp,2.8]$, $y_2,y_3,y_5,y_6\in[2,2.01]$; and, for $y_1,y_4\in[2.8,\sqrt8]$,
+$y_2,y_3,y_5,y_6\in[2,2.01]$, \ID{TSKAJXY-GXSABWC DIV}: $G_4\ge0$ or $\Delta<0$,
+\ID{TSKAJXY-eulerA}: $a>0$ at $\v_0$; and \ID{TSKAJXY-delta\_x4}: $\Delta_4>0$ when $y_3,y_6\in[2.8,\sqrt8]$
+and $y_1,y_2,y_4,y_5\in[2,2.01]$.  After renumbering the vertices, these two apply at every vertex
+and along each of the edges $y_2,y_3,y_5,y_6$ (each vertex lies on one of the two long edges, and the
+long edges are opposite).  If $y_1<2\hm$, all
+edges are $<2\hm$ and \ID{RIBCYXU sharp} or \ID{sym} applies.  Let $y_1>2\hp$.  If some
+$y_j>2\hp$, $j\in\{2,3,5,6\}$, then a symmetry fixing $y_1$ moves it to $y_2$ and \ID{TADIAMB}
+contradicts $R<\sqrt2$; so $y_2,y_3,y_5,y_6<2\hm$.  If $y_4<2\hm$, \ID{IYOUOBF sym} or \ID{sharp v2}
+applies.  If $y_4>2\hp$, then \ID{WKGUESB sym} applies if $y_2\ge2.01$ and \ID{XLLIPLS} if
+$y_2\le2.01$ and $y_4\le2.8$; otherwise $y_1\ge y_4\ge2.8$, the rescaled form is valid (the edges
+$y_1,y_4\ge2\hz$ have weight $0$), and $\gamma_4=\sqrt\Delta\,G_4\ge0$.
+
+\emph{Computation~\ref{comp:cluster}.}  We go through the items; $g$, $y$ refer to a $4$-cell or a
+$23$-cell of a cluster as above.  \ID{GLFVCVK4 2477216213} states, for $y_1\in I_0$ and
+$y_2,\dots,y_6\in[2,\sqrt8]$: $\gamma_4>0$, or $R^2>2$, or
+$(y_1-\hm-\hp)^2+\sum_{j\ge2}(y_j-2)^2<(\hp-\hm)^2$.  The last alternative forces
+$y_2,\dots,y_6<2+(\hp-\hm)<2\hm$.  Hence
+\begin{equation}\label{eqn:qxpos}
+\gamma_4(y)>0\quad\text{for every non-quarter.}
+\end{equation}
+\begin{itemize}
+\item[\ref{q:qu}--\ref{q:fhbv2}] A quarter has $k=1$ and $\beta=0$, so $g=\gamma_4$, and the entries
+are stated on the box $I_0\times[2,2\hm]^5$ (for~\ref{q:fhbv2}: $\gamma_4>\varepsilon$ or $R^2>2$
+or $\eta(y_1,y_3,y_5)<1.34$; the other leaf is moved to this position by
+$\v_2\leftrightarrow\v_3$).
+\item[\ref{q:c4}] Both entries are stated on $I_0\times[2,\sqrt8]^5$, which contains the
+$4$-cells.  For a $23$-cell with $\alpha\ge\pi$ there is nothing to prove; if $\alpha<\pi$, apply
+\ID{GCKBQEA} to $y$ or, if $y_4>\sqrt8$, to $y'$ of Lemma~\ref{lem:23cell}: $\alpha\ge\alpha(y')>0.606$.
+\item[\ref{q:qx}] By~\eqref{eqn:qxpos}, $\gamma_4/k\ge0$; if $\beta\ne0$, the cell is a
+$\beta$-cell, $k=2$, and \ID{GLFVCVK4a 8328676778} ($\gamma_4/2+\beta>0$ or $R^2>2$ on
+$I_0\times I_-^2\times I_0\times I_-^2$) gives $g>0$.  If $\alpha\ge2.3$:
+\ID{BIXPCGW 7080972881 a2} and \ID{BIXPCGW 1738910218 a2} state $\alpha<2.3$ if $y_2\ge2\hm$,
+resp.\ if $y_4\le2\hp$ (all other edges in $[2,\sqrt8]$); by symmetry $y_2,y_3,y_5,y_6<2\hm$ and
+$y_4>2\hp$, so $k=1$, $\beta=0$, and \ID{BIXPCGW 7274157868 a} gives $g=\gamma_4>\varepsilon$.  If
+exactly one leaf is small, by symmetry $(y_1,y_2,y_6)$ is small and $y_3\ge2\hm$; then $y_5<2\hm$ by
+\ID{CIHTIUM} applied to the leaf $(y_1,y_3,y_5)$, $\beta=0$, and the entry
+\ID{QITNPEA1 $i$ $j$ 9063653052 A} for $y_3\in I_0$ ($i=1$) or $I_+$ ($i=2$) and $y_4\in I_-,I_0,I_+$
+($j=0,1,2$), which states $\gamma_4/k>\varepsilon$ or $R^2>2$ with $k=1+[i=1]+[j=1]$, gives
+$g>\varepsilon$.
+\item[\ref{q:gaz9}] Both entries have $y_2,y_3,y_5,y_6\in[2,2\hm]$.  \ID{QITNPEA 9939613598}
+($y_4\in[2\hp,\sqrt8]$) states $\gamma_4-0.00457511-0.00609451\alpha>0$ or $R^2>2$, and here $g=\gamma_4$.
+\ID{QITNPEA 2134082733} ($y_4\in[2\hm,\sqrt8]$) states $\gamma_4/2-0.005-0.213849+0.119482\alpha>0$ or
+$R^2>2$, and $g\ge\gamma_4/2-0.005$ by~\eqref{eqn:qxpos} and $k\le2$.
+\item[\ref{q:ztg4}] By symmetry let $y_2=\min(y_2,y_3,y_5,y_6)$.  \ID{MKFKQWU} states $R^2>2$ if
+$y_2,y_3,y_5,y_6\ge2\hm$, so $y_2<2\hm$.  For $i_j=[y_j\ge2\hm]$ ($j=3,\dots,6$) the entry
+\ID{ZTGIJCF4 $i_3$ $i_4$ $i_5$ $i_6$ 1821661595} states, for $y_1\in I_0$, $y_2\in[2,2\hm]$ and
+$y_j\in[2,2\hm]$ or $[2\hm,\sqrt8]$ according to $i_j$: $\gamma_4/w+m(-0.005)>a_5+b_5\alpha$ or $R^2>2$,
+where $w=1+\sum i_j\ge k$, and $m=1$ if $w=2$ and $i_4=1$, $m=0$ otherwise.  For a quarter $w=k=1$,
+$m=0$, $\beta=0$; otherwise $\gamma_4/k\ge\gamma_4/w$ by~\eqref{eqn:qxpos}, and $\beta\ge-0.005m$
+(a $\beta$-cell has $w=2$, $i_4=1$).  So $g>a_5+b_5\alpha$.
+\item[\ref{q:cell3}] Let $\ell=(y_1,y_2,y_6)$.  If $y_2,y_6<2\hm$, then $k_3=1$ and the entry
+\ID{QZECFIC wt1} (with $a=y_1$) gives $\gamma_3=\sqrt\Delta\,G_3>0.008\sqrt\Delta\,D=0.008\,d(\ell)$.
+Otherwise, by symmetry and \ID{CIHTIUM}, $y_2\ge2\hm>y_6$, and \ID{QZECFIC wt2 A} gives
+$\gamma_3/2>0.008\,d(\ell)$; this is the claim if $k_3=2$, and if $k_3=1$ use~\eqref{eqn:g3pos}.
+With~\eqref{eqn:g23}, $g\ge0.008(d(\ell)+d(\ell')+\alpha-d(\ell)-d(\ell'))=0.008\alpha$ and
+$g\ge g_3(\ell)+g_3(\ell')$, $g_3\ge0$.
+\item[\ref{q:quqy}] Let the quarter or non-quarter have the leaf $\ell=(y_1,y_2,y_6)$ (after
+$\v_2\leftrightarrow\v_3$); $\ell$ is small, so $g_3(\ell)=\gamma_3(y_1,y_2,y_6)\ge0$
+by~\eqref{eqn:g3pos}.  For a quarter, \ID{FHBVYXZ a} and \ID{FHBVYXZ b} state on $I_0\times[2,2\hm]^5$:
+$\gamma_4>0$ or $R^2>2$ or $\eta(\ell)<1.34$; and $\gamma_4+\gamma_3(\ell)>0$ or $R^2>2$ or
+$\eta(\ell)>1.34$.  For a non-quarter with two small leaves ($y_4\ge2\hm$), \ID{QITNPEA 5400790175 a}
+and \ID{b} state the same with $\gamma_4/2-0.005$ in place of $\gamma_4$ and $\varepsilon$ in place
+of $0$, and $g\ge\gamma_4/2-0.005$ as in~\ref{q:gaz9}.  As $R<\sqrt2$, the first entry applies
+if $\eta(\ell)\ge1.34$ and the second if $\eta(\ell)\le1.34$; with $g_3(\ell)\ge0$ this gives the
+claim.
+\item[\ref{q:pem}] Let $y$ be as in Lemma~\ref{lem:23cell}, numbered so that $\ell'=(y_1,y_3,y_5)$ is that leaf, and let
+$\ell=(y_1,y_2,y_6)$ be the other one.  If $\ell$ is of type $\eta^-$, it is small (\ref{q:jsp}),
+both $3$-cells have $k_3=1$, and by~\eqref{eqn:g23} $g\ge
+F(y):=\gamma_3(y_1,y_2,y_6)+\gamma_3(y_1,y_3,y_5)+0.008(\alpha(y)-d(\ell)-d(\ell'))$; \ID{TEWNSCJ}
+states $F>a_5+b_5\alpha$, or $R^2<2$, or one leaf has $\eta>1.34$, for $y_1\in I_0$,
+$y_2,y_3,y_5,y_6\in[2,2\hm]$, $y_4\in[2,\sqrt8]$.  If $\ell$ is of type $\eta^+$, then
+by~\eqref{eqn:g23} and~\ref{q:cell3} $g\ge F'(y):=\gamma_3(y_1,y_3,y_5)+0.008(\alpha(y)-d(\ell'))$,
+and \ID{PEMKWKU} states $F'>a_5+b_5\alpha$, or $R^2<2$, or $\alpha>1.074$, or
+$\eta(y_1,y_2,y_6)^2>2$, or $\eta(y_1,y_2,y_6)<1.34$, or $\eta(y_1,y_3,y_5)>1.34$, for $y_1\in I_0$,
+$y_2,y_6\in[2,\sqrt8]$, $y_3,y_5\in[2,2\hm]$, $y_4\in[2,\sqrt8]$.  If $y_4\le\sqrt8$, apply the entry to
+$y$.  If $y_4>\sqrt8$, apply it to $y'$ of Lemma~\ref{lem:23cell}: as $b_5<0$ and $\alpha(y')<\alpha$,
+$g\ge F(y)\ge F(y')>a_5+b_5\alpha(y')\ge a_5+b_5\alpha$, and the same for $F'$.
+\item[\ref{q:txq}] Both leaves are small and of type $\eta^-$, so $g\ge F(y)$ as above, and
+$y_4\le y_5+y_6<4\hm$.  \ID{TXQTPVC} states $F>3\varepsilon$ or $R^2<2$ or $\alpha\notin[1.946,2.089]$
+or a leaf has $\eta>1.34$, for $y_4\in[2,\sqrt8]$ (other boxes as for \ID{TEWNSCJ}).
+\ID{IXPOTPA} covers $y_4\in[\sqrt8,4\hm]$, with the condition on $\alpha$ expressed through
+Lemma~\ref{lem:CM}(3): for $\alpha\in[1.946,2.089]$ one has $\Delta_4<0$ and
+$4x_1\Delta/\Delta_4^2=\tan^2\alpha\in[3.07,6.45]$.
+\item[\ref{q:jsp}] \ID{JSPEVYT} states $\eta^2>1.34^2$ on $[2\hm,\sqrt8]^2\times[2,\sqrt8]$; a leaf that is
+not small has two sides $\ge2\hm$.
+\item[\ref{q:ox3q1h}] Let the $\beta$-cell $X_1$ and the quarters $X_2,X_3,X_4$ be the cells of the
+cluster in cyclic order, with spine length $y$, let $c$ be the edge of $X_1$ opposite the spine, and
+for consecutive cells $X_j,X_{j+1}$ let $a_{j,j+1},b_{j,j+1}\in[2,2\hm)$ be the lengths of the two
+edges of their common leaf other than the spine.  The list contains, for $46$ records $n$, five
+entries \ID{OXLZLEZ 6346351218 $i$ $n$} with rational constants $p_n$, $q_{n,j}$, $r_{n,j}$, $s_{n,j}$:
+for $j=1,\dots,4$ (entry $i=j$), on a box $B_{n,j}$,
+\[
+\gamma_4(X_j)/w_j+[j=1]\beta(X_1)+p_n\,\alpha(X_j)+q_{n,j}\,y+r_{n,j}\,\sigma(X_j)+s_{n,j}>0,
+\]
+where $w_1=2$, $w_j=1$ for $j\ge2$, and $\sigma(X_j)$ is the sum of the four edges of $X_j$ adjacent to
+the spine; and (entry $i=0$), for $y$ in the spine interval of record $n$ and $z_{j,j+1}\in[2,2\hm]$,
+\[
+2\pi p_n+\textstyle\sum_jq_{n,j}\,y+\sum_j2(r_{n,j}+r_{n,j+1})\,z_{j,j+1}+\sum_js_{n,j}<0 .
+\]
+Here $g(X_1)=\gamma_4(X_1)/2+\beta(X_1)$ and $g(X_j)=\gamma_4(X_j)$ for $j\ge2$.  Since
+$\sum_j\alpha(X_j)=2\pi$ and
+$\sum_jr_{n,j}\sigma(X_j)=\sum_j(r_{n,j}+r_{n,j+1})(a_{j,j+1}+b_{j,j+1})$ (indices mod $4$), adding the
+four inequalities and subtracting the last one at $z_{j,j+1}=(a_{j,j+1}+b_{j,j+1})/2$ gives
+$\sum_jg(X_j)>0$.  The boxes restrict $y$ and $c$ (both in
+$I_0$) and the edges opposite the spine of the quarters (in $[2,2\hm]$) to dyadic subintervals; the
+program \file{ox3q1h.py} (Section~\ref{sec:cap-nl}) checks that the $46$ records cover
+$I_0\times I_0\times[2,2\hm]^3$, that in every cell entry the remaining edges range over
+$[2,2\hm]$, that the four cell entries of a record have the same coefficient $p_n$ of $\alpha$, and
+that its combination entry has the coefficients $2\pi p_n$, $\sum_jq_{n,j}$, $2(r_{n,j}+r_{n,j+1})$,
+$\sum_js_{n,j}$ and the same spine interval.
+\end{itemize}

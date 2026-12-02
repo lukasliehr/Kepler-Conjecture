@@ -1,0 +1,78 @@
+%======================================================================
+\section{Reduction to a local inequality}\label{sec:reduction}
+%======================================================================
+
+A packing $V$ is \emph{saturated} if every $\p\in\R^3$ satisfies $\abs{\p-\v}<2$ for some
+$\v\in V$.  Every packing is contained in a saturated packing (Zorn's lemma, or a direct
+construction adding points of a countable dense set one by one), and enlarging a packing does not
+decrease $\delta(V,r)$.  Hence it suffices to prove Theorem~\ref{thm:kepler} for saturated
+packings.
+
+\begin{lemma}\label{lem:count}
+Let $V$ be a packing.
+\begin{enumerate}
+\item $\card(V\cap \bar B(\p,r))\le (r+1)^3$ for every $\p$ and $r\ge0$.
+\item For $a\ge0$ there is $C(a)$ such that
+$\card\{\v\in V: r-a\le\abs{\v}\le r+a\}\le C(a)\,r^2$ for $r\ge1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The balls $B(\v,1)$, $\v\in V\cap\bar B(\p,r)$, are disjoint and lie in $B(\p,r+1)$; compare
+volumes.  For (2) the balls lie in the shell $r-a-1<\abs\x<r+a+1$, of volume $O(r^2)$.
+\end{proof}
+
+The \emph{Voronoi cell} of $\v\in V$ is
+$\Omega(V,\v)=\{\x:\abs{\x-\v}\le\abs{\x-\w}\ \forall\w\in V\}$.
+
+\begin{lemma}\label{lem:voronoi}
+Let $V$ be saturated.  Then $\Omega(V,\v)\subset B(\v,2)$, and $\Omega(V,\v)$ is the
+intersection of the finitely many half-spaces $H_\w=\{\x:\abs{\x-\v}\le\abs{\x-\w}\}$,
+$\w\in V$, $0<\abs{\w-\v}<4$; it is a compact convex polyhedron.  The Voronoi cells cover
+$\R^3$ and two different cells meet in a set of measure zero.
+\end{lemma}
+
+\begin{proof}
+If $\abs{\x-\v}\ge2$, saturation gives $\w$ with $\abs{\x-\w}<2\le\abs{\x-\v}$, so
+$\x\notin\Omega=\Omega(V,\v)$.  Let $\Omega'$ be the intersection of the $H_\w$ with
+$0<\abs{\w-\v}<4$, and suppose $\x\in\Omega'\setminus\Omega$.  The segment from $\v$ to $\x$
+meets the compact convex set $\Omega$ in a segment $[\v,\x']$ with $\x'\in\Omega\subset B(\v,2)$,
+so there is a point $\q\in(\x',\x]$ with $\q\in B(\v,2)\cap\Omega'\setminus\Omega$.  Pick
+$\w\in V$ with $\abs{\q-\w}<\abs{\q-\v}$.  Then $\abs{\w-\v}<2\abs{\q-\v}<4$, so
+$\q\in\Omega'\subset H_\w$, a contradiction.  Every point lies in the cell of a nearest point of
+$V$ (it exists because $V\cap\bar B(\x,2)$ is finite and nonempty), and two cells meet inside a
+bisecting plane.
+\end{proof}
+
+\begin{definition}\label{def:negligible}
+Let $V$ be saturated.  A function $G:V\to\R$ is \emph{negligible} if there is $c_1$ with
+$\sum_{\v\in V\cap B(\0,r)}G(\v)\le c_1r^2$ for all $r\ge1$, and \emph{fcc-compatible} if
+$4\sqrt2\le\vol\Omega(V,\v)+G(\v)$ for all $\v\in V$.
+\end{definition}
+
+The number $4\sqrt2$ is the volume of the Voronoi cell (a rhombic dodecahedron) of the
+face-centred cubic packing, and $\frac{4\pi/3}{4\sqrt2}=\frac{\pi}{\sqrt{18}}$.
+
+\begin{lemma}\label{lem:reduction}
+If a saturated packing $V$ admits a negligible fcc-compatible $G$, then there is $c$ with
+$\delta(V,r)\le\pi/\sqrt{18}+c/r$ for all $r\ge1$.
+\end{lemma}
+
+\begin{proof}
+Let $N=\card(V\cap B(\0,r+1))$.  The union of the unit balls meets $B(\0,r)$ only in balls
+centred in $B(\0,r+1)$, so $\vol(B(\0,r)\cap\bigcup B(\v,1))\le N\cdot 4\pi/3$.  The Voronoi
+cells of the points of $V\cap B(\0,r+1)$ lie in $B(\0,r+3)$ and overlap in null sets, so
+\[
+4\sqrt2\,N\le\sum_{\v\in V\cap B(\0,r+1)}\bigl(\vol\Omega(V,\v)+G(\v)\bigr)
+\le\vol B(\0,r+3)+c_1(r+1)^2 .
+\]
+Dividing by $\vol B(\0,r)=4\pi r^3/3$,
+\[
+\delta(V,r)\le\frac{4\pi/3}{4\sqrt2}\Bigl(1+\frac3r\Bigr)^3+\frac{c_1(r+1)^2}{4\sqrt2\,r^3}
+\le\frac{\pi}{\sqrt{18}}+\frac{c}{r}. \qedhere
+\]
+\end{proof}
+
+Thus Theorem~\ref{thm:kepler} follows once we construct, for every saturated packing, a
+negligible fcc-compatible function.  This is done in Section~\ref{sec:clusters}
+(Theorem~\ref{thm:G}), using the main estimate (Theorem~\ref{thm:main-estimate}).

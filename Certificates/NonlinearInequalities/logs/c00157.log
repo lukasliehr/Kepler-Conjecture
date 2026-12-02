@@ -1,0 +1,51 @@
+OK 7850 prep-4667071578,7 boxes=129335 time=26.85
+OK 7851 prep-4667071578,8 boxes=126240 time=20.91
+OK 7852 prep-4680581274 2x,0 boxes=6112 time=1.02
+OK 7853 prep-4680581274 delta issue-cayleyR,0 boxes=13 time=0.01
+OK 7854 prep-4680581274 delta issue-cayleyR,1 boxes=11 time=0.00
+OK 7855 prep-4680581274 delta issue-cayleyR,2 boxes=11 time=0.00
+OK 7856 prep-4680581274 delta issue-cayleyR,3 boxes=17 time=0.01
+OK 7857 prep-4680581274 delta issue-cayleyR,4 boxes=11 time=0.00
+OK 7858 prep-4680581274 delta issue-cayleyR,5 boxes=15 time=0.01
+OK 7859 prep-4680581274 delta issue-cayleyR,6 boxes=11 time=0.00
+OK 7860 prep-4680581274 delta issue-cayleyR,7 boxes=17 time=0.01
+OK 7861 prep-4680581274 delta issue-cayleyR,8 boxes=13 time=0.01
+OK 7862 prep-4680581274 delta issue-cayleyR,9 boxes=15 time=0.01
+OK 7863 prep-4680581274 delta issue-cayleyR,10 boxes=13 time=0.01
+OK 7864 prep-4680581274 delta issue-cayleyR,11 boxes=23 time=0.01
+OK 7865 prep-4680581274 delta issue-cayleyR,12 boxes=17 time=0.01
+OK 7866 prep-4680581274 delta issue-cayleyR,13 boxes=21 time=0.01
+OK 7867 prep-4680581274 delta issue-cayleyR,14 boxes=21 time=0.02
+OK 7868 prep-4680581274 delta issue-cayleyR,15 boxes=23 time=0.02
+OK 7869 prep-4680581274 delta issue-cayleyR,16 boxes=11 time=0.01
+OK 7870 prep-4680581274 delta issue-cayleyR,17 boxes=19 time=0.01
+OK 7871 prep-4680581274 delta issue-cayleyR,18 boxes=5 time=0.00
+OK 7872 prep-4680581274 delta issue-cayleyR,19 boxes=27 time=0.02
+OK 7873 prep-4680581274 delta issue-cayleyR,20 boxes=39 time=0.02
+OK 7874 prep-4680581274 delta issue-cayleyR,21 boxes=21 time=0.01
+OK 7875 prep-4680581274 delta issue-cayleyR,22 boxes=15 time=0.01
+OK 7876 prep-4680581274 delta issue-cayleyR,23 boxes=17 time=0.01
+OK 7877 prep-4680581274 delta issue-cayleyR,24 boxes=21 time=0.01
+OK 7878 prep-4680581274 delta issue-cayleyR,25 boxes=15 time=0.01
+OK 7879 prep-4680581274 delta issue-cayleyR,26 boxes=11 time=0.01
+OK 7880 prep-4680581274 delta issue-cayleyR,27 boxes=15 time=0.01
+OK 7881 prep-4680581274 delta issue-cayleyR,28 boxes=15 time=0.01
+OK 7882 prep-4680581274 delta issue-cayleyR,29 boxes=25 time=0.02
+OK 7883 prep-4680581274 delta issue-cayleyR,30 boxes=31 time=0.02
+OK 7884 prep-4680581274 delta issue-cayleyR,31 boxes=13 time=0.01
+OK 7885 prep-4680581274 delta issue-cayleyR,32 boxes=23 time=0.01
+OK 7886 prep-4680581274 delta issue-cayleyR,33 boxes=25 time=0.01
+OK 7887 prep-4680581274 delta issue-cayleyR,34 boxes=27 time=0.01
+OK 7888 prep-4680581274 delta issue-cayleyR,35 boxes=17 time=0.01
+OK 7889 prep-4680581274 delta issue-cayleyR,36 boxes=19 time=0.01
+OK 7890 prep-4680581274 delta issue-cayleyR,37 boxes=17 time=0.01
+OK 7891 prep-4680581274 delta issue-cayleyR,38 boxes=17 time=0.01
+OK 7892 prep-4680581274 delta issue-cayleyR,39 boxes=11 time=0.00
+OK 7893 prep-4680581274 delta issue-cayleyR,40 boxes=15 time=0.01
+OK 7894 prep-4680581274 delta issue-cayleyR,41 boxes=15 time=0.01
+OK 7895 prep-4680581274 delta issue-cayleyR,42 boxes=25 time=0.02
+OK 7896 prep-4680581274 delta issue-cayleyR,43 boxes=15 time=0.01
+OK 7897 prep-4680581274 delta issue-cayleyR,44 boxes=23 time=0.01
+OK 7898 prep-4680581274 delta issue-cayleyR,45 boxes=17 time=0.01
+OK 7899 prep-4680581274 delta issue-cayleyR,46 boxes=13 time=0.01
+SUMMARY problems=50 failures=0

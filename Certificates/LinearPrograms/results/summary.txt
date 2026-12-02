@@ -1,0 +1,5 @@
+lpcheck.py over all 19,482 tame graphs (16 parts, see lpcheck_output.txt):
+graphs=19482 failures=0 leaf_lps=35606 splits=10221 empty_leaves=0
+graphs with a single LP (no split): 18722
+graphs certified with crossdiag: 75641658977 154005963125 223336279535 65974205892 34970074286
+largest trees (leaf LPs): 223336279535 3168, 154005963125 1853, 75641658977 1282

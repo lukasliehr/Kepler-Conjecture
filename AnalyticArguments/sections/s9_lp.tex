@@ -1,0 +1,136 @@
+%======================================================================
+\section{Linear programs}\label{sec:lp}
+%======================================================================
+
+Let $W$ be a contravening packing.  By Theorem~\ref{thm:tame} and
+Computation~\ref{comp:classification}, $G(W)$ is isomorphic to one of the $19{,}482$ listed graphs
+$H$; replacing $W$ by its mirror image if necessary, the isomorphism preserves the orientation, and
+we identify the nodes of $G(W)$ with those of $H$.  We show by linear programming that this is
+impossible.  For nodes $\v,\w$ write $y_\v=\abs\v$ and $y_{\v\w}=\abs{\v-\w}$; by definition of
+$G$, $y_{\v\w}\le2\hz$ for edges and $y_{\v\w}>2\hz$ for the diagonals of faces.
+
+\subsection{Pieces}
+A face $F$ of $G$ with $k\ge4$ vertices $\v_1,\dots,\v_k$ (indices mod $k$) is cut along diagonals
+into \emph{pieces}, according to the first applicable alternative ($d_{ij}=y_{\v_i\v_j}$):
+\begin{enumerate}[label=\textup{(Q\alph*)},leftmargin=3em]
+\item $k=4$, $d_{13}\le\min(d_{24},\sqrt8)$: two \emph{flat} triangles $\v_1\v_2\v_3$, $\v_1\v_3\v_4$;
+\item $k=4$, $\sqrt8\le d_{13}\le\min(d_{24},3)$: two \emph{super-flat} triangles $\v_1\v_2\v_3$,
+$\v_1\v_3\v_4$;
+\item $k=4$, $d_{13},d_{24}\ge3$: $F$ itself;
+\end{enumerate}
+\begin{enumerate}[label=\textup{(P\alph*)},leftmargin=3em]
+\item $k=5$, all diagonals $\ge\sqrt8$: $F$ itself;
+\item $k=5$, $d_{13}\le\sqrt8\le\min(d_{14},d_{35})$: the flat triangle $\v_1\v_2\v_3$ and the
+quadrilateral $\v_1\v_3\v_4\v_5$;
+\item $k=5$, $d_{13},d_{35}\le\sqrt8$: the flat triangles $\v_1\v_2\v_3$, $\v_3\v_4\v_5$ and the
+triangle $\v_1\v_3\v_5$ (an \emph{A-triangle});
+\end{enumerate}
+\begin{enumerate}[label=\textup{(H\alph*)},leftmargin=3em]
+\item $k=6$, $d_{13}\le\sqrt8$: the flat triangle $\v_1\v_2\v_3$ and the pentagon
+$\v_1\v_3\v_4\v_5\v_6$;
+\item $k=6$: $F$ itself;
+\end{enumerate}
+up to a cyclic relabelling.  For every face one of these applies: for $k=4$ this is clear; for
+$k=5$, if some $d_{13}\le\sqrt8$ but (Pb) fails, then $d_{14}$ or $d_{35}$ is $\le\sqrt8$, and
+each shares a vertex with $\v_1\v_3$, which is (Pc) after relabelling; (Hb) has no condition.
+Faces with $k=3$ are pieces.  The pieces are convex
+polygons; the interior angle of $F$ at $\v_i$ is the sum of the interior angles of the pieces at
+$\v_i$; and with $\sigma(P)=\sum_{x\in P}\angle_x-(k_P-2)\pi$ (the area) and $\tau(P)$ defined as for
+faces, $\sigma$ and $\tau$ are additive.
+
+\subsection{The linear relations}
+A \emph{branch} consists of a choice of alternatives for all faces and of the following optional
+data: for nodes, $y_\v\le2.18$ or $y_\v\ge2.18$, and for $y_\v\ge2.18$ also $y_\v\le2.36$ or
+$y_\v\ge2.36$; for edges $e$ of $G$, $y_e\le2.25$ or $y_e\ge2.25$; for triangular faces, perimeter
+$\le6.25$ (\emph{small}) or $\ge6.25$ (\emph{big}).  If $W$ realizes the branch, the numbers $y_\v$,
+$y_e$ ($e$ an edge of a piece), the angles $\alpha_x=\angle_x$ and $\rho_x=\rho(y_\v)\angle_x$ at the
+corners $x$ of pieces at $\v$, and $\sigma_P=\sigma(P)$, $\tau_P=\tau(P)$ satisfy:
+\begin{enumerate}[label=\textup{(L\arabic*)}]
+\item $\sum_{x\text{ at }\v}\alpha_x=2\pi$, $\sum_{x\text{ at }\v}\rho_x=2\pi\rho(y_\v)$,
+$\sigma_P=\sum_{x\in P}\alpha_x-(k_P-2)\pi$, $\tau_P=\sum_{x\in P}\rho_x-(k_P-2)(\pi+\solz)$.
+\item $2\le y_\v\le2\hz$; $2\le y_e\le3$; $y_e\le2\hz$ for edges of $G$; the bounds of the chosen
+alternatives and of the branch data; $0\le\alpha_x\le\pi$; $\alpha_x\le\rho_x\le\rho(2\hz)\alpha_x$,
+and $\rho_x\le\rho(2.18)\alpha_x$ resp.\ $\ge$ if $y_\v\le2.18$ resp.\ $\ge$; $0\le\sigma_P\le4\pi$.
+\item $\sum_\v(2\hz-y_\v)/(2\hz-2)\ge12$ (this is $\cL(W)>12$).
+\item $\tau_P\ge d(k_P)$ if $P$ is a face of $G$; $\tau_P\ge0.616$ for the pentagons of (Pa) and
+(Ha); $\tau_P\ge0.477$ for the quadrilateral of (Pb); $\tau_P\ge0.467$ for the quadrilateral of
+(Qc), whose perimeter is
+$\ge8.472$ (\ID{5691615370}); in (Qb), $y_{12}+y_{23}+y_{34}+y_{41}-7.99\ge2.75(d_{13}-\sqrt8)$
+(\ID{8673686234}), and at each end $\v$ of the diagonal $\v_1\v_3$, with neighbours $\v_\pm$ in $F$,
+the interior angle of $F$ satisfies
+$\angle_\v\ge1.903+0.4(y_\v-2)-0.49688(y_{\v_+}+y_{\v_-}+y_{\v\v_+}+y_{\v\v_-}-8)+(d_{13}-\sqrt8)$
+(\emph{crossdiag}; used only for five graphs); $0\le\tau_P\le\tgt$ for all pieces.
+\item For each of the inequality families of the Flyspeck model (Section~\ref{sec:cap-lp}), for
+each corner $x$ of a piece of the kind specified by the family (for instance: the corners of small
+triangular faces all of whose vertices satisfy $y_\v\le2.18$), the inequality of the list with the
+family's identifier, evaluated at the simplex $\{\0,\v,\v_+,\v_-\}$ of $x$: it states that a linear
+combination of the angles at the corners of the piece, $\rho_x$, $\tau_P$, $\sigma_P$ and the six
+lengths is $\ge0$ on a box containing all simplices of the specified kind.
+\end{enumerate}
+(L1) and (L2) hold by definition, by Lemma~\ref{lem:faces} and since $1\le\rho\le\rho(2\hz)$ is
+increasing; (L3) by Definition~\ref{def:contravening}.  In (L4), the bounds on $\tau_P$ for faces
+and for the quadrilaterals and pentagons are Theorem~\ref{thm:main-local}(1)--(5) (the pieces are
+nonreflexive local fans whose diagonals are diagonals of $F$; their cut edge is protracted), and the
+two bounds with identifiers are inequalities of the list.  For crossdiag: $\angle_\v$ is the
+dihedral angle along $\0\v$ of the simplex $\{\0,\v,\v_+,\v_-\}$, whose edge opposite to $\0\v$ is
+the diagonal $\v_2\v_4$ of length $d_{24}\ge d_{13}\ge\sqrt8$.  If $d_{24}\le3$, the inequality
+\ID{1085358243} of the list (on $[2,2\hz]^3\times[\sqrt8,3]\times[2,2\hz]^2$) gives the bound with
+$d_{24}\ge d_{13}$ in place of $d_{13}$.  If $d_{24}>3$, replace that edge by $3$: $\Delta$ is
+concave in $x_4$ and positive at both ends (at $x_4=9$ by the computation \ID{crossdiag delta}:
+$\Delta>0$ on $[2,2\hz]^3\times\{3\}\times[2,2\hz]^2$), so by Lemma~\ref{lem:CM}(4) the dihedral
+angle decreases, and \ID{1085358243} applies with $3\ge d_{13}$.  Every piece has $\tau_P\ge0$: by the
+above, and for flat, super-flat and A-triangles by \ID{6988401556}, \ID{4840774900},
+\ID{8082208587} ($\tau_P\ge0.103$, $\ge0.1054$, $\ge0.2759$).  As $\sum_P\tau_P=\sum_F\tau(F)<\tgt$
+(Lemma~\ref{lem:target}), also $\tau_P\le\tgt$.
+
+For (L5), the program \file{lpfamcheck.py} (Section~\ref{sec:cap-lp}) compares each of the $121$
+families with the entry of its identifier.  In $83$ families the linear form is exactly the negative
+of the entry's function; in $32$ it is so after exchanging the two neighbours $\v_+,\v_-$ of the
+corner, and the entry's box is symmetric under this exchange; in $3$ (corners of big triangles) the
+entry has the further alternative $y_4+y_5+y_6<6.25$, which the kind of the family excludes.  The
+other families are \ID{4240815464 a} (Lemma~\ref{lem:quadtab}), \ID{9563139965D}
+(Theorem~\ref{thm:main-local}(5)) and \ID{3862621143 revised}, which the model does not use.  The
+boxes are read off from the kinds: the node classes give the bounds $2$, $2.18$, $2.36$, $2\hz$ for
+$y_1,y_2,y_3$, the edge classes $2$, $2.25$, $2\hz$, small triangles have edges $\le2.25$, and the
+cut edges of flat and super-flat triangles lie in $[2\hz,\sqrt8]$ resp.\ $[\sqrt8,3]$.  In the
+families of the kinds \texttt{dartX}, \texttt{dartY}, \texttt{apexf4}, \texttt{apexff4},
+\texttt{apexf5}, \texttt{apexff5} and \texttt{dart4\_diag3}, the edge $y_4$ opposite the corner (a
+diagonal of a face or of a piece) is set to a constant $c=2\hz$, $\sqrt8$ or $3$ that is at most its
+actual length.  These families bound the angle at the corner from below, and this angle increases
+with $y_4$ (Lemma~\ref{lem:CM}(4)) on the segment from $c$ to the actual length.  On that segment
+$\Delta>0$, because $\Delta$ is concave in $x_4$ and positive at both ends: at the actual simplex,
+and at $y_4=c$ by the computations \ID{fixed delta} ($c=2\hz,\sqrt8$, with the boxes of these
+families) and \ID{crossdiag delta} ($c=3$).  Hence (L5) holds because the entries of the list are
+true (Computation~\ref{cap:nl}).
+
+\subsection{Branching}
+A branch whose relations (L1)--(L5), with the constants replaced by rational enclosures, have no
+common solution is not realized by any contravening packing.  Otherwise it is replaced by its
+refinements under one of the rules: cut the first uncut face according to its alternatives; split
+a triangular face into small and big; split $y_\v$ at $2.18$, or at $2.36$ when $y_\v\ge2.18$; split
+an edge at $2.25$.  The refinements of each rule cover the branch.  Before the linear program of a
+branch is formed, the following valid deductions are added: the edges of a small triangle are
+$\le2.25$ (they are $\ge2$ and the perimeter is $\le6.25$); a triangle with an edge $\ge2.25$ is
+big; and if $n=13$, then $\sum_\v(y_\v-2)\le0.52$ by (L3), which bounds the number of nodes with
+$y_\v\ge2.18$ or $\ge2.36$ and, if one of them is $\ge2.36$ or two are $\ge2.18$, forces the others
+below $2.18$ resp.\ $2.36$; a branch violating these bounds is empty.
+
+\begin{claim}[linear programs]\label{comp:lp}
+For each of the $19{,}482$ graphs there is a finite tree of branches, obtained from the branch
+without data by the rules above, each of whose leaves is empty or has an infeasible linear
+program; the infeasibility is certified by nonnegative rational multipliers $\lambda_i$ of the
+rows $a_i\cdot z\ge b_i$ with $\max_{z\in\text{box}}\sum_i\lambda_ia_i\cdot z<\sum_i\lambda_ib_i$,
+checked in exact arithmetic.
+\end{claim}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-estimate}]
+If Theorem~\ref{thm:main-estimate} failed, Lemma~\ref{lem:reduce-annulus} and
+Lemma~\ref{lem:contravening} would give a contravening packing $W$, whose graph is tame
+(Theorem~\ref{thm:tame}) and hence isomorphic to a listed graph
+(Computation~\ref{comp:classification}).  Following the tree of Computation~\ref{comp:lp} from the
+root, $W$ realizes one refinement at each split, hence a leaf; but no leaf is realized.
+\end{proof}
+
+This completes the proof of Theorem~\ref{thm:kepler}: Theorem~\ref{thm:main-estimate} and
+Theorem~\ref{thm:cluster} give Theorem~\ref{thm:G}, which with Lemma~\ref{lem:reduction} gives the
+density bound.

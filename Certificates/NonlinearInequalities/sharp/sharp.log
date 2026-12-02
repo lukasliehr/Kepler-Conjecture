@@ -1,0 +1,12 @@
+OK 0 prep-TSKAJXY-RIBCYXU sharp case_tm corner 111111 boxes=1 time=0.00
+OK 1 prep-TSKAJXY-IYOUOBF sharp v2 case0_tm corner 011111 boxes=1 time=0.00
+OK 2 prep-TSKAJXY-IYOUOBF sharp v2 case1_tm boxes=504 time=0.22
+OK 3 prep-TSKAJXY-IYOUOBF sharp v2 case2_tm boxes=465 time=0.20
+OK 4 prep-OMKYNLT 3336871894 case0_tm corner 111111 boxes=1 time=0.00
+OK 5 prep-OMKYNLT 3336871894 case1_tm boxes=573 time=0.13
+OK 6 prep-OMKYNLT 3336871894 case2_tm boxes=573 time=0.13
+OK 7 prep-OMKYNLT 3336871894 case3_tm boxes=573 time=0.12
+OK 8 prep-GRKIBMP B V2 case0_tm corner 011111 boxes=1 time=0.00
+OK 9 prep-GRKIBMP B V2 case1_tm boxes=1 time=0.00
+OK 10 prep-QZECFIC wt0 corner case_tm corner 111111 boxes=1 time=0.00
+SUMMARY problems=11 failures=0

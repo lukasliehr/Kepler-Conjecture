@@ -1,0 +1,16 @@
+series 3 worker 0/16: nodes 8597588 tame 1856
+series 3 worker 10/16: nodes 4875351 tame 469
+series 3 worker 11/16: nodes 2077591 tame 137
+series 3 worker 12/16: nodes 5740875 tame 575
+series 3 worker 13/16: nodes 13651577 tame 5917
+series 3 worker 14/16: nodes 8535214 tame 1730
+series 3 worker 15/16: nodes 10505850 tame 3349
+series 3 worker 1/16: nodes 18936226 tame 7627
+series 3 worker 2/16: nodes 11502570 tame 1690
+series 3 worker 3/16: nodes 4758496 tame 383
+series 3 worker 4/16: nodes 4590556 tame 711
+series 3 worker 5/16: nodes 9922722 tame 1593
+series 3 worker 6/16: nodes 11157482 tame 1732
+series 3 worker 7/16: nodes 5217705 tame 552
+series 3 worker 8/16: nodes 4763181 tame 513
+series 3 worker 9/16: nodes 6736395 tame 894

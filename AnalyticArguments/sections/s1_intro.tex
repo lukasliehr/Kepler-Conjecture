@@ -1,0 +1,101 @@
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+A \emph{packing} is a set $V\subset\R^3$ with $\abs{\u-\v}\ge 2$ for all distinct
+$\u,\v\in V$; it is the set of centres of a family of balls of radius $1$ with disjoint
+interiors.  For $\p\in\R^3$ and $r>0$ let $B(\p,r)$ be the open ball, $\bar B(\p,r)$ the closed
+ball, and
+\[
+  \delta(V,r)=\frac{\vol\bigl(B(\0,r)\cap\bigcup_{\v\in V}B(\v,1)\bigr)}{\vol B(\0,r)}
+\]
+the density of $V$ in $B(\0,r)$.
+
+\begin{theorem}[Kepler conjecture]\label{thm:kepler}
+For every packing $V\subset\R^3$ there is a constant $c=c(V)$ such that
+\[
+  \delta(V,r)\le \frac{\pi}{\sqrt{18}}+\frac{c}{r}\qquad\text{for all } r\ge 1 .
+\]
+In particular $\limsup_{r\to\infty}\delta(V,r)\le\pi/\sqrt{18}$, the density of the
+face-centred cubic packing $\{(a,b,c)\in\sqrt2\,\Z^3: a+b+c\in 2\sqrt2\,\Z\}$.
+\end{theorem}
+
+The proof given here is the proof of Hales~\cite{Hales05}, in the revised form of the
+Flyspeck project~\cite{Revision,DSP,Flyspeck} which uses the cell decomposition of
+Marchal~\cite{Marchal}.  The formal proof~\cite{Flyspeck} checked every step in HOL Light and
+Isabelle.  This document is a condensed, self-contained account of that proof.  We have
+re-done every computation with independent programs (Section~\ref{sec:cap}).
+
+\subsection{Structure of the proof}
+
+\emph{Step 1 (reduction to finitely many balls; Sections~\ref{sec:reduction}--\ref{sec:clusters}).}
+Let $V$ be a saturated packing.  Space is cut into \emph{Marchal cells}, convex or
+nearly convex pieces attached to one, two, three or four points of $V$
+(Section~\ref{sec:cells}).  A functional $\gamma(X,f)$ of a cell $X$ combines its volume, its
+solid angles at its vertices and its dihedral angles along its edges.  If
+$\gamma(X,L)$ has nonnegative sum over clusters of cells (Theorem~\ref{thm:cluster}, a
+computer-assisted estimate), the density bound follows from the
+\emph{main estimate}
+\begin{equation}\label{eqn:intro-main}
+  \cL(V,\v)=\sum_{\w\in V,\ 0<\abs{\w-\v}\le 2\hz} L\bigl(\abs{\w-\v}/2\bigr)\le 12
+  \qquad(\v\in V),
+\end{equation}
+where $\hz=1.26$ and $L(h)=(\hz-h)/(\hz-1)$.  Since $L(1)=1$, \eqref{eqn:intro-main}
+contains the kissing number bound $12$.
+
+\emph{Step 2 (contravening packings; Section~\ref{sec:annulus}).}  A counterexample to
+\eqref{eqn:intro-main} yields a finite packing $W$ in the annulus
+$\BB=\{\x:2\le\abs\x\le 2\hz\}$ with $\sum_{\w\in W}L(\abs\w/2)>12$.  Then $13\le\abs W\le 15$.
+The graph joining points of $W$ at distance at most $2\hz$ is drawn on the unit sphere by
+radial projection; it is a plane graph whose faces are convex spherical polygons with at most
+six sides.  A weight $\tau(F)\ge 0$ is attached to every face $F$; the hypothesis
+$\sum L>12$ becomes $\sum_F\tau(F)<4\pi-20\solz\approx1.5407$, where $\solz$ is the solid angle
+of a regular spherical triangle of side $\pi/3$.
+
+\emph{Step 3 (local estimates; Sections~\ref{sec:local}--\ref{sec:tame}).}  Lower bounds for
+$\tau(F)$ for faces with four, five and six sides (Theorem~\ref{thm:main-local}) and lower bounds
+for the weights of the faces around a vertex imply that the plane graph is \emph{tame}, a purely
+combinatorial notion.
+
+\emph{Step 4 (finite search; Sections~\ref{sec:tame}--\ref{sec:lp}).}  A computer enumerates all
+tame plane graphs up to isomorphism.  For each of them a family of linear programs, relaxations
+of the geometric constraints, is infeasible.  Hence no counterexample exists.
+
+\subsection{The computer-assisted part}\label{sec:intro-cap}
+
+The proof uses a computer exactly at the following places.  Each item is stated precisely where
+it is used, and Section~\ref{sec:cap} describes the certificates.
+\begin{enumerate}[label=\textbf{(C\arabic*)}]
+\item\label{cap:nl} \emph{Nonlinear inequalities.}  A finite list of statements of the form
+$\forall\x\in B:\ f_1(\x)<0\ \vee\cdots\vee f_m(\x)<0$, where $B\subset\R^n$ ($n\le6$) is a box
+with rational corners and the $f_i$ are explicit functions built from $+,-,\times,/$,
+$\sqrt{\ }$ and $\arctan$.  They are verified by interval arithmetic, and a program checks that
+the verified cases cover the boxes of the entries of the list.
+\item\label{cap:tame} \emph{Classification of tame plane graphs.}  An exhaustive enumeration,
+and the exact solution of the small linear programs that give the node bounds used in it.
+\item\label{cap:lp} \emph{Linear programs for tame graphs.}  For each tame plane graph, finitely
+many linear programs whose infeasibility is certified by explicit rational dual vectors.
+\end{enumerate}
+All other arguments are given in full; in particular, statements of the text that combine
+several entries of the inequality list are derived from them explicitly
+(Sections~\ref{sec:derive}, \ref{sec:tame}, \ref{sec:lp}).  Standard facts of linear algebra,
+real analysis, measure theory and elementary topology (such as Euler's formula for convex
+polytopes) are used without proof.
+
+\subsection{Constants}\label{sec:constants}
+Throughout,
+\begin{align*}
+  \hz&=1.26, & \hp&=1.3254, & \stab&=3.01,\\
+  \solz&=3\arccos(1/3)-\pi\approx0.551286, & \tauz&=4\pi-20\solz\approx 1.540659,
+  & \tgt&=1.541,\\
+  m_1&=\frac{2\sqrt2\,\solz}{\tauz}\approx1.012080, &
+  m_2&=\frac{(6\solz-\pi)\sqrt2}{6\tauz}\approx0.025415, &&
+\end{align*}
+and $L(h)=(\hz-h)/(\hz-1)$ for $h\le\hz$, $L(h)=0$ for $h\ge\hz$.  One checks directly that
+\begin{equation}\label{eqn:m1m2}
+  m_1-12\,m_2=\tfrac{1}{\sqrt2},\qquad 4\sqrt2=8m_1-96m_2 .
+\end{equation}
+Finally $\hm=1.2317544220903043901$.  (In~\cite{DSP}, $\hm$ is the zero in $[1.2,1.3]$ of
+$M(h)-L(h)$, where $M$ is Marchal's quartic; that zero lies in
+$[1.2317544220903043901,1.2317544220903043906]$.  Only membership in this interval is used, so
+any number of it may be taken; the computations below were done for the whole interval.)

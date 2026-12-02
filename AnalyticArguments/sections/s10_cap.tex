@@ -1,0 +1,167 @@
+%======================================================================
+\section{The computations and their certificates}\label{sec:cap}
+%======================================================================
+
+All programs and data are in the folder \file{Certificates}.  The programs were written for this
+document; they share no code with Flyspeck.  The data that define the problems (the list of
+nonlinear inequalities, the archive of tame graphs and the linear programming model) were taken
+from the Flyspeck repository (\url{https://github.com/flyspeck/flyspeck}, MIT licence).
+
+\subsection{Nonlinear inequalities \ref{cap:nl}}\label{sec:cap-nl}
+
+\emph{Statement.}  The inequalities used in the proof are those of the Flyspeck list, in the
+prepared form in which they were formally verified there (file
+\file{Certificates/NonlinearInequalities/data/ineqs.txt.xz}): $23{,}237$ statements
+\[
+\forall\x\in B:\quad f_1(\x)<0\ \vee\ \cdots\ \vee\ f_m(\x)<0,
+\]
+$B\subset\R^6$ a box with rational (and, in a few cases, explicitly enclosed irrational) corners,
+the variables being squared edge lengths, and the $f_i$ linear combinations of the functions of
+Lemma~\ref{lem:CM} and of the weight functions of Sections~\ref{sec:clusters}--\ref{sec:local}.
+Each statement carries the identifier of an entry of the list, and its box is written as a
+\emph{base box} cut by a sequence of bisections of single variables.  The program
+\file{prepcheck.py} checks that the statements with a common identifier have the same body and the
+same base box, and that their boxes are the leaves of a complete binary tree of bisections of the
+base box; for the $49$ identifiers whose base box was first cut into pieces at the points where a
+weight changes its formula (for instance $y=2\hz$, where $L(y/2)$ becomes $0$), it checks that the
+pieces form a grid partition.  Hence the verified statements of an identifier prove the entry: its
+body holds on its base box ($807$ identifiers, no failures; table in
+\file{Certificates/NonlinearInequalities/prep/}).  The text quotes entries by identifier; the bodies use the
+function names of Flyspeck.  In particular $\gamma_4$ is written by means of
+$\sum_v\sol_v=2\sum_e\dih_e-4\pi$ (Lemma~\ref{lem:CM}(5)) as
+$\gamma_4=\vol+8m_1-\sum_e\chi(y_e)\dih_e$ with $\chi(y)=4m_1/\pi-(8m_2/\pi)L(y/2)$, and
+quotients such as $\gamma_4/\sqrt\Delta$ by the rescaled forms of Section~\ref{sec:derive}.  The
+deductions of Section~\ref{sec:derive} use one further program, \file{ox3q1h.py}, which reads the
+$230$ entries \ID{OXLZLEZ 6346351218 $i$ $n$} from that table, checks that for every record $n$ the
+four cell inequalities and the combination inequality have matching coefficients and a common
+spine interval, and that the boxes of the $46$ records cover the configuration space ($2240$
+elementary cells, none uncovered).
+
+\emph{Method.}  The program \file{nlcheck} evaluates every $f_i$ in interval arithmetic with
+outward rounding (each IEEE operation is widened by one unit in the last place; $\arctan$, $\sin$,
+$\cos$ are computed from their Taylor series with explicit remainder bounds; no library
+transcendental function is used).  It computes enclosures of the value, the gradient and the
+Hessian of $f_i$ over a box $B$ by second-order automatic differentiation, and the upper bound
+\[
+f(\x)\le f(\mathbf c)+\sum_i\abs{\partial_if(\mathbf c)}r_i+\tfrac12\sum_{i,j}
+\max_{B}\abs{\partial_{ij}f}\,r_ir_j
+\]
+($\mathbf c$ the centre, $r$ the half-widths).  In the \emph{centred mode} (certificate header
+\texttt{CF}), the enclosure of every intermediate quantity $g$ over a box is moreover intersected
+with $g(\mathbf c)+\sum_i\partial_ig(B)[-r_i,r_i]$; this avoids the overestimation of polynomials
+such as $\Delta$ that otherwise makes square roots undefined on large boxes.  A box is closed if one disjunct has negative upper
+bound; a disjunct is dropped on a box where it is $\ge0$ throughout; a variable is fixed to an end
+point when all remaining disjuncts are monotone in it in the same direction on the box; otherwise
+the box is bisected.  The decisions form a tree that is written to a certificate file; the
+checker re-derives every decision independently.
+
+\emph{Sharp inequalities.}  Five inequalities of the Flyspeck list hold with equality at a point
+and are not among the $23{,}237$ cases.  The text uses four of them: \ID{OMKYNLT 3336871894}
+(Section~\ref{sec:local}) and \ID{TSKAJXY-RIBCYXU sharp}, \ID{TSKAJXY-IYOUOBF sharp v2},
+\ID{QZECFIC wt0 corner} (Computation~\ref{comp:tskajxy}, Section~\ref{sec:derive});
+\ID{GRKIBMP B V2} is the second part of Lemma~\ref{lem:2cell}.  As in~\cite{Flyspeck}, each is split into cases proved
+as above and one \emph{corner case}: a box $B$ and a vertex $\mathbf c$ of $B$ with
+$f(\mathbf c)=0$.  On $B$, \file{nlcheck} proves by subdivision that every partial derivative
+$\partial_if$ has the sign that makes $f$ increase towards $\mathbf c$ (bounding $\partial_if$ on a
+box by its enclosure and by $\partial_if(\mathbf m)+\sum_j\max\abs{\partial_{ij}f}\,r_j$), so
+$f\le f(\mathbf c)=0$ on $B$.  The values at the corners vanish exactly; with
+$\delta=\arccos\frac13$, $3\delta=\pi+\solz$, $\tauz=4(\pi-5\solz)$ and
+$m_1-2m_2=\sqrt2\pi/(3\tauz)$:
+\begin{itemize}
+\item \ID{OMKYNLT 3336871894} at the regular simplex of edge $2$:
+$\tau_{tri}=3\delta-\pi-\solz=0$;
+\item \ID{TSKAJXY-RIBCYXU sharp} at the same simplex (volume $2\sqrt2/3$, six dihedral angles
+$\delta$): $-\frac{2\sqrt2}3-8m_1+\frac{24\delta}\pi(m_1-2m_2)=-\frac{2\sqrt2}3
++\frac{8\sqrt2(\pi-5\solz)}{3\tauz}=0$;
+\item \ID{TSKAJXY-IYOUOBF sharp v2} at a quarter of the regular octahedron of edge $2$ ($y_1=\sqrt8$,
+dihedral angles $\frac\pi2$ at $y_1$, $\pi-\delta$ at $y_4$, $\frac{\pi-\delta}2$ at the others):
+$-\frac{2\sqrt2}3-6m_1+3(\pi-\delta)\frac{4\sqrt2}{3\tauz}=0$;
+\item \ID{QZECFIC wt0 corner} at the $3$-cell over the equilateral triangle of side $2$, an eighth
+of the regular octahedron of edge $2$ (volume $\frac{\sqrt2}3$, solid angles
+$\arcsin\frac13=\frac\pi2-\delta$ at the three vertices of the triangle, dihedral angles
+$\frac{\pi-\delta}2$ along its edges, $L=1$): by~\eqref{eqn:m1m2},
+$\gamma_3=\frac{\sqrt2}3-\frac{6m_1}\pi(\frac\pi2-\delta)+\frac{12m_2}\pi(\pi-\delta)
+=-\frac{\sqrt2}6+\frac{2\sqrt2}{\tauz}(\delta-2\solz)=0$, as $\delta-2\solz=\tauz/12$; the
+statement is $G_3\ge0$, and $G_3=\gamma_3/\sqrt\Delta$ vanishes there.
+\end{itemize}
+
+\emph{Result.}  All $23{,}237$ cases and the eleven sharp cases are verified, and the checker accepts
+all certificates.  The certificates of $546$ files (chunks of $50$ cases; the last $81$ cases as
+single files) contain the search trees; the search examined $1.46\cdot10^9$ boxes in about $171$
+CPU hours, including discarded first attempts.  Cases verified in the centred mode carry the header
+\texttt{CF}.  The computations \ID{crossdiag delta}, \ID{fixed delta} (Section~\ref{sec:lp}) and \ID{outer signs}
+(Section~\ref{sec:local}) are verified in the same way.
+
+\subsection{Tame graphs \ref{cap:tame}}\label{sec:cap-tame}
+
+\emph{Generation.}  The program \file{tamegen} implements the plane graph generation of Nipkow,
+Bauer and Schultz~\cite{Nipkow} literally (the Isabelle definitions \texttt{Seed}, \texttt{next\_plane},
+\texttt{generatePolygon}, \texttt{enumerator}, \texttt{subdivFace} of the Flyspeck development):
+starting from a seed consisting of a final face with $m\in\{3,4,5,6\}$ vertices and its nonfinal
+complement, the smallest nonfinal face $f$ and its vertex $v$ of least height are fixed, and all
+ways of inserting a new final face with $3$ to $m$ vertices into $f$ along the edge ending at $v$
+are generated.  Every plane graph whose largest face has $m$ vertices arises in this way (this is
+the completeness theorem of the Isabelle development).  A partial graph is discarded when it has
+more than $15$ vertices, a vertex in more than $7$ faces, a vertex all of whose faces are final with
+fewer than $3$ faces or of a forbidden type, or when the following lower bound for the admissible
+weight of every completion reaches $\tgt$: the sum of $d(k)$ over the final faces plus the excesses
+$b(p,q)-\sum d(k)$ of a set of completed vertices no two of which share a face.  All these
+conditions persist in all descendants, so no tame graph is lost.  A finished graph is accepted if
+it satisfies Definition~\ref{def:tame}, the weight condition being decided by solving the linear
+program $\min\sum t_F$ (accepting values up to $\tgt+10^{-7}$, so that rounding cannot reject a tame
+graph).  Accepted graphs are identified up to orientation preserving or reversing isomorphism by a
+canonical code (the lexicographically smallest breadth-first labelling over all darts and both
+orientations).  The constants used are those of the Flyspeck archive, which are at most those of
+Definition~\ref{def:tame}; so the enumeration covers the tame graphs of the text.
+
+\emph{Result.}  The four series $m=3,4,5,6$ produce $8$, $1{,}142$, $15{,}961$ and $2{,}371$ tame
+graphs, $19{,}482$ in total, after $7.1\cdot10^7$, $4.3\cdot10^8$ and $1.3\cdot10^8$ search nodes for
+$m=4,5,6$ (about $1.5$ hours on $16$ cores).  All of them occur in the Flyspeck archive.  The
+program \file{archcheck} shows that exactly $19{,}482$ archive graphs satisfy the exact conditions;
+the other $233$ archive graphs violate the weight condition (the archive was generated with a weaker
+test), so the two lists agree.
+
+\emph{Node bounds.}  The program \file{nodelp.py} solves the linear programs of
+Computation~\ref{comp:table} for all $20$ angle-feasible types $(p,q,0)$, for $(5,0,1)$ and for the
+$6$ angle-feasible types with $p+q+r\ge6$, $r\ge1$, exactly in $\mathbb Q(\pi)$ (Section~\ref{sec:tame}),
+and confirms the table of $b(p,q)$ and the two other statements.
+
+\subsection{Linear programs \ref{cap:lp}}\label{sec:cap-lp}
+
+\emph{Model.}  The program \file{lpmodel.py} produces, for a graph and a branch, the rows
+$a\cdot z\ge b$ of (L1)--(L5) and the box of the variables.  It transcribes Flyspeck's
+MathProg model: the index sets and basic constraints of \file{head.mod} are written out in the
+program, and the $121$ inequality families of \file{body.mod} are parsed automatically; each family
+is a linear inequality in the quantities of a corner and carries the identifier of the nonlinear
+inequality that justifies it.  The irrational constants $\pi$, $\solz$, $\sqrt8$, $\rho(2.18)$ are
+replaced by rational enclosures in the direction that keeps each row valid.  The family
+\ID{3862621143 revised} of \file{body.mod} is not used; the constraint \ID{crossdiag} of
+\file{head.mod} is used only for the five graphs whose certificates are marked with it (it is
+justified in Section~\ref{sec:lp}); the families \ID{4240815464 a} and \ID{9563139965D} are
+Lemma~\ref{lem:quadtab} and Theorem~\ref{thm:main-local}(5); every other family carries the
+identifier of an entry of the verified list.  The program \file{lpfamcheck.py} parses each family
+and the body of its entry (from the table of \file{prepcheck.py}) into exact linear forms over
+$\mathbb Q(\pi,\solz,\sqrt8)$ and compares them; the results are summarized in Section~\ref{sec:lp}
+(file \file{Certificates/LinearPrograms/results/lpfamcheck\_output.txt}, no failures).
+
+\emph{Search and certificates.}  For each graph, \file{lpdriver.py} explores the tree of branches
+depth first.  A floating point simplex method (\file{lpsolve.c}) computes Farkas multipliers or a
+feasible point; the multipliers are scaled to integers ($6$, $9$ or $12$ digits) and kept only if
+the exact test of Computation~\ref{comp:lp} succeeds.  Otherwise the branch is split: first along
+the alternatives of the faces, then along the data of the triangle whose angle in the linear
+program deviates most from the dihedral angle computed from the lengths in the linear program.
+The certificate of a graph is the tree in preorder (split rules, integer multipliers, and empty
+leaves).
+
+\emph{Checking.}  The program \file{lpcheck.py}, which uses only \file{lpmodel.py},
+\file{lpbranch.py} (archive, splits, deductions, exact test) and rational arithmetic, rebuilds
+every branch from the rules, applies the deductions, rebuilds every leaf program and verifies its
+multipliers, and verifies that each of the $19{,}482$ graphs has a complete certificate.
+
+\emph{Result.}  All $19{,}482$ graphs have certificates, and \file{lpcheck.py} accepts all of
+them.  Together they contain $35{,}606$ infeasible linear programs and $10{,}221$ splits; no leaf
+is empty by the deductions alone.  For $18{,}722$ graphs the branch without data is already
+infeasible.  The largest trees belong to the graphs $223336279535$, $154005963125$ and $75641658977$
+($3{,}168$, $1{,}853$ and $1{,}282$ linear programs); these and two others are the five graphs
+certified with \ID{crossdiag}.  The compressed certificates take $23$ MB; checking them takes
+about half an hour on $16$ cores.

@@ -1,0 +1,1 @@
+series 0 (seed face with 3 vertices, single process): nodes 308436 tame 8 (8 after identification up to isomorphism)

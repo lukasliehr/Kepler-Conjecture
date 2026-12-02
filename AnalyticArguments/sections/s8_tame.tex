@@ -1,0 +1,180 @@
+%======================================================================
+\section{Tame plane graphs}\label{sec:tame}
+%======================================================================
+
+Throughout this section $W$ is a contravening packing and $G=G(W)$ its plane graph.  For a node
+$\v$ let $p,q,r$ be the numbers of triangles, quadrilaterals and other faces containing $\v$;
+$(p,q,r)$ is the \emph{type} of $\v$.
+
+\begin{lemma}\label{lem:face-size}
+Every face of $G$ has at most six vertices.
+\end{lemma}
+
+\begin{proof}
+Let $F$ have vertices $\v_1,\dots,\v_k$, $h_i=h_{\v_i}$.  Since $\cL(W)>12$, $\card W\le15$ and
+$L\le1$, we have $\sum_{i\le k}L(h_i)\ge k-3$, i.e.\ $\sum h_i\le k\hz-(k-3)(\hz-1)$.  The function
+$g$ of Lemma~\ref{lem:disks} is concave on $[1,\hz]$, hence $g(h)\ge\alpha h+\beta$ for its secant,
+$\alpha=(g(\hz)-g(1))/(\hz-1)\approx-0.6076<0$, $\beta=g(1)-\alpha$.  By Lemma~\ref{lem:girard} and
+Lemma~\ref{lem:disks}, the perimeter of $F$ satisfies
+\[
+2\pi\ge\sum_i\arc(2h_i,2h_{i+1},2)\ge2\sum_ig(h_i)\ge2\alpha\bigl(k\hz-(k-3)(\hz-1)\bigr)+2k\beta
+=2kg(\hz)-2\alpha(k-3)(\hz-1).
+\]
+The right-hand side increases with $k$ and equals $6.3824\ldots>2\pi$ for $k=7$.
+\end{proof}
+
+\begin{claim}[\ID{5735387903}, \ID{5490182221}, \ID{2570626711}]\label{comp:azim}
+Let $x$ be a corner of a face $F$ at $\v$.  If $F$ is a triangle, $0.852<\angle_x<1.893$.  If $F$
+is not a triangle, $\angle_x>1.15$.
+\end{claim}
+
+(The non-triangular case: the angle is the dihedral angle of the simplex
+$\{\0,\v,\v_+,\v_-\}$ along $\0\v$, whose edge $\v_+\v_-$ is a diagonal of length $\ge2\hz$, and
+the dihedral angle is increasing in that edge by Lemma~\ref{lem:CM}(4).)
+
+\begin{lemma}\label{lem:node-types}
+Every node has degree between $3$ and $7$, and its type satisfies $0.852p+1.15(q+r)<2\pi<1.893p+\pi(q+r)$.
+In particular $(p,q+r)$ is one of $(0,3)$, $(0,4)$, $(0,5)$, $(1,2)$, $(1,3)$, $(1,4)$, $(2,1)$,
+$(2,2)$, $(2,3)$, $(3,1)$, $(3,2)$, $(3,3)$, $(4,0)$, $(4,1)$, $(4,2)$, $(5,0)$, $(5,1)$, $(6,0)$,
+$(6,1)$, $(7,0)$.
+\end{lemma}
+
+\begin{proof}
+The angles at a node sum to $2\pi$, each is $<\pi$, and Computation~\ref{comp:azim} applies.
+\end{proof}
+
+\subsection{Weights at nodes}
+
+Let $\tgt=1.541$ and define $d(k)$ for $k\ge3$ by $d(3)=0$, $d(4)=0.206$, $d(5)=0.4819$,
+$d(6)=0.712$, $d(k)=\tgt$ for $k\ge7$.  Define $b(p,q)=\tgt$ except for the values
+\begin{center}\small
+\begin{tabular}{c|ccccc}
+$p\backslash q$&0&1&2&3&4\\\hline
+0&&&&0.618&0.97\\
+1&&&0.656&0.618&\\
+2&&0.797&0.412&1.2851&\\
+3&&0.311&0.817&&\\
+4&0.347&0.366&&&\\
+5&0.04&1.136&&&\\
+6&0.686&&&&\\
+7&1.450&&&&
+\end{tabular}
+\end{center}
+
+\begin{claim}[\ID{KCBLRQC}]\label{comp:table}
+Each triangular face $F$ of $G$ and each of its corners $x$ satisfy
+$\tau(F)\ge a_j\angle_x+c_j$ for the pairs
+$(a_j,c_j)\in\{(-0.626,0.77),(0.259,-0.32),(0.507,-0.724)\}$ (\ID{3296257235}, \ID{8519146937},
+\ID{4667071578}) and, for corners with opposite edge $\ge2.1771$ resp.\ $\le2.1771$, $\tau(F)>0.04$
+resp.\ $\tau(F)>0.04/5+0.312(\angle_x-2\pi/5)$ (\ID{4652969746 1}, \ID{4652969746 2}).  Each
+quadrilateral face $F$ and each of its corners $x$ satisfy
+\begin{equation}\label{eqn:quadtab}
+\tau(F)+0.7573\,\angle_x>1.433,\qquad \tau(F)-0.453\,\angle_x>-0.777
+\end{equation}
+(Lemma~\ref{lem:quadtab} below).  Consequently, for every node of type $(p,q,0)$ the sum of $\tau$
+over the faces at the node is $\ge b(p,q)$; for a node of type $(5,0,1)$ the five triangles have
+$\sum\tau\ge0.63$; and every node type with $p+q+r\ge6$ and $r\ge1$ other than $(5,0,1)$ has
+$\sum_{F\ni\v}\tau(F)>\tgt$.
+\end{claim}
+
+The last three statements concern the minimum of $\sum_Ft_F$ over $t_F,z_F$ ($F\ni\v$) subject to
+$\sum z_F=2\pi$, the angle bounds of Computation~\ref{comp:azim} (and $z_F\le\pi$), $t_F\ge d(k_F)$, and
+the inequalities above with $z_F$ for $\angle_x$ (for each triangle, one of the two alternatives).
+The objective is a sum of convex piecewise linear functions of single variables under one linear
+constraint, so it is minimized by filling the linear pieces in order of increasing slope.  The
+program \file{nodelp.py} (\file{Certificates/TameGraphs}) does this in exact arithmetic in
+$\mathbb Q(\pi)$ for every node type and every choice of the triangle alternatives, and confirms the
+three statements (output in \file{Certificates/TameGraphs/results/nodelp\_output.txt}; the closest cases
+are the equalities for $(0,3,0)$, $(1,3,0)$, $(2,2,0)$, $(5,0,0)$).
+
+\begin{lemma}\label{lem:quadtab}
+The inequalities~\eqref{eqn:quadtab} hold.
+\end{lemma}
+
+\begin{proof}
+Let $F=\w_1\w_2\w_3\w_4$ with $x=\w_1$.  Its vertices have norms in $[2,2\hz]$, its edges lengths
+in $[2,2\hz]$, and its diagonals lengths in $(2\hz,4\hz]$ (Lemma~\ref{lem:faces}, the definition of
+$E$ and the triangle inequality).  For a simplex $S=\{\0,\mathbf a,\mathbf b,\mathbf c\}$ put
+$\tau(S)=\sum_{\u\in\{\mathbf a,\mathbf b,\mathbf c\}}\rho(\abs\u)\dih_{\0\u}(S)-(\pi+\solz)$, so that
+$\tau(F)=\tau(S)+\tau(S')$ whenever a diagonal cuts $F$ into the triangles of $S,S'$.  The entries
+used below are stated for a simplex $S$ with $\abs\mathbf a,\abs\mathbf b,\abs{\mathbf c}$ and the edges other than
+the one named in $[2,2\hz]$; we write $\alpha=\dih_{\0\mathbf a}(S)$ for the vertex $\mathbf a=\w_1$, and use that,
+by Lemma~\ref{lem:CM}(3), if $\Delta_4>0$ then $\alpha<\arctan\sqrt b$ iff $4x_1\Delta<b\Delta_4^2$, and
+if $\Delta_4<0$ then $\pi-\alpha<\arctan\sqrt b$ iff $4x_1\Delta<b\Delta_4^2$.  The constants
+$\arctan\sqrt b<c$ used below follow from $b<\tan^2c$, checked to $40$ digits:
+$(b,c)=(396.09,\pi-1.621)$, $(3.418,1.075)$, $(38,1.41)$, $(4.05,1.11)$, $(2.9,1.04)$,
+$(1.914,0.945)$, $(6.8158,1.205)$, $(0.833,0.74)$.  Finally $\tau(F)\ge0.206$ by
+Theorem~\ref{thm:main-local}(1).
+
+\emph{First inequality} (\ID{4240815464 a}).  Cut $F$ along $\w_2\w_4$, of length $d$, into
+$S=\{\0,\w_1,\w_2,\w_4\}$ and $S'=\{\0,\w_3,\w_2,\w_4\}$; then $\angle_x=\alpha$.  If $\alpha\ge1.621$,
+then $\tau(F)+0.7573\alpha-1.433\ge0.206+1.2275-1.433>0$.  Let $\alpha<1.621$; then $\Delta_4(S)<0$
+implies $4x_1\Delta\ge396.09\Delta_4^2$.  If $d\ge3.36$, \ID{6184614449} gives $\Delta_4(S)<0$ and
+\ID{6078657299} gives $4x_1\Delta<396.09\Delta_4^2$, a contradiction.  If $d\le3.01$:
+\ID{1611600345x} gives $\tau(S')>0.0989+0.115(\abs{\w_4}-2)+0.135(\abs{\w_2}-2)$ and
+\ID{2608321088x} gives $\tau(S)+0.0989+0.115(\abs{\w_4}-2)+0.135(\abs{\w_2}-2)+0.7573\alpha-1.433>0$
+(or $\alpha>1.621$), both when $\abs{\w_2}\ge\abs{\w_4}$; otherwise exchange $\w_2,\w_4$.  Adding gives
+the claim.  If $3.01\le d\le3.36$, let $D=\Delta(2\hz,\abs{\w_2},\abs{\w_4},d,2,2)$ (edge lengths in
+the order of Section~\ref{sec:geometry}).  If $D\le98$, \ID{8384429938} gives $\Delta_4(S)<0$ and
+\ID{9893763499} gives $4x_1\Delta<396.09\Delta_4^2$, a contradiction.  If $D>98$, \ID{5429228381}
+gives $\tau(S')>-0.07$ and \ID{3508342905} gives $\tau(S)+0.7573\alpha-1.433>0.07$.
+
+\emph{Second inequality} (\ID{3862621143 revised}).  Cut $F$ along $\w_1\w_3$, of length $e$, into
+$S_a=\{\0,\w_1,\w_2,\w_3\}$ and $S_b=\{\0,\w_1,\w_4,\w_3\}$, with angles $\alpha_a+\alpha_b=\angle_x$; let
+$\alpha_a\le\alpha_b$.  If $e\le3.01$, \ID{3862621143 side} gives
+$\tau(S_\bullet)-0.453\alpha_\bullet+0.777/2>0$ for both, and we add.  Let $e\ge3.01$.  If $\angle_x\le2.15$,
+then $\tau(F)-0.453\angle_x+0.777\ge0.206-0.974+0.777>0$; let $\angle_x>2.15$.  \ID{JNTEFVP 1}
+gives $\Delta_4>0$ for both simplices.  If $e>3.9$, \ID{8425800388} ($4x_1\Delta<3.418\Delta_4^2$) gives
+$\alpha_a,\alpha_b<1.075$, contradicting $\angle_x>2.15$.  So $e\le3.9$, and \ID{3253650737}
+($4x_1\Delta<38\Delta_4^2$) gives $\alpha_a,\alpha_b<1.41$.  The entries \ID{6723997360},
+\ID{1968758929}, \ID{6404645741}, \ID{2513405547}, \ID{8293089898} state
+$4x_1\Delta<b\Delta_4^2$ or $\tau(S)>t$ for $(b,t)=(4.05,0.2505)$, $(2.9,0.21)$, $(1.914,0.155)$,
+$(6.8158,0.316)$, $(0.833,-0.026)$, i.e.\ $\tau(S)>t$ whenever $\alpha>c$ with
+$c=1.11,1.04,0.945,1.205,0.74$ respectively.  If $\alpha_a>1.11$, then $\tau(F)>0.501$ and
+$\angle_x<2.82$.  Otherwise $\alpha_b>1.04$ and $\tau(S_b)>0.21$; if moreover $\alpha_a>0.945$, then
+$\tau(S_a)>0.155$ and $\angle_x<2.52$.  Otherwise $\alpha_b>1.205$ and $\tau(S_b)>0.316$; if
+$\alpha_a>0.74$, then $\tau(S_a)>-0.026$ and $\angle_x<2.355$, while $\alpha_a\le0.74$ gives
+$\angle_x<2.15$.  In the three cases $\tau(F)-0.453\angle_x+0.777>0.501-1.2775+0.777$,
+$>0.365-1.1416+0.777$, $>0.29-1.0669+0.777$, all positive.
+\end{proof}
+
+\begin{definition}[tame]\label{def:tame}
+A finite plane graph $H$ on the sphere is \emph{tame} if
+\begin{enumerate}
+\item $H$ is connected, has no loops and no multiple edges, and every face is bounded by a simple
+cycle with $3$ to $6$ edges;
+\item $H$ has $13$, $14$ or $15$ nodes, each of degree $3$ to $7$;
+\item if a node has type $(p,q,r)$ with $p+q+r\ge6$ and $r\ge1$, then $(p,q,r)=(5,0,1)$;
+\item there is an \emph{admissible weight} $t:\{\text{faces}\}\to\R$ with $\sum_Ft(F)<\tgt$, where
+admissible means: $t(F)\ge d(k_F)$ for every face; $\sum_{F\ni\v}t(F)\ge b(p,q)$ for every node of
+type $(p,q,0)$; and the five triangles at a node of type $(5,0,1)$ have $\sum t\ge0.63$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}\label{thm:tame}
+The plane graph $G(W)$ of a contravening packing is tame, with admissible weight
+$t=\tau$.
+\end{theorem}
+
+\begin{proof}
+(1) is Lemma~\ref{lem:faces} and Lemma~\ref{lem:face-size}; (2) is
+Lemma~\ref{lem:contravening} and Lemma~\ref{lem:node-types}.  The face bounds $\tau(F)\ge d(k_F)$
+are Theorem~\ref{thm:main-local}(1), applied to the face as a local fan; (3) and the node bounds
+are Computation~\ref{comp:table}; and $\sum\tau<\tgt$ is Lemma~\ref{lem:target}.
+\end{proof}
+
+\subsection{Classification}
+
+\begin{claim}[classification of tame graphs]\label{comp:classification}
+Every tame plane graph is isomorphic (by an orientation preserving or reversing homeomorphism of
+the sphere) to one of $19{,}482$ explicit plane graphs; these are the graphs of the Flyspeck archive
+(\file{Certificates/TameGraphs/data/string\_archive\_flyspeck.txt}, $19{,}715$ graphs) that satisfy the
+exact weight condition, listed by canonical codes in \file{Certificates/TameGraphs/results/all\_tame.txt}.
+\end{claim}
+
+The list is produced by an exhaustive generation of plane graphs, described in
+Section~\ref{sec:cap-tame}.  Each generated graph is built face by face from a seed face; a
+partial graph is discarded as soon as the lower bound for the total weight implied by
+Definition~\ref{def:tame}(4) (using the faces and the completed nodes) reaches $\tgt$, or a degree
+or type condition fails.  The generation uses slightly weaker constants than above (for instance
+$d(4)=0.2058$), so it enumerates a superset of the tame graphs.

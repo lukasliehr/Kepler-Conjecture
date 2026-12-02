@@ -1,0 +1,16 @@
+series 2 worker 0/16: nodes 18878237 tame 10292
+series 2 worker 10/16: nodes 22834751 tame 12043
+series 2 worker 11/16: nodes 34950398 tame 27683
+series 2 worker 12/16: nodes 28593337 tame 14134
+series 2 worker 13/16: nodes 15108380 tame 11320
+series 2 worker 14/16: nodes 10897992 tame 5095
+series 2 worker 15/16: nodes 12246157 tame 3234
+series 2 worker 1/16: nodes 82055002 tame 87082
+series 2 worker 2/16: nodes 15189395 tame 7598
+series 2 worker 3/16: nodes 27270606 tame 11336
+series 2 worker 4/16: nodes 22689334 tame 6852
+series 2 worker 5/16: nodes 26706408 tame 12097
+series 2 worker 6/16: nodes 19364979 tame 11386
+series 2 worker 7/16: nodes 22176785 tame 12343
+series 2 worker 8/16: nodes 55375443 tame 59763
+series 2 worker 9/16: nodes 13660011 tame 8957

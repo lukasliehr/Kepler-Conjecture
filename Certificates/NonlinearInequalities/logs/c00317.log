@@ -1,0 +1,51 @@
+OK 15855 prep-QITNPEA  5400790175 b split(0/4),25 boxes=243 time=0.23
+OK 15856 prep-QITNPEA  5400790175 b split(0/4),26 boxes=139 time=0.14
+OK 15857 prep-QITNPEA  5400790175 b split(0/4),27 boxes=209 time=0.20
+OK 15858 prep-QITNPEA  5400790175 b split(0/4),28 boxes=221 time=0.22
+OK 15859 prep-QITNPEA  5400790175 b split(0/4),29 boxes=225 time=0.22
+OK 15860 prep-QITNPEA  5400790175 b split(0/4),30 boxes=153 time=0.15
+OK 15861 prep-QITNPEA  5400790175 b split(0/4),31 boxes=169 time=0.17
+OK 15862 prep-QITNPEA  5400790175 b split(0/4),32 boxes=171 time=0.17
+OK 15863 prep-RQWUDDU split(1/2),0 boxes=3010434 time=384.61
+OK 15864 prep-RQWUDDU split(0/2),0 boxes=3013906 time=411.12
+OK 15865 prep-QZECFIC wt0 sqrt8,0 boxes=55 time=0.08
+OK 15866 prep-QZECFIC wt1 split(1/2),0 boxes=53 time=0.09
+OK 15867 prep-QZECFIC wt1 split(1/2),1 boxes=33 time=0.05
+OK 15868 prep-QZECFIC wt1 split(1/2),2 boxes=13 time=0.02
+OK 15869 prep-QZECFIC wt1 split(1/2),3 boxes=18 time=0.03
+OK 15870 prep-QZECFIC wt1 split(1/2),4 boxes=7 time=0.01
+OK 15871 prep-QZECFIC wt1 split(1/2),5 boxes=3 time=0.00
+OK 15872 prep-QZECFIC wt1 split(1/2),6 boxes=9 time=0.01
+OK 15873 prep-QZECFIC wt1 split(0/2),0 boxes=55 time=0.09
+OK 15874 prep-QZECFIC wt1 split(0/2),1 boxes=22 time=0.03
+OK 15875 prep-QZECFIC wt2 A split(3/4),0 boxes=109 time=0.15
+OK 15876 prep-QZECFIC wt2 A split(2/4),0 boxes=129 time=0.22
+OK 15877 prep-QZECFIC wt2 A split(1/4),0 boxes=53 time=0.09
+OK 15878 prep-QZECFIC wt2 A split(0/4),0 boxes=15 time=0.03
+OK 15879 prep-CIHTIUM,0 boxes=29 time=0.00
+OK 15880 prep-CJFZZDW,0 boxes=17 time=0.00
+OK 15881 prep-JSPEVYT,0 boxes=65 time=0.00
+OK 15882 prep-8055810915,0 boxes=8 time=0.00
+OK 15883 prep-SDCCMGA a,0 boxes=3 time=0.00
+OK 15884 prep-SDCCMGA b,0 boxes=3 time=0.00
+OK 15885 prep-1347067436,0 boxes=231 time=0.03
+OK 15886 prep-1347067436,1 boxes=289 time=0.04
+OK 15887 prep-1347067436,2 boxes=289 time=0.04
+OK 15888 prep-1347067436,3 boxes=303 time=0.04
+OK 15889 prep-1347067436,4 boxes=341 time=0.05
+OK 15890 prep-1347067436,5 boxes=443 time=0.06
+OK 15891 prep-1347067436,6 boxes=377 time=0.05
+OK 15892 prep-1347067436,7 boxes=413 time=0.06
+OK 15893 prep-1347067436,8 boxes=355 time=0.05
+OK 15894 prep-1347067436,9 boxes=477 time=0.07
+OK 15895 prep-1347067436,10 boxes=415 time=0.06
+OK 15896 prep-1347067436,11 boxes=475 time=0.07
+OK 15897 prep-1347067436,12 boxes=491 time=0.07
+OK 15898 prep-1347067436,13 boxes=463 time=0.07
+OK 15899 prep-1347067436,14 boxes=725 time=0.11
+OK 15900 prep-1347067436,15 boxes=361 time=0.05
+OK 15901 prep-1347067436,16 boxes=305 time=0.05
+OK 15902 prep-1347067436,17 boxes=253 time=0.04
+OK 15903 prep-1347067436,18 boxes=347 time=0.05
+OK 15904 prep-1347067436,19 boxes=553 time=0.08
+SUMMARY problems=50 failures=0

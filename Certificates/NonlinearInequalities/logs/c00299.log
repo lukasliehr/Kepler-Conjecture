@@ -1,0 +1,51 @@
+OK 14955 prep-FHBVYXZ b split(0/2),137 boxes=659 time=0.42
+OK 14956 prep-FHBVYXZ b split(0/2),138 boxes=27935 time=15.47
+OK 14957 prep-FHBVYXZ b split(0/2),139 boxes=291 time=0.16
+OK 14958 prep-FHBVYXZ b split(0/2),140 boxes=441 time=0.25
+OK 14959 prep-FHBVYXZ b split(0/2),141 boxes=445 time=0.25
+OK 14960 prep-FHBVYXZ b split(0/2),142 boxes=325 time=0.18
+OK 14961 prep-FHBVYXZ b split(0/2),143 boxes=365 time=0.21
+OK 14962 prep-FHBVYXZ b split(0/2),144 boxes=441 time=0.25
+OK 14963 prep-FHBVYXZ b split(0/2),145 boxes=341 time=0.19
+OK 14964 prep-FHBVYXZ b split(0/2),146 boxes=217 time=0.12
+OK 14965 prep-FHBVYXZ b split(0/2),147 boxes=219 time=0.13
+OK 14966 prep-FHBVYXZ b split(0/2),148 boxes=437 time=0.25
+OK 14967 prep-FHBVYXZ b split(0/2),149 boxes=255 time=0.14
+OK 14968 prep-FHBVYXZ b split(0/2),150 boxes=371 time=0.21
+OK 14969 prep-FHBVYXZ b split(0/2),151 boxes=313 time=0.18
+OK 14970 prep-FHBVYXZ b split(0/2),152 boxes=243 time=0.14
+OK 14971 prep-FHBVYXZ b split(0/2),153 boxes=153 time=0.09
+OK 14972 prep-FHBVYXZ b split(0/2),154 boxes=297 time=0.17
+OK 14973 prep-QITNPEA  5400790175 a split(3/4),0 boxes=155641 time=68.79
+OK 14974 prep-QITNPEA  5400790175 a split(3/4),1 boxes=1259 time=0.67
+OK 14975 prep-QITNPEA  5400790175 a split(3/4),2 boxes=198929 time=93.52
+OK 14976 prep-QITNPEA  5400790175 a split(3/4),3 boxes=1059 time=0.60
+OK 14977 prep-QITNPEA  5400790175 a split(3/4),4 boxes=131653 time=74.23
+OK 14978 prep-QITNPEA  5400790175 a split(3/4),5 boxes=1247 time=0.69
+OK 14979 prep-QITNPEA  5400790175 a split(3/4),6 boxes=145863 time=83.90
+OK 14980 prep-QITNPEA  5400790175 a split(3/4),7 boxes=975 time=0.60
+OK 14981 prep-QITNPEA  5400790175 a split(3/4),8 boxes=125401 time=75.52
+OK 14982 prep-QITNPEA  5400790175 a split(3/4),9 boxes=2143 time=1.28
+OK 14983 prep-QITNPEA  5400790175 a split(3/4),10 boxes=617 time=0.37
+OK 14984 prep-QITNPEA  5400790175 a split(3/4),11 boxes=979 time=0.58
+OK 14985 prep-QITNPEA  5400790175 a split(3/4),12 boxes=2371 time=1.43
+OK 14986 prep-QITNPEA  5400790175 a split(3/4),13 boxes=2951 time=1.82
+OK 14987 prep-QITNPEA  5400790175 a split(3/4),14 boxes=210469 time=104.20
+OK 14988 prep-QITNPEA  5400790175 a split(3/4),15 boxes=126165 time=58.16
+OK 14989 prep-QITNPEA  5400790175 a split(3/4),16 boxes=20369 time=11.87
+OK 14990 prep-QITNPEA  5400790175 a split(3/4),17 boxes=128407 time=77.90
+OK 14991 prep-QITNPEA  5400790175 a split(3/4),18 boxes=1089 time=0.68
+OK 14992 prep-QITNPEA  5400790175 a split(3/4),19 boxes=2495 time=1.56
+OK 14993 prep-QITNPEA  5400790175 a split(3/4),20 boxes=131529 time=80.82
+OK 14994 prep-QITNPEA  5400790175 a split(3/4),21 boxes=104681 time=64.58
+OK 14995 prep-QITNPEA  5400790175 a split(3/4),22 boxes=116999 time=44.31
+OK 14996 prep-QITNPEA  5400790175 a split(3/4),23 boxes=154185 time=80.95
+OK 14997 prep-QITNPEA  5400790175 a split(3/4),24 boxes=477227 time=255.36
+OK 14998 prep-QITNPEA  5400790175 a split(3/4),25 boxes=443537 time=254.48
+OK 14999 prep-QITNPEA  5400790175 a split(3/4),26 boxes=145863 time=88.65
+OK 15000 prep-QITNPEA  5400790175 a split(3/4),27 boxes=3157 time=1.91
+OK 15001 prep-QITNPEA  5400790175 a split(3/4),28 boxes=123251 time=71.90
+OK 15002 prep-QITNPEA  5400790175 a split(3/4),29 boxes=830163 time=447.68
+OK 15003 prep-QITNPEA  5400790175 a split(3/4),30 boxes=266179 time=141.80
+OK 15004 prep-QITNPEA  5400790175 a split(3/4),31 boxes=211325 time=115.33
+SUMMARY problems=50 failures=0

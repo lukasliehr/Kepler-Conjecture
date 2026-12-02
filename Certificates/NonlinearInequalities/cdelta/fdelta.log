@@ -1,0 +1,7 @@
+OK 0 fixed delta dartX y4=2.52 boxes=3 time=0.00
+OK 1 fixed delta dartY y4=sqrt8 boxes=7 time=0.00
+OK 2 fixed delta apexf4 y4=sqrt8 boxes=3 time=0.00
+OK 3 fixed delta apexff4 y4=sqrt8 boxes=3 time=0.00
+OK 4 fixed delta apexf5 y4=2.52 boxes=1 time=0.00
+OK 5 fixed delta apexff5 y4=2.52 boxes=1 time=0.00
+SUMMARY problems=6 failures=0

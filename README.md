@@ -1,0 +1,75 @@
+# The Kepler conjecture
+
+This repository contains a condensed, self-contained proof of the Kepler conjecture, in the
+revised form of Hales's proof developed in the Flyspeck project, together with independent
+computer certificates for its computational part.  A Lean 4 formalization is planned and not yet
+part of the repository.
+
+![The twelve balls that touch a ball in the face-centred cubic packing, radially projected to the sphere: a plane graph with 8 triangles and 6 squares.](Visualization/fcc_contact_graph.svg)
+
+## The theorem
+
+A *packing* is a set $V\subset\mathbb{R}^3$ with $\lvert u-v\rvert\ge 2$ for all distinct
+$u,v\in V$: the centres of non-overlapping balls of radius $1$.  For $r>0$ let $\delta(V,r)$ be
+the fraction of the ball $B(0,r)$ covered by the balls of radius $1$ centred at $V$.
+
+**Theorem (Kepler conjecture).** For every packing $V$ there is a constant $c=c(V)$ such that
+
+```math
+\delta(V,r)\le\frac{\pi}{\sqrt{18}}+\frac{c}{r}\qquad\text{for all }r\ge1 .
+```
+
+In particular no packing is denser than the face-centred cubic packing, whose density is
+$\pi/\sqrt{18}$.
+
+## The proof
+
+The proof is in [AnalyticArguments/kepler.pdf](AnalyticArguments/kepler.pdf) (43 pages,
+source [AnalyticArguments/kepler.tex](AnalyticArguments/kepler.tex)).  It follows Hales's proof
+in the form of *Dense Sphere Packings* and the Flyspeck project, with Marchal's cell
+decomposition:
+
+1. **Reduction to finitely many balls** (Sections 3–5).  Space is cut into Marchal cells; cell and
+   cluster inequalities reduce the density bound to the *main estimate*
+   $\sum_{w}L(\lvert w-v\rvert/2)\le 12$ for the neighbours $w$ of a ball $v$.
+2. **Contravening packings** (Section 6).  A counterexample gives a packing of 13 to 15 points in
+   an annulus whose radial projection is a plane graph with convex faces and total weight
+   $\sum_F\tau(F)<1.541$.
+3. **Local estimates** (Sections 7–8).  Lower bounds for $\tau$ on faces with up to six vertices,
+   and at the nodes, make the graph *tame*.
+4. **Finite search** (Sections 8–9).  The tame graphs are enumerated (19,482 up to isomorphism),
+   and for each of them a tree of linear programs is infeasible.
+
+Every step is proved in the text except three explicit computations, (C1)–(C3), which are
+established by the certificates of this repository.  Statements that combine several entries of
+the inequality list are derived from the entries in the text (Sections 5, 8 and 9).
+
+## The certificates
+
+| Item | Statement | Size | Checked by |
+| --- | --- | --- | --- |
+| (C1) [Nonlinear inequalities](Certificates/NonlinearInequalities) | 23,237 cases of the Flyspeck inequality list, 11 sharp cases and 3 auxiliary computations, each a statement $\forall x\in B: f_1(x)<0\vee\cdots$ on a box | 546 certificate files, 62 MB; 1.46·10⁹ boxes | `nlcheck` (C, interval arithmetic with outward rounding); `prepcheck.py`, `ox3q1h.py` |
+| (C2) [Tame graphs](Certificates/TameGraphs) | every tame plane graph is one of 19,482 explicit graphs; the node bounds of the tameness definition | 19,482 canonical codes | `tamegen`, `archcanon`, `archcheck` (C); `nodelp.py` (exact) |
+| (C3) [Linear programs](Certificates/LinearPrograms) | for each of the 19,482 graphs, every branch of a case tree has an infeasible linear program | 35,606 LPs, 10,221 splits, 23 MB | `lpcheck.py` (exact rational Farkas certificates); `lpfamcheck.py` |
+
+All programs were written for this project; the checkers share no code with Flyspeck.  The input
+data — the inequality list, the archive of tame graphs and the linear programming model — are
+taken from the Flyspeck repository (commit `32948714`, MIT licence, see
+[Certificates/FLYSPECK_LICENSE.txt](Certificates/FLYSPECK_LICENSE.txt)).
+
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| [AnalyticArguments](AnalyticArguments) | The proof (TeX and PDF): all arguments, the precise statements of the computations, and the derivations of the combined statements from the inequality list. |
+| [Certificates](Certificates) | Programs, input data, certificates and results of the three computations (C1)–(C3), one folder each, with READMEs describing formats and reruns. |
+| [Visualization](Visualization) | The figure above and the program that writes it. |
+
+## Reproducing
+
+The text compiles with `pdflatex` (run twice in `AnalyticArguments/`).  The certificates were
+produced and checked on a Linux server with at most 16 cores and 30 GB of memory; each folder's
+README gives the commands.  Checking alone takes about a day of CPU time for (C1) (546 files,
+parallel), about 1.5 hours on 16 cores for the generation in (C2), and a few hours for (C3).
+The C programs need only a C compiler and `libm`; the Python checkers need Python 3 and its
+standard library.

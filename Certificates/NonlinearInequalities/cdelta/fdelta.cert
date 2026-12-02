@@ -1,0 +1,30 @@
+C 0_fixed_delta_dartX_y4=2.52
+S 1
+L 0
+L 0
+Z
+C 1_fixed_delta_dartY_y4=sqrt8
+S 1
+S 2
+L 0
+L 0
+S 5
+L 0
+L 0
+Z
+C 2_fixed_delta_apexf4_y4=sqrt8
+S 1
+L 0
+L 0
+Z
+C 3_fixed_delta_apexff4_y4=sqrt8
+S 2
+L 0
+L 0
+Z
+C 4_fixed_delta_apexf5_y4=2.52
+L 0
+Z
+C 5_fixed_delta_apexff5_y4=2.52
+L 0
+Z

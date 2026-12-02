@@ -1,0 +1,375 @@
+%======================================================================
+\section{Finite packings in the annulus}\label{sec:annulus}
+%======================================================================
+
+Let $\BB=\{\x\in\R^3:2\le\abs\x\le2\hz\}$.  For a finite set $W\subset\BB$ put
+$\cL(W)=\sum_{\w\in W}L(\abs\w/2)$; note $0\le L(\abs\w/2)\le1$ on $\BB$, with $L=1$ iff
+$\abs\w=2$.  A finite set $W\subset\BB$ is a \emph{packing in $\BB$} if
+$\abs{\v-\w}\ge2$ for distinct $\v,\w\in W$.
+
+\begin{lemma}\label{lem:reduce-annulus}
+Theorem~\ref{thm:main-estimate} holds if $\cL(W)\le12$ for every packing $W$ in $\BB$.
+\end{lemma}
+
+\begin{proof}
+Given a packing $V$ and $\v\in V$, the set $W=\{\w-\v:\w\in V,\ 0<\abs{\w-\v}\le2\hz\}$ is a
+packing in $\BB$ with $\cL(W)=\cL(V,\v)$.
+\end{proof}
+
+From now on we assume, for a contradiction, that there is a packing $W$ in $\BB$ with
+$\cL(W)>12$, and derive properties of such packings.  We write $h_\v=\abs\v/2\in[1,\hz]$.
+
+\subsection{Counting}
+
+Put $g(h)=\arccos(h/2)-\pi/6$ for $h\in[1,\hz]$ (so $g(1)=\pi/6$, half the angle of two touching
+balls of radius $1$ seen from a third).
+
+\begin{lemma}\label{lem:disks}
+For $h,h'\in[1,\hz]$, $\arc(2h,2h',2)\ge g(h)+g(h')$.  Hence if $\v,\w$ belong to a packing in
+$\BB$, the spherical caps of radii $g(h_\v),g(h_\w)$ around $\v/\abs\v$, $\w/\abs\w$ have disjoint
+interiors.
+\end{lemma}
+
+\begin{proof}
+Let $f(a,b)=\arc(a,b,2)$.  Then $g(h)=f(2h,2)-\tfrac12f(2,2)$, and the claim reads
+$f(a_2,b_2)-f(a_1,b_2)-f(a_2,b_1)+f(a_1,b_1)\ge0$ for $a_1=b_1=2\le a_2,b_2\le2\hz$.  A direct
+computation gives $\partial_a\partial_bf(a,b)=32ab/\upsilon(a^2,b^2,4)^{3/2}>0$, so
+$f(a,b_2)-f(a,b_1)$ is increasing in $a$, which is the claim.  The second statement follows
+because $\arc(\v,\w)\ge\arc(\abs\v,\abs\w,\abs{\v-\w})\ge\arc(\abs\v,\abs\w,2)$.
+\end{proof}
+
+\begin{claim}[\ID{1965189142}, \ID{8055810915}, \ID{6096597438}]\label{comp:alin}
+With $\mathrm{reg}(a,k)$ as in Lemma~\ref{lem:poly-area} and
+$c_0=0.591$, $c_1=-0.0331$, $c_2=0.506$:
+\begin{enumerate}
+\item $\mathrm{reg}(g(h),k)\ge c_0+c_1k+c_2L(h)$ for all integers $k\ge3$ and $h\in[1,\hz]$;
+\item $0.797<\arc(2,2h,2\hz)-g(h)$ for $h\in[1,\hz]$;
+\item $\mathrm{reg}(0.797,k)\ge c_0+c_1k+c_2+1$ for all integers $k\ge3$.
+\end{enumerate}
+\end{claim}
+
+\begin{lemma}\label{lem:13-15}
+Let $W$ be a packing in $\BB$ with $\cL(W)>12$.  Then $13\le\card W\le15$.  Moreover, every
+$\v\in W$ with $\abs\v=2$ has some $\w\in W$ with $0<\abs{\v-\w}<2\hz$.
+\end{lemma}
+
+\begin{proof}
+$\card W\ge13$ since $L\le1$.  Enlarge $W$ to a maximal packing $W'$ in $\BB$; then $\cL(W')>12$
+and every $\p$ with $2\le\abs\p\le2\hz$ has distance $<2$ from $W'$.  Let $N=\card W'$, and for
+$\w\in W'$ let $\mathbf u_\w=\w/\abs\w$ and $a_\w=g(h_\w)<\pi/2$.  Let
+$P=\{\x:\x\cdot\mathbf u_\w\le\cos a_\w\ \forall\w\in W'\}$.  For each unit vector $\mathbf d$,
+the point $2\hz\mathbf d$ is at distance $<2$ from some $\w\in W'$, whence $\w\cdot\mathbf d>0$;
+so $P$ is a bounded polytope with $\0$ in its interior.  For each $\w$, the plane
+$\x\cdot\mathbf u_\w=\cos a_\w$ meets $P$ in a facet $F_\w$ containing the disk of radius
+$\sin a_\w$ around $\cos a_\w\,\mathbf u_\w$: indeed, if $\x$ lies on that plane with
+$\phi=\arc(\x,\mathbf u_\w)\le a_\w$ and $\w'\ne\w$, then $\psi=\arc(\x,\mathbf u_{\w'})\ge
+a_\w+a_{\w'}-\phi$ by Lemma~\ref{lem:disks}, and
+$\x\cdot\mathbf u_{\w'}=\frac{\cos a_\w}{\cos\phi}\cos\psi\le\cos a_{\w'}$ because
+$\phi\mapsto\cos a_{\w'}\cos\phi-\cos a_\w\cos(a_\w+a_{\w'}-\phi)$ is decreasing on $[0,a_\w]$
+and vanishes at $\phi=a_\w$.  The cones over the facets partition $\R^3$, so by
+Lemma~\ref{lem:poly-area}, with $k_\w$ the number of edges of $F_\w$,
+\[
+4\pi=\sum_\w\sol(F_\w)\ge\sum_\w\mathrm{reg}(a_\w,k_\w)\ge c_0N+c_1\sum_\w k_\w+c_2\cL(W').
+\]
+For the polytope $P$ with $N$ facets, $\sum k_\w=2E\le6N-12$ by Euler's formula (every vertex has
+degree $\ge3$).  As $c_1<0$ and $\cL(W')>12$, $4\pi>c_0N+c_1(6N-12)+12c_2$, i.e.
+$N<(4\pi+12c_1-12c_2)/(c_0+6c_1)<15.54$.
+
+For the second statement let $\v\in W$, $\abs\v=2$, have no $\w$ with $\abs{\v-\w}<2\hz$.
+Enlarge $W$ to a maximal packing $W'$ in $\BB$ among those whose points other than $\v$ have
+distance $\ge2\hz$ from $\v$.  Every point $\p$ of $\BB$ is within distance $<2\hz$ of $W'$
+(points within $2\hz$ of $\v$ are covered by $\v$), and the same construction (now with
+$a_\v=0.797$ and $\w\cdot\mathbf d>(4+4\hz^2-4\hz^2)/2>0$) applies; the caps are disjoint by
+Computation~\ref{comp:alin}(2) since $\arc(\v,\w)\ge\arc(2,2h_\w,2\hz)$.  Using (3) for the facet
+of $\v$: $4\pi>c_0N+c_1(6N-12)+12c_2+1$, i.e.\ $N<13$, a contradiction.
+\end{proof}
+
+\subsection{The standard fan}
+
+For a packing $W$ in $\BB$ let $E=E(W)=\{\{\v,\w\}\subset W:\abs{\v-\w}\le2\hz\}$, the
+\emph{standard edges}.  For $\v,\w\in W$ let $C\{\v,\w\}=\{s\v+t\w:s,t\ge0\}$ and
+$C\{\v\}=\{s\v:s\ge0\}$.
+
+\begin{lemma}\label{lem:segment-triangle}
+Let $T$ be a (possibly degenerate) triangle whose sides have length at most $s$, and $[\mathbf
+a,\mathbf b]$ a segment of length at most $s$ whose endpoints have distance at least $2$ from the
+vertices of $T$.  If $s^2<48/7$, then $[\mathbf a,\mathbf b]\cap T=\emptyset$.  Moreover, a point
+of $T$ has distance at most $s/\sqrt3$ from some vertex of $T$.
+\end{lemma}
+
+\begin{proof}
+For $\p\in T$ the angles subtended at $\p$ by the three sides add up to at least $2\pi$ (or one of
+them is $\pi$), so one side $\u\u'$ subtends an angle $\ge2\pi/3$, and
+$s^2\ge\abs{\u-\u'}^2\ge\abs{\p-\u}^2+\abs{\p-\u'}^2+\abs{\p-\u}\abs{\p-\u'}\ge3\min(\abs{\p-\u},
+\abs{\p-\u'})^2$.  This is the second statement.  Suppose
+$\p\in[\mathbf a,\mathbf b]\cap T$, and let $\Pi$ be a plane containing $T$.  Let $d_a,d_b\ge0$
+be the distances of $\mathbf a,\mathbf b$ from $\Pi$ and $\mathbf a',\mathbf b'$ their
+projections; $\p$ lies on $\Pi$, so $\p=\lambda\mathbf a'+(1-\lambda)\mathbf b'$ with
+$\lambda=d_b/(d_a+d_b)$ (any $\lambda$ with $\p\in[\mathbf a,\mathbf b]$ if $d_a=d_b=0$).  For a
+vertex $\u$, $\abs{\mathbf a'-\u}^2\ge4-d_a^2$ and $\abs{\mathbf b'-\u}^2\ge4-d_b^2$, and
+$\abs{\mathbf a'-\mathbf b'}^2=\abs{\mathbf a-\mathbf b}^2-(d_a+d_b)^2\le s^2-(d_a+d_b)^2$.
+Hence
+\[
+\abs{\p-\u}^2=\lambda\abs{\mathbf a'-\u}^2+(1-\lambda)\abs{\mathbf b'-\u}^2
+-\lambda(1-\lambda)\abs{\mathbf a'-\mathbf b'}^2\ge 4-\lambda(1-\lambda)s^2\ge4-\tfrac{s^2}4,
+\]
+using $\lambda d_a^2+(1-\lambda)d_b^2=d_ad_b=\lambda(1-\lambda)(d_a+d_b)^2$.  But some vertex has
+$\abs{\p-\u}^2\le s^2/3<4-s^2/4$.
+\end{proof}
+
+\begin{lemma}[planarity]\label{lem:planar}
+Let $W$ be a packing in $\BB$.
+\begin{enumerate}
+\item Distinct $\v,\w\in W$ are not parallel, and if $\{\v,\w\}\in E$ then
+$\arc(\v,\w)<\pi$.
+\item If $\{\v,\w\}\in E$ and $\u\in W\setminus\{\v,\w\}$, then $\u\notin C\{\v,\w\}$.
+\item If $e,e'\in E$, then $C(e)\cap C(e')=C(e\cap e')$ (with $C(\emptyset)=\{\0\}$).
+\end{enumerate}
+Consequently the radial projection of $(W,E)$ to the unit sphere is a graph embedded in $S^2$
+whose edges are geodesic arcs of length $<\pi$ meeting only at common end points.
+\end{lemma}
+
+\begin{proof}
+(1) If $\w=c\v$ with $c>0$, $\abs{\v-\w}=\abs{\abs\v-\abs\w}\le2\hz-2<2$; if $c<0$,
+$\abs{\v-\w}\ge4>2\hz$.  (2) If $\u\in C\{\v,\w\}$, then either $\u\in\conv\{\0,\v,\w\}$, a
+triangle with sides $\le2\hz$, contradicting the second statement of
+Lemma~\ref{lem:segment-triangle} ($2\hz/\sqrt3<2$), or $[\v,\w]$ meets the degenerate triangle
+$[\0,\u]$, contradicting the first ($(2\hz)^2=6.3504<48/7$).  (3) For disjoint
+$e=\{\v,\w\}$, $e'=\{\v',\w'\}$: if $C(e)\cap C(e')$ contains a ray, it meets $[\v,\w]$ at $\p$ and
+$[\v',\w']$ at $\p'$; if $\abs\p\le\abs{\p'}$ then $[\v,\w]$ meets $\conv\{\0,\v',\w'\}$, contrary
+to Lemma~\ref{lem:segment-triangle}, and symmetrically.  For $e\cap e'=\{\v\}$, two planar sectors
+sharing the ray $C\{\v\}$ and meeting in more than that ray contain one another's second
+generator or are coplanar and overlapping, contrary to (2).
+\end{proof}
+
+\subsection{Contravening packings}
+
+A node $\v$ of $(W,E)$ is \emph{isolated} if no edge contains it, and \emph{surrounded} if it has
+at least one edge and every angle between consecutive edges at $\v$ (azimuth angles about $\v$
+of the arcs in cyclic order) is $<\pi$.
+
+\begin{definition}\label{def:contravening}
+A packing $W$ in $\BB$ is \emph{contravening} if $\cL(W)>12$, $\cL(W)\ge\cL(W')$ for every
+packing $W'$ in $\BB$, and every node of $(W,E)$ is surrounded.
+\end{definition}
+
+\begin{lemma}\label{lem:contravening}
+If some packing in $\BB$ has $\cL>12$, a contravening packing exists; it has $13$, $14$ or $15$
+points.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:13-15} all packings with $\cL>12$ have at most $15$ points, so $\cL$ attains
+its maximum $\cL^*>12$ on the compact set of packings in $\BB$ with at most $15$ points; let
+$W_0$ be a maximizer.  Consider the compact set $\mathcal V$ of packings $W=\{\phi(\v)\}$ with a
+bijection $\phi$ from $W_0$ preserving norms; all of them have $\cL=\cL^*$.  For $W\in\mathcal V$
+let $c(W,\v)=\min_{\w\ne\v}\abs{\w-\v}$ and let $c_0(W)\le c_1(W)\le\dots$ be these values sorted.
+Choose $W\in\mathcal V$ lexicographically maximal (maximize $c_0$, then $c_1$ on the maximizers,
+etc.; each step is a maximum of a continuous function on a compact set).  Suppose $\v\in W$ is
+neither isolated nor surrounded.  Then all neighbours of $\v$ lie in a closed half-space bounded
+by a plane through $\0\v$; let $\mathbf d$ be the unit normal of that plane pointing away from
+them.  Rotating $\v$ on its sphere towards $\mathbf d$ increases its distance to every neighbour
+$\w$ (to first order if $\mathbf d\cdot\w<0$, to second order if $\mathbf d\cdot\w=0$, because
+$\v\cdot\w>0$ for $\abs{\v-\w}\le2\hz$), and for small rotations it keeps all distances to
+non-neighbours above $2\hz$.  Since $c(W,\v)\le2\hz$ is attained at neighbours, $c(W,\v)$
+increases, values below it are unchanged, and no value drops to or below it; the sorted vector
+increases lexicographically, a contradiction.  So every node is isolated or surrounded.  An
+isolated node $\v$ has $\abs\v=2$, since otherwise moving it radially inwards increases $\cL$;
+this contradicts the second part of Lemma~\ref{lem:13-15}.
+\end{proof}
+
+\subsection{The plane graph of a contravening packing}
+
+For non-antipodal $\p,\q\in S^2$ let $[\p,\q]$ be the shorter great-circle arc joining them and
+$(\p,\q)=[\p,\q]\setminus\{\p,\q\}$.  For linearly independent $\u,\v,\w$ put
+$\mathrm{cone}(\u,\v,\w)=\{\lambda\u+\mu\v+\nu\w:\lambda,\mu,\nu\ge0\}$ and
+$T(\u,\v,\w)=S^2\cap\mathrm{cone}(\u,\v,\w)$, a spherical triangle with sides
+$[\u,\v],[\v,\w],[\w,\u]$.  Since $\det(\v,\u,\w)$ has the sign of $\sin\azim(\v,\u,\w)$, we
+have $\azim(\v,\u,\w)\in(0,\pi)$ iff $\det(\v,\u,\w)>0$, and then $\azim(\v,\u,\w)$ is the
+angle of $T(\v,\u,\w)$ at~$\v$.
+
+A finite set of points of $S^2$ (\emph{nodes}) together with a set of arcs $[\p,\q]$ between
+distinct, non-antipodal nodes (\emph{edges}) is an \emph{admissible graph} if
+(i) two edges meet at most in a common end point, and no node lies in the relative interior of an
+edge; and (ii) every node $\v$ is \emph{surrounded}: it lies on an edge, and
+$\azim(\v,\u,\w)<\pi$ whenever $\w$ follows $\u$ in the counterclockwise order of the neighbours
+of~$\v$.  We identify such a graph with the union of its nodes and edges.  By (i), distinct edges at
+a node leave it in distinct directions, so the angles in (ii) are positive; by (ii), every node has
+degree at least~$3$.
+
+Let $W$ be contravening.  By Lemma~\ref{lem:planar} and Definition~\ref{def:contravening}, the
+radial projection $G=G(W)$ of $(W,E)$ to $S^2$ is an admissible graph.
+
+\begin{lemma}[empty triangles]\label{lem:empty-triangle}
+Let $H$ be an admissible graph, $\v$ a node, and $\u,\w$ neighbours of $\v$ such that $\w$ follows
+$\u$ in the counterclockwise order at~$\v$ (so $\det(\v,\u,\w)>0$), and let $T=T(\v,\u,\w)$.  Then $H$ is disjoint from
+$\operatorname{int}T$, and also from $(\u,\w)$ unless $[\u,\w]$ is an edge of~$H$.
+\end{lemma}
+
+\begin{proof}
+Write the points of $T$ as $\lambda\v+\mu\u+\nu\w$ with $\lambda,\mu,\nu\ge0$, and let
+$T^\circ=T\setminus([\v,\u]\cup[\v,\w])$, the part where $\mu,\nu>0$.  No edge at $\v$ contains
+points of $T^\circ$ arbitrarily close to $\v$, for it would leave $\v$ strictly between $\u$ and
+$\w$; in particular there is no edge $[\v,\x]$ with $\x\in T^\circ$.  Let $C$ be the great circle
+through $\u$ and $\w$.
+
+(a) \emph{If $H$ meets $\operatorname{int}T$, or meets $(\u,\w)$ while $[\u,\w]$ is not an edge,
+then some node lies in $T^\circ$.}  Suppose not, and let $\p$ be a point of $H$ as stated.  It lies
+in the relative interior of an edge $e$, and $e\ne[\u,\w]$.  If $\p\in(\u,\w)$ and $e\subset C$,
+then no end point of $e$ lies in $(\u,\w)$, so $e\cap(\u,\w)$ is open and closed in $(\u,\w)$;
+hence $e\supset[\u,\w]$, so $\u,\w$ are the end points of $e$ and $e=[\u,\w]$, which is excluded.
+If $\p\in(\u,\w)$ and $e\not\subset C$, then $e$ crosses $C$ at $\p$ and so meets
+$\operatorname{int}T$.  So we may assume $\p\in\operatorname{int}T$.  As no end point of $e$ lies
+in $\operatorname{int}T$, following $e$ from $\p$ in either direction we reach $\partial T$; this
+gives two distinct points $\p_1,\p_2\in e\cap\partial T$, joined by a sub-arc of $e$ in
+$\operatorname{int}T$.  A point $\p_i$ on the edge $[\v,\u]$ or $[\v,\w]$ is a common end point of
+that edge and $e$, and $\p_i\ne\v$ by the remark above; so $\p_i\in[\u,\w]\subset C$ in all cases.
+But a minor arc meeting $C$ in two points lies in $C$, and $C\cap\operatorname{int}T=\emptyset$.
+
+(b) \emph{No node lies in $T^\circ$.}  Otherwise put $s(\mathbf y)=\mu/(\lambda+\mu)\in(0,1]$ for
+$\mathbf y\in T^\circ$, and choose a node $\x\in T^\circ$ with $s(\x)$ minimal.  The points of $T$
+with $s=s(\x)$ lie on the great circle $C_\x$ through $\w$ and $\x$, which meets $[\v,\u]$ in the
+point $\mathbf z$ with $s(\mathbf z)=s(\x)$.  The triangle $T_\x=T(\v,\mathbf z,\w)$ consists of
+$\w$ and the points of $T$ with $s\le s(\x)$; its interior lies in $T^\circ$ and has
+$s<s(\x)$; and $\x$ lies in the relative interior of its side $[\mathbf z,\w]\subset C_\x$.  As
+$\x$ is surrounded, some edge $e$ at $\x$ leaves $\x$ strictly on the side of $C_\x$ containing
+$\v$, that is, into $\operatorname{int}T_\x$; being a minor arc not contained in $C_\x$, it meets
+$C_\x$ only in $\x$.  If $e\setminus\{\x\}\subset\operatorname{int}T_\x$, the other end point of $e$
+is a node in $T^\circ$ with smaller $s$, contrary to the choice of $\x$.  Otherwise $e$ leaves
+$\operatorname{int}T_\x$ at a point $\p\ne\x$ of
+$\partial T_\x\setminus C_\x\subset([\v,\u]\cup[\v,\w])\setminus\{\u,\w\}$.  As
+$\x\notin[\v,\u]\cup[\v,\w]$, the edge $e$ differs from these two edges, so $\p$ is a common end point
+and $\p=\v$; thus $e=[\v,\x]$ with $\x\in T^\circ$, which is impossible.
+\end{proof}
+
+\begin{lemma}\label{lem:faces}
+$G$ is connected; every face of $G$ is the interior of a convex spherical polygon whose
+boundary is a simple cycle $\v_1\v_2\cdots\v_k$ of $G$ ($k\ge3$), with interior angles
+$\angle_i=\azim(\v_i,\v_{i+1},\v_{i-1})\in(0,\pi)$; the faces are in bijection with these
+cycles, and every edge lies on exactly two faces.  If $n,e,f$ are the numbers of nodes, edges and
+faces, then $n-e+f=2$ and $\sum_F k(F)=2e$.  The interior angles at each node sum to $2\pi$, and
+the area of the face with angles $\angle_1,\dots,\angle_k$ is $\sum\angle_i-(k-2)\pi$.
+\end{lemma}
+
+\begin{proof}
+\emph{Facial walks.}  A \emph{dart} is an ordered pair $(\u,\v)$ of nodes with $[\u,\v]$ an edge.
+For a dart $(\u,\v)$ let $\sigma(\u,\v)=(\v,\w)$, where $\w$ is the neighbour of $\v$ that $\u$
+follows in the counterclockwise order at $\v$.  This defines a permutation $\sigma$ of the darts.
+Its cycles, written as cyclic sequences of nodes $\v_0\v_1\cdots\v_{k-1}$ (indices mod $k$, with
+$\sigma(\v_{i-1},\v_i)=(\v_i,\v_{i+1})$), are the \emph{facial walks}.  The \emph{corner} of the
+walk at $\v_i$ is the open sector at $\v_i$ from the edge $[\v_i,\v_{i+1}]$ counterclockwise to
+the edge $[\v_i,\v_{i-1}]$.  It contains no edge, and its angle
+$\angle_i=\azim(\v_i,\v_{i+1},\v_{i-1})$ lies in $(0,\pi)$.  Every sector between consecutive
+edges at a node is the corner of exactly one walk at exactly one position.  Moreover
+$\v_{i+1}\ne\v_{i-1}$, since otherwise $\v_i$ would have degree~$1$; in particular $k\ge3$.
+
+\emph{Fans.}  Fix a facial walk $\u_0\u_1\cdots\u_{k-1}$ and put $\phi_j=\azim(\u_0,\u_1,\u_j)$ and
+$T_j=T(\u_0,\u_j,\u_{j+1})$.  We show:
+\begin{itemize}
+\item[(F)] the nodes $\u_0,\dots,\u_{k-1}$ are distinct, $0=\phi_1<\phi_2<\dots<\phi_{k-1}=\angle_0$,
+and $G$ is disjoint from $\operatorname{int}T_j$ ($1\le j\le k-2$) and from $(\u_0,\u_j)$
+($2\le j\le k-2$).
+\end{itemize}
+For $1\le i\le k-2$ consider the statement $(\mathrm H_i)$: the nodes $\u_0,\dots,\u_i$ are distinct
+and $\u_{i+1}\ne\u_0$; $\phi_1<\dots<\phi_i<\angle_0$; $G$ is disjoint from
+$\operatorname{int}T_j$ for $j<i$ and from $(\u_0,\u_j)$ for $2\le j\le i$; adding the edges
+$[\u_0,\u_j]$ ($2\le j\le i$) to $G$ gives an admissible graph $G_i$; and $\u_0$ follows
+$\u_{i+1}$ in the counterclockwise order at $\u_i$ in $G_i$.  $(\mathrm H_1)$ holds with $G_1=G$,
+by the corner at $\u_1$ and since $\u_2\ne\u_0$.  Assume $(\mathrm H_i)$.  Lemma~\ref{lem:empty-triangle}, applied to $G_i$
+at $\u_i$, shows that $\operatorname{int}T_i$ misses $G_i$, and that $(\u_0,\u_{i+1})$ misses $G_i$
+unless $[\u_0,\u_{i+1}]$ is an edge of $G_i$.  Moreover
+$\det(\u_0,\u_i,\u_{i+1})=\det(\u_i,\u_{i+1},\u_0)>0$, so the angle $\gamma_i$ of $T_i$ at $\u_0$
+lies in $(0,\pi)$ and, by additivity, $\phi_{i+1}=\phi_i+\gamma_i<2\pi$.  An edge of $G$ leaving
+$\u_0$ at an azimuth (from $\u_1$) in $(\phi_j,\phi_{j+1})$, $j\le i$, would meet
+$\operatorname{int}T_j$, and one at azimuth $\phi_j$, $2\le j\le i$, would meet $(\u_0,\u_j)$.
+Since the edge $[\u_0,\u_{k-1}]$ has azimuth $\angle_0$, it follows that
+$\phi_{i+1}\le\angle_0$.
+
+If $\phi_{i+1}=\angle_0$, then $[\u_0,\u_{i+1}]$ leaves $\u_0$ in the direction of the edge
+$[\u_0,\u_{k-1}]$, so $(\u_0,\u_{i+1})$ meets $G$.  Hence $[\u_0,\u_{i+1}]$ is an edge of $G_i$,
+and $\u_{i+1}=\u_{k-1}$.  As $\operatorname{int}T_i$ misses $G$, the edge $[\u_{i+1},\u_i]$ follows
+$[\u_{i+1},\u_0]$ in the counterclockwise order at $\u_{i+1}$ in $G$, that is,
+$\sigma(\u_i,\u_{i+1})=(\u_{i+1},\u_0)=(\u_{k-1},\u_0)=\sigma(\u_{k-2},\u_{k-1})$.  Since $\sigma$ is
+a permutation and every dart occurs once in the walk, $i=k-2$.
+
+If $i<k-2$, therefore, $\phi_{i+1}<\angle_0$.  Then $[\u_0,\u_{i+1}]$ is not an edge of $G_i$: it
+is none of the added edges, as $\phi_{i+1}\ne\phi_j$ for $j\le i$, and no edge of $G$ lies in the
+corner at $\u_0$.  So $(\u_0,\u_{i+1})$ misses $G_i$, and $\u_{i+1}\notin\{\u_0,\dots,\u_i\}$.  The
+arc $[\u_0,\u_{i+1}]$ is a side of $T_i$, and it divides a sector of $G_i$ at each of its end
+points into two, so $G_{i+1}$ is admissible.  Next, $\u_{i+2}\ne\u_0$, since
+$[\u_{i+1},\u_{i+2}]$ is an edge of $G$ and $[\u_{i+1},\u_0]$ is not.  At $\u_{i+1}$, the open sector
+from $\u_0$ counterclockwise to $\u_i$ (the angle of $T_i$ at $\u_{i+1}$) misses $G$, and the
+directions of $\u_0$ and $\u_{i+2}$ differ; so $[\u_{i+1},\u_0]$ lies in the corner at $\u_{i+1}$,
+and $\u_0$ follows $\u_{i+2}$ in $G_{i+1}$.  This proves $(\mathrm H_{i+1})$.  For $i=k-2$ we have
+$\phi_{k-1}=\angle_0$, and we obtain (F).
+
+\emph{Convexity.}  Applying (F) to the walk started at $\u_j$ gives
+$0<\azim(\u_j,\u_{j+1},\u_l)\le\angle_j<\pi$, i.e.\ $\det(\u_j,\u_{j+1},\u_l)>0$, for all $j$ and
+all $l\notin\{j,j+1\}$.  Let $K$ be the cone spanned by $\u_0,\dots,\u_{k-1}$, and
+$D_j=\{\x:\det(\u_j,\u_{j+1},\x)\ge0\}$.  Then $K\subset\bigcap_jD_j$.  Conversely, let
+$\x\in\bigcap_jD_j$, $\x\ne\0$.  If $\x\in\R\u_0$, then $\x\in D_1$ gives $\x\in\R_{>0}\u_0$.
+Otherwise $\x\in D_0\cap D_{k-1}$ gives $\psi=\azim(\u_0,\u_1,\x)\in[0,\angle_0]$, so
+$\phi_j\le\psi\le\phi_{j+1}$ for some $j\le k-2$; then $\det(\u_0,\u_j,\x)\ge0$,
+$\det(\u_0,\x,\u_{j+1})\ge0$ and $\x\in D_j$, which say that $\x$ has nonnegative coordinates in the
+basis $\u_0,\u_j,\u_{j+1}$.  Hence
+\[
+K=\textstyle\bigcap_jD_j=\bigcup_{j=1}^{k-2}\mathrm{cone}(\u_0,\u_j,\u_{j+1}).
+\]
+Let $\e$ be the unit vector orthogonal to $\u_0$ with $\azim(\u_0,\u_1,\e)=\angle_0/2$.  As
+$\abs{\phi_j-\angle_0/2}<\pi/2$, we have $\e\cdot\u_j>0$ for $j\ne0$, so
+$\mathbf m=\e+\delta\u_0$ satisfies $\mathbf m\cdot\u_j>0$ for all $j$ when $\delta>0$ is small,
+and $K\setminus\{\0\}$ lies in the open half-space $\{\mathbf m\cdot\x>0\}$.  Thus $P=K\cap S^2$ is a
+convex spherical polygon with vertices $\u_0,\dots,\u_{k-1}$ and interior angles $\angle_j$.  Since
+$\det(\u_j,\u_{j+1},\u_l)>0$ for $l\ne j,j+1$, the cone $K$ meets the plane $\partial D_j$ exactly
+in the cone spanned by $\u_j,\u_{j+1}$.  So the boundary of $P$ is the cycle of edges
+$[\u_j,\u_{j+1}]$ of $G$, and
+$\operatorname{int}P\subset\bigcup_j\operatorname{int}T_j\cup\bigcup_{2\le j\le k-2}(\u_0,\u_j)$ is
+disjoint from $G$ by (F).  By Lemma~\ref{lem:girard}, $P$ has area $\sum_j\angle_j-(k-2)\pi$.
+
+\emph{Faces.}  Write $P_\omega$ for the polygon of the facial walk $\omega$.  The set
+$\operatorname{int}P_\omega$ is open, connected and disjoint from $G$, and its boundary lies in
+$G$, so it is a face.  The darts of $\omega$ are the sides of $P_\omega$, oriented so that
+$P_\omega$ lies on their left; so distinct walks give distinct, hence disjoint, faces.  Every
+$\p\in G$ has a neighbourhood $B$ with $B\setminus G\subset\bigcup_\omega\operatorname{int}P_\omega$.
+Indeed, if $\p$ is a node and $B$ a small disk around it, then $B\setminus G$ consists of the open
+sectors between consecutive edges at $\p$, each of which is a corner of some $\omega$, and near $\p$
+the polygon $P_\omega$ coincides with that corner.  If $\p$ lies on an edge $[\u,\v]$ but is not a
+node, then $B\setminus G$ consists of two half-disks, lying in $\operatorname{int}P_\omega$ and
+$\operatorname{int}P_{\omega'}$ for the walks of the darts $(\u,\v)$ and $(\v,\u)$.  Now let $U$
+be any face.  Its boundary is nonempty and lies in $G$, so $U$ meets some
+$\operatorname{int}P_\omega$, and hence equals it.  Thus the faces are the sets
+$\operatorname{int}P_\omega$, and they are in bijection with the facial walks.  Every edge lies on
+exactly two faces, those of its two darts, which lie on opposite sides of it.  The interior angles
+at a node are its sectors, which sum to $2\pi$.
+
+$G$ is connected.  For a component $A$ of $G$, let $X_A$ be the union of the $P_\omega$ over the
+walks $\omega$ in $A$.  The sets $X_A$ are closed.  They cover $S^2$, since the faces are dense.
+They are disjoint, since faces are disjoint from each other and from $G$, and walks in different
+components are disjoint.  As $S^2$ is connected, there is only one component.  Finally, the faces
+cover $S^2$ up to the null set $G$.  The angles at each node sum to $2\pi$, and
+$\sum_\omega k(\omega)=2e$ because each dart lies on exactly one walk.  So summing the areas gives
+$4\pi=2\pi n-2\pi e+2\pi f$, that is, $n-e+f=2$.
+\end{proof}
+
+\subsection{The weight $\tau$}
+
+For a face $F$ with boundary cycle $\v_1\cdots\v_k$ and interior angles $\angle_i$ put
+\[
+\rho(y)=1+\frac{\solz}{\pi}\cdot\frac{y-2}{2\hz-2},\qquad
+\tau(F)=\sum_{i=1}^k\rho(\abs{\v_i})\angle_i-(\pi+\solz)(k-2).
+\]
+Since $\rho(\abs\v)=1+\frac{\solz}{\pi}(1-L(h_\v))$, we get
+$\tau(F)=\mathrm{area}(F)-(k-2)\solz+\frac{\solz}\pi\sum_i\angle_i(1-L(h_{\v_i}))$.
+
+\begin{lemma}\label{lem:target}
+For a contravening packing, $\sum_F\tau(F)=\tauz+2\solz(12-\cL(W))<\tauz<\tgt$.
+\end{lemma}
+
+\begin{proof}
+Summing, the areas give $4\pi$, the angles at each node give $2\pi$, and $\sum(k-2)=2e-2f=2n-4$:
+$\sum_F\tau=4\pi-(2n-4)\solz+2\solz(n-\cL(W))=4\pi+4\solz-2\solz\cL(W)$.
+\end{proof}
+
+A regular spherical triangle of side $\pi/3$ (three touching balls around a fourth) has
+$\tau=0$; the twelve balls of the face-centred cubic packing give eight such triangles and six
+squares with $\tau\approx0.2568$ each, and total $\tauz$.

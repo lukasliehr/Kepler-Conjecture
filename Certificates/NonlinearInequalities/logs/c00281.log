@@ -1,0 +1,51 @@
+OK 14055 prep-ZTGIJCF4 1 1 1 1 1821661595 split(4/32),0 boxes=11 time=0.01
+OK 14056 prep-ZTGIJCF4 1 1 1 1 1821661595 split(5/32),0 boxes=35 time=0.02
+OK 14057 prep-ZTGIJCF4 1 1 1 1 1821661595 split(6/32),0 boxes=31 time=0.02
+OK 14058 prep-ZTGIJCF4 1 1 1 1 1821661595 split(7/32),0 boxes=119 time=0.07
+OK 14059 prep-ZTGIJCF4 1 1 1 1 1821661595 split(8/32),0 boxes=11 time=0.01
+OK 14060 prep-ZTGIJCF4 1 1 1 1 1821661595 split(9/32),0 boxes=41 time=0.02
+OK 14061 prep-GLFVCVK4 2477216213 y4crit split(7/8),0 boxes=1197 time=0.71
+OK 14062 prep-GLFVCVK4 2477216213 y4crit split(7/8),1 boxes=1787 time=1.03
+OK 14063 prep-GLFVCVK4 2477216213 y4crit split(6/8),0 boxes=1409 time=0.82
+OK 14064 prep-GLFVCVK4 2477216213 y4crit split(5/8),0 boxes=2385 time=1.41
+OK 14065 prep-GLFVCVK4 2477216213 y4crit split(4/8),0 boxes=1133 time=0.66
+OK 14066 prep-GLFVCVK4 2477216213 y4crit split(3/8),0 boxes=1965 time=1.18
+OK 14067 prep-GLFVCVK4 2477216213 y4crit split(2/8),0 boxes=1031 time=0.61
+OK 14068 prep-GLFVCVK4 2477216213 y4crit split(1/8),0 boxes=1591 time=0.94
+OK 14069 prep-GLFVCVK4 2477216213 y4crit split(0/8),0 boxes=847 time=0.51
+OK 14070 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),0 boxes=47557 time=27.80
+OK 14071 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),1 boxes=699 time=0.41
+OK 14072 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),2 boxes=105655 time=51.07
+OK 14073 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),3 boxes=927 time=0.54
+OK 14074 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),4 boxes=89803 time=51.31
+OK 14075 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),5 boxes=2007 time=1.17
+OK 14076 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),6 boxes=3095 time=1.75
+OK 14077 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),7 boxes=100351 time=57.28
+OK 14078 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),8 boxes=97447 time=55.43
+OK 14079 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),9 boxes=57233 time=32.53
+OK 14080 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),10 boxes=82745 time=50.08
+OK 14081 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),11 boxes=525787 time=269.08
+OK 14082 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),12 boxes=153365 time=79.20
+OK 14083 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),13 boxes=763023 time=399.33
+OK 14084 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),14 boxes=320069 time=168.43
+OK 14085 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),15 boxes=229311 time=107.68
+OK 14086 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),16 boxes=217103 time=96.96
+OK 14087 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),17 boxes=204533 time=112.58
+OK 14088 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),18 boxes=642147 time=349.13
+OK 14089 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),19 boxes=267899 time=147.80
+OK 14090 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),20 boxes=184731 time=89.14
+OK 14091 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),21 boxes=307263 time=155.16
+OK 14092 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),22 boxes=3481 time=1.34
+OK 14093 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),23 boxes=164993 time=74.46
+OK 14094 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),24 boxes=99033 time=56.52
+OK 14095 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),25 boxes=2059 time=1.18
+OK 14096 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),26 boxes=240057 time=101.17
+OK 14097 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),27 boxes=237919 time=133.18
+OK 14098 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),28 boxes=218493 time=105.25
+OK 14099 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),29 boxes=301201 time=159.75
+OK 14100 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),30 boxes=156571 time=92.23
+OK 14101 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),31 boxes=193687 time=116.73
+OK 14102 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),32 boxes=122059 time=73.94
+OK 14103 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),33 boxes=236155 time=115.59
+OK 14104 prep-GLFVCVK4 2477216213 y4supercrit split(1/2),34 boxes=279301 time=128.51
+SUMMARY problems=50 failures=0

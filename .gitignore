@@ -1,0 +1,25 @@
+# LaTeX build output
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+!Certificates/**/*.log
+*.out
+*.synctex.gz
+*.toc
+
+# working directories of the runs
+work/
+**/work/
+
+# local material that is not part of the repository
+ref/
+explore/
+notes/
+
+# Local files
+__pycache__/
+*.pyc
+.DS_Store

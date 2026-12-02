@@ -1,0 +1,143 @@
+%======================================================================
+\section{Elementary geometry}\label{sec:geometry}
+%======================================================================
+
+\subsection{Simplices}
+For $\u,\v\in\R^3\setminus\{\0\}$ let $\arc(\u,\v)\in[0,\pi]$ be the angle between $\u$ and $\v$,
+and for $a,b>0$, $c\ge0$ with $\abs{a-b}\le c\le a+b$ let
+\[
+  \arc(a,b,c)=\arccos\frac{a^2+b^2-c^2}{2ab},
+\]
+the angle opposite $c$ in a triangle with sides $a,b,c$.  Then $\partial_c\arc>0$, and
+$\partial_a\arc<0$ whenever $a^2+c^2>b^2$ (since $\partial_a\cos\arc=(a^2-b^2+c^2)/(2a^2b)$).
+
+Let $\v_0,\dots,\v_3\in\R^3$ and put
+\[
+x_1=\abs{\v_1-\v_0}^2,\ x_2=\abs{\v_2-\v_0}^2,\ x_3=\abs{\v_3-\v_0}^2,\
+x_4=\abs{\v_3-\v_2}^2,\ x_5=\abs{\v_3-\v_1}^2,\ x_6=\abs{\v_2-\v_1}^2,
+\]
+so that the edge $i\le3$ is opposite to the edge $i+3$.  We write $y_i=\sqrt{x_i}$ for the edge
+lengths.  Put
+\begin{align*}
+\Delta(x_1,\dots,x_6)&=x_1x_4(-x_1+x_2+x_3-x_4+x_5+x_6)+x_2x_5(x_1-x_2+x_3+x_4-x_5+x_6)\\
+&\quad+x_3x_6(x_1+x_2-x_3+x_4+x_5-x_6)-x_2x_3x_4-x_1x_3x_5-x_1x_2x_6-x_4x_5x_6,\\
+\upsilon(a,b,c)&=2ab+2bc+2ca-a^2-b^2-c^2,\qquad \Delta_4=\partial\Delta/\partial x_4 .
+\end{align*}
+
+\begin{lemma}\label{lem:CM}
+With the notation above:
+\begin{enumerate}
+\item $\Delta=144\,\vol(\conv\{\v_0,\dots,\v_3\})^2$; in particular $\Delta\ge0$, with equality
+iff the four points are coplanar.
+\item $\upsilon(x_1,x_2,x_6)=16\,\mathrm{area}(\v_0\v_1\v_2)^2$.
+\item If $\upsilon(x_1,x_2,x_6)\,\upsilon(x_1,x_3,x_5)>0$, the dihedral angle $\dih_1$ of the
+simplex along the edge $\v_0\v_1$ satisfies
+\[
+\cos\dih_1=\frac{\Delta_4}{\sqrt{\upsilon(x_1,x_2,x_6)\,\upsilon(x_1,x_3,x_5)}},\qquad
+\sin\dih_1=\frac{\sqrt{4x_1\Delta}}{\sqrt{\upsilon(x_1,x_2,x_6)\,\upsilon(x_1,x_3,x_5)}},
+\]
+so that, when $\Delta>0$,
+$\dih_1=\frac\pi2-\arctan\bigl(\Delta_4/\sqrt{4x_1\Delta}\bigr)$.
+\item $\dih_1$ is a strictly increasing function of $x_4$ (the other $x_i$ fixed) on the set
+$\Delta>0$.
+\item The solid angle of the simplex at $\v_0$ is $\sol=\dih_1+\dih_2+\dih_3-\pi$, where
+$\dih_2,\dih_3$ are the dihedral angles along $\v_0\v_2,\v_0\v_3$; equivalently
+\[
+\tan\frac{\sol}{2}=\frac{\sqrt\Delta}{2a},\qquad
+a=y_1y_2y_3+\tfrac{y_1}{2}(x_2+x_3-x_4)+\tfrac{y_2}{2}(x_1+x_3-x_5)+\tfrac{y_3}{2}(x_1+x_2-x_6),
+\]
+with the branch $0<\sol<2\pi$ chosen according to the sign of $a$.
+\item The circumradius $R$ of $\{\v_0,\dots,\v_3\}$ satisfies $4\Delta R^2=\rho$, where
+$\rho=-x_1^2x_4^2-x_2^2x_5^2-x_3^2x_6^2+2x_1x_2x_4x_5+2x_1x_3x_4x_6+2x_2x_3x_5x_6$; the
+circumradius $\eta$ of the triangle $\v_0\v_1\v_2$ satisfies
+$\eta^2=x_1x_2x_6/\upsilon(x_1,x_2,x_6)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1), (2), (6) are the Cayley--Menger and Heron formulas and their standard consequences.  (3):
+put $\v_0=\0$, $\mathbf n_2=\v_1\times\v_2$, $\mathbf n_3=\v_1\times\v_3$.  Then
+$\abs{\mathbf n_2}^2=x_1x_2-\bigl(\tfrac{x_1+x_2-x_6}{2}\bigr)^2=\upsilon(x_1,x_2,x_6)/4$,
+similarly $\abs{\mathbf n_3}^2=\upsilon(x_1,x_3,x_5)/4$, and by the Binet--Cauchy identity
+$\mathbf n_2\cdot\mathbf n_3=x_1(\v_2\cdot\v_3)-(\v_1\cdot\v_2)(\v_1\cdot\v_3)=\Delta_4/4$
+(expand both sides).  Moreover
+$\abs{\mathbf n_2\times\mathbf n_3}=\abs{\v_1}\,\abs{\det(\v_1,\v_2,\v_3)}=\sqrt{x_1}\sqrt{\Delta}/2$
+by (1).  The dihedral angle is the angle between $\mathbf n_2$ and $\mathbf n_3$.  (4): the
+denominator in (3) does not depend on $x_4$ and $\partial\Delta_4/\partial x_4=-2x_1<0$.  (5) is
+Girard's formula for the spherical triangle cut out by the simplex on the unit sphere about
+$\v_0$, and the tangent formula is Eriksson's:
+$\tan(\sol/2)=\abs{\det(\v_1,\v_2,\v_3)}/\bigl(y_1y_2y_3+\sum y_i(\v_j\cdot\v_k)\bigr)$, where
+$\{i,j,k\}=\{1,2,3\}$.
+\end{proof}
+
+Because of the symmetry of $\Delta$, the dihedral angles along the other edges are obtained by
+permuting variables: with the rotations
+\[
+r_2(x)=(x_2,x_3,x_1,x_5,x_6,x_4),\ r_3(x)=(x_3,x_1,x_2,x_6,x_4,x_5),\
+r_4(x)=(x_4,x_2,x_6,x_1,x_5,x_3),
+\]
+\[
+r_5(x)=(x_5,x_3,x_4,x_2,x_6,x_1),\ r_6(x)=(x_6,x_1,x_5,x_3,x_4,x_2),
+\]
+the dihedral angle along edge $i$ is $\dih_i(x)=\dih_1(r_i(x))$.  We write
+$\dih(y_1,\dots,y_6)$, $\sol(y_1,\dots,y_6)$, $\vol(y_1,\dots,y_6)$ for the dihedral angle along
+edge~$1$, the solid angle at $\v_0$ and the volume as functions of the edge lengths, whenever the
+six numbers are the edge lengths of a (possibly flat) simplex.
+
+\subsection{Azimuth angles and spherical polygons}
+Let $\v\in\R^3\setminus\{\0\}$ and let $\u,\w$ be two vectors not on the line $\R\v$.  The
+\emph{azimuth angle} $\azim(\v,\u,\w)\in[0,2\pi)$ is the angle by which the half-plane bounded
+by $\R\v$ and containing $\u$ has to be turned counterclockwise about $\v$ (seen from the tip of
+$\v$) to reach the half-plane containing $\w$.  If $\{\0,\v,\u,\w\}$ spans $\R^3$ and
+$\det(\v,\u,\w)>0$, then $\azim(\v,\u,\w)$ equals the dihedral angle of the simplex
+$\{\0,\v,\u,\w\}$ along $\0\v$; azimuth angles are additive:
+$\azim(\v,\u,\w)+\azim(\v,\w,\mathbf z)\equiv\azim(\v,\u,\mathbf z)\pmod{2\pi}$.
+
+A \emph{convex spherical polygon} $P$ on the unit sphere $S^2$ with vertices
+$\p_1,\dots,\p_k$ ($k\ge3$, indices mod $k$) is the intersection of $S^2$ with a closed convex
+polyhedral cone $\{\x:\x\cdot\mathbf n_i\ge0\}$ whose edges are the rays through the $\p_i$ and
+which contains no line; its interior angle at $\p_i$ is
+$\alpha_i=\azim(\p_i,\p_{i+1},\p_{i-1})\in(0,\pi]$.
+
+\begin{lemma}[Girard]\label{lem:girard}
+A convex spherical polygon with interior angles $\alpha_1,\dots,\alpha_k$ has area
+$\sum_i\alpha_i-(k-2)\pi$.  Its perimeter is at most $2\pi$.
+\end{lemma}
+
+\begin{proof}
+Triangulate by diagonals from $\p_1$ and add Girard's formula for spherical triangles.  For the
+perimeter: the polar polygon $P^*$ has edges of length $\pi-\alpha_i$ and angles $\pi-\ell_i$,
+where $\ell_i$ are the side lengths of $P$; since $P^*$ is a convex spherical polygon its area
+$\sum(\pi-\ell_i)-(k-2)\pi=2\pi-\sum\ell_i$ is nonnegative.
+\end{proof}
+
+\begin{lemma}\label{lem:poly-area}
+Let $\mathbf n$ be a unit vector, $b>0$, $0<a<\pi/2$, and let $Q$ be a convex polygon with $k$
+edges in the plane $\{\x:\x\cdot\mathbf n=b\}$ that contains the disk of radius $b\tan a$ centred
+at $b\,\mathbf n$.  Then the solid angle of the cone $\{t\x:t\ge0,\ \x\in Q\}$ is at least
+\[
+\mathrm{reg}(a,k):=2\pi-2k\arcsin\bigl(\cos a\,\sin(\pi/k)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\mathbf u_1,\dots,\mathbf u_k$ be the outward unit normals of the edges of $Q$ (in the plane)
+and $b_i\ge b\tan a$ the distances of the edge lines from the centre $\mathbf c=b\mathbf n$.  The
+polygon $Q'=\{\x:(\x-\mathbf c)\cdot\mathbf u_i\le b\tan a\ \forall i\}$ lies in $Q$, is bounded
+(the $\mathbf u_i$ span the plane positively because $Q$ is bounded) and has $k$ edges, all tangent
+to the disk.  Joining $\mathbf c$ to the $k$ points of tangency and the $k$ vertices of $Q'$ cuts
+$Q'$ into $2k$ right triangles; under central projection to the unit sphere they become right
+spherical triangles with a leg of length $a$ at the centre $\mathbf n$ and angles
+$\beta_1,\dots,\beta_{2k}$ at $\mathbf n$, $\sum\beta_j=2\pi$.  By Napier's rule the third angle
+$\alpha$ satisfies $\cos\alpha=\cos a\sin\beta$, so by Girard's formula the area is
+$g(\beta)=\beta-\arcsin(\cos a\sin\beta)$.  Since
+$g''(\beta)=\cos a\,\sin^2a\,\sin\beta\,(1-\cos^2a\sin^2\beta)^{-3/2}\ge0$, Jensen's inequality
+gives $\sum_jg(\beta_j)\ge 2k\,g(\pi/k)=\mathrm{reg}(a,k)$.
+\end{proof}
+
+\subsection{Rigorous numerical inequalities}
+Inequalities that are verified by computer are stated as \emph{Computations} and labelled by the
+identifiers of Flyspeck~\cite{Flyspeck}, so that every claim can be located in the certificate
+files.  A Computation always means a statement of type~\ref{cap:nl},
+\ref{cap:tame} or~\ref{cap:lp} that has been verified by the programs of
+Section~\ref{sec:cap}.

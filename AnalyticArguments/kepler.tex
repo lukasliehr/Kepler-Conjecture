@@ -1,0 +1,121 @@
+\documentclass[reqno,a4paper,11pt]{amsart}
+
+\addtolength{\hoffset}{-0.6cm}
+\addtolength{\textwidth}{1.2cm}
+
+\numberwithin{equation}{section}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amsthm, amssymb, mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Computation}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{notation}[theorem]{Notation}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\renewcommand{\v}{\mathbf{v}}
+\newcommand{\w}{\mathbf{w}}
+\renewcommand{\u}{\mathbf{u}}
+\newcommand{\p}{\mathbf{p}}
+\newcommand{\q}{\mathbf{q}}
+\newcommand{\x}{\mathbf{x}}
+\newcommand{\e}{\mathbf{e}}
+\newcommand{\0}{\mathbf{0}}
+\newcommand{\BB}{\mathbb{B}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dih}{\operatorname{dih}}
+\newcommand{\sol}{\operatorname{sol}}
+\newcommand{\azim}{\operatorname{azim}}
+\newcommand{\arc}{\operatorname{arc}}
+\newcommand{\card}{\operatorname{card}}
+\newcommand{\tsol}{\operatorname{tsol}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\cell}{\operatorname{cell}}
+\newcommand{\EC}{\operatorname{EC}}
+\newcommand{\CL}{\operatorname{CL}}
+\newcommand{\solz}{\sigma_0}
+\newcommand{\tauz}{\tau_0}
+\newcommand{\hz}{h_0}
+\newcommand{\hp}{h_+}
+\newcommand{\hm}{h_-}
+\newcommand{\stab}{\kappa}
+\newcommand{\tgt}{\mathrm{tgt}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\ID}[1]{\texttt{#1}}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\newcommand{\Ra}{\Rightarrow}
+\newcommand{\MM}{\mathbb{M}}
+\newcommand{\smain}{\mathcal{S}_{\mathrm{init}}}
+\newcommand{\sterm}{\mathcal{S}_{\mathrm{term}}}
+
+\begin{document}
+
+\title{The Kepler conjecture:\\ a condensed self-contained proof}
+\date{\today}
+
+\begin{abstract}
+We give a complete proof that no packing of congruent balls in Euclidean three-space has
+density greater than $\pi/\sqrt{18}$, the density of the face-centred cubic packing.  The proof
+is the one of Hales and of the Flyspeck project (in the form of the book \emph{Dense Sphere
+Packings: A Blueprint for Formal Proofs}, which incorporates Marchal's partition of space).  We
+present it in condensed form, with every definition and every non-computational step, and we
+isolate the computer-assisted part into three precisely stated computations: a list of
+nonlinear inequalities on boxes, the enumeration of tame plane graphs, and linear programs for
+these graphs.  All computations were carried out again with independent programs; the programs and
+their outputs form the folder \file{Certificates}.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sections/s1_intro}
+\input{sections/s2_geometry}
+\input{sections/s3_reduction}
+\input{sections/s4_cells}
+\input{sections/s5_clusters}
+\input{sections/s6_annulus}
+\input{sections/s7_local}
+\input{sections/s8_tame}
+\input{sections/s9_lp}
+\input{sections/s10_cap}
+
+\begin{thebibliography}{99}
+\bibitem{DSP} T.~C.~Hales, \emph{Dense Sphere Packings: A Blueprint for Formal Proofs},
+London Math.\ Soc.\ Lecture Note Ser.\ 400, Cambridge Univ.\ Press, 2012.
+\bibitem{Flyspeck} T.~C.~Hales et al., \emph{A formal proof of the Kepler conjecture},
+Forum Math.\ Pi \textbf{5} (2017), e2.
+\bibitem{Hales05} T.~C.~Hales, \emph{A proof of the Kepler conjecture}, Ann.\ of Math.\
+\textbf{162} (2005), 1065--1185.
+\bibitem{Revision} T.~C.~Hales, J.~Harrison, S.~McLaughlin, T.~Nipkow, S.~Obua, R.~Zumkeller,
+\emph{A revision of the proof of the Kepler conjecture}, Discrete Comput.\ Geom.\ \textbf{44}
+(2010), 1--34.
+\bibitem{Marchal} C.~Marchal, \emph{Study of the Kepler conjecture: the problem of the closest
+packing}, Math.\ Z.\ \textbf{267} (2011), 737--765.
+\bibitem{Nipkow} T.~Nipkow, G.~Bauer, P.~Schultz, \emph{Flyspeck I: Tame graphs}, IJCAR 2006,
+LNCS 4130, 21--35.
+\bibitem{Solovyev} A.~Solovyev, T.~C.~Hales, \emph{Formal verification of nonlinear
+inequalities with Taylor interval approximations}, NFM 2013, LNCS 7871, 383--397.
+\bibitem{SolovyevLP} A.~Solovyev, T.~C.~Hales, \emph{Efficient formal verification of bounds of
+linear programs}, CICM 2011, LNCS 6824, 123--132.
+\bibitem{Rogers} C.~A.~Rogers, \emph{The packing of equal spheres}, Proc.\ London Math.\ Soc.\
+(3) \textbf{8} (1958), 609--620.
+\end{thebibliography}
+
+\end{document}
