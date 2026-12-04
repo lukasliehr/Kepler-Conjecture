@@ -84,6 +84,8 @@ KeplerConjecture`** (Lean verified, three axioms). The two hypotheses are the tw
 | `Kepler/Analytic/Annulus/Hull.lean` | The 1-skeleton of a convex hull containing `0` in its interior is an admissible graph (`hull_adm`); normal cones (`ncone_eq`, `sum_solid_ncone`); degrees (`three_le_deg`, `sum_deg_le`) | Lean verified |
 | `Kepler/Analytic/Annulus/Count.lean` | Lemma `13-15` (`lemma1315`): counting caps on the sphere (`cap_count`) with Computation `alin` | Lean verified |
 | `Kepler/Analytic/Tame/FaceSize.lean` | Lemma `face-size` (`face_size`) | Lean verified |
+| `Kepler/Analytic/Tame/Corner.lean` | The faces as local fans (`face_lfan`); Computation `azim` (`tri_corner`, `big_corner`); the triangle bounds of Computation `table` (`tri_table`) | Lean verified |
+| `Kepler/Analytic/Local/Statement.lean` | The statement of Theorem `main-local` (`MainLocal`) | statement only |
 | `Kepler/Analytic/Annulus/Contra.lean` | Lemma `contravening` from Lemma `13-15` (`exists_contravening`); `kepler_of_parts`: `KeplerConjecture` from `Lemma1315`, `NoContravening` and `NegligibleG` | Lean verified |
 | `Kepler/Analytic/Geom/Girard.lean` | `solid K = 3 vol(K ∩ B(0,1))`; the solid angle of the dihedral wedge of a simplex is `2 dihV` (`solid_wedgeA`); **Girard's formula** for a trihedral cone (`solid_triCone`, Lemma `CM` (5)) | Lean verified |
 
