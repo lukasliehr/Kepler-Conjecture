@@ -136,34 +136,13 @@ theorem m78_str8 (h087 : Ineq.Entry0087) (h132 : Ineq.Entry0132) {v : ℕ → R3
     exact m78_str8_3 h087 h132 hwQ (hT _ hwQ hwτ) h3
 
 set_option maxHeartbeats 2000000 in
-/-- **`4M8`**: two opposite edges in `[2h₀, 3.01]`, the others standard, both diagonals `≥ 3.01`: `τ ≥ 0.513`. -/
-theorem m78_q4M8 (h087 : Ineq.Entry0087) (h019 : Ineq.Entry0019) (h132 : Ineq.Entry0132) (h029 : Ineq.Entry0029)
-    (h035 : Ineq.Entry0035) (hM6 : Q4M6b) : Q4M8 := by
-  intro x hL h01 h23 h12 h30 hD
+/-- **A minimizer of `τ` on `4M8` has `τ ≥ 0.513`.** -/
+theorem m78_min8 (h087 : Ineq.Entry0087) (h019 : Ineq.Entry0019) (h132 : Ineq.Entry0132) (h029 : Ineq.Entry0029)
+    (h035 : Ineq.Entry0035) (hM6 : Q4M6b) {v : ℕ → R3} (hv : v ∈ QG lo8 hi8 3.01)
+    (hmin : ∀ w ∈ QG lo8 hi8 3.01, tauD v 4 ≤ tauD w 4) : 0.513 ≤ tauD v 4 := by
   by_contra hlt
   push Not at hlt
   have hh : h0 = 1.26 := rfl
-  -- `x` is a configuration of `4M8`
-  have hx : x ∈ QG lo8 hi8 3.01 := by
-    have hnn : ∀ m, 2 ≤ ‖x m‖ ∧ ‖x m‖ ≤ 2 * h0 := fun m => ⟨hL.norm_ge m, hL.norm_le m⟩
-    have hdet : ∀ m, 0 ≤ det3 (x m) (x (m + 1)) (x (m + 2)) :=
-      fun m => (hL.conv.convex m 2 le_rfl (by norm_num)).le
-    have hdg : ∀ m, 3.01 ≤ dist (x m) (x (m + 2)) := fun m => lfan_diag2 hL hD m
-    have x4 : x 4 = x 0 := hL.conv.x_k
-    refine qg_mem_of lo8_per hi8_per hL.conv.per fun n hn => ?_
-    interval_cases n
-    · exact ⟨hnn 0, by rw [lo8_0, hi8_0]; exact h01, hdg 0, hdet 0⟩
-    · exact ⟨hnn 1, by rw [lo8_1, hi8_1]; exact ⟨lfan_sep_mod hL (by norm_num), h12⟩, hdg 1, hdet 1⟩
-    · exact ⟨hnn 2, by rw [lo8_2, hi8_2]; exact h23, hdg 2, hdet 2⟩
-    · refine ⟨hnn 3, ?_, hdg 3, hdet 3⟩
-      rw [lo8_3, hi8_3]
-      refine ⟨lfan_sep_mod hL (by norm_num), ?_⟩
-      show dist (x 3) (x 4) ≤ 2 * h0
-      rw [x4]
-      exact h30
-  -- a minimizer
-  obtain ⟨v, hv, hmin⟩ := qg_exists_min lo8_ge hi8_lt ⟨x, hx⟩
-  have hvx : tauD v 4 ≤ tauP x 4 := by rw [← tauD_eq_tauP hL.conv]; exact hmin x hx
   -- it is strictly convex
   have hpos : ∀ n, 0 < det3 (v n) (v (n + 1)) (v (n + 2)) := by
     intro n
@@ -305,7 +284,48 @@ theorem m78_q4M8 (h087 : Ineq.Entry0087) (h019 : Ineq.Entry0019) (h132 : Ineq.En
     rw [tauTri_swap (v 0) (v 3) (v 1)] at hs13
     linarith
 
+set_option maxHeartbeats 2000000 in
+/-- **`4M8`**: two opposite edges in `[2h₀, 3.01]`, the others standard, both diagonals `≥ 3.01`: `τ ≥ 0.513`. -/
+theorem m78_q4M8 (h087 : Ineq.Entry0087) (h019 : Ineq.Entry0019) (h132 : Ineq.Entry0132) (h029 : Ineq.Entry0029)
+    (h035 : Ineq.Entry0035) (hM6 : Q4M6b) : Q4M8 := by
+  intro x hL h01 h23 h12 h30 hD
+  have hh : h0 = 1.26 := rfl
+  -- `x` is a configuration of `4M8`
+  have hx : x ∈ QG lo8 hi8 3.01 := by
+    have hnn : ∀ m, 2 ≤ ‖x m‖ ∧ ‖x m‖ ≤ 2 * h0 := fun m => ⟨hL.norm_ge m, hL.norm_le m⟩
+    have hdet : ∀ m, 0 ≤ det3 (x m) (x (m + 1)) (x (m + 2)) :=
+      fun m => (hL.conv.convex m 2 le_rfl (by norm_num)).le
+    have hdg : ∀ m, 3.01 ≤ dist (x m) (x (m + 2)) := fun m => lfan_diag2 hL hD m
+    have x4 : x 4 = x 0 := hL.conv.x_k
+    refine qg_mem_of lo8_per hi8_per hL.conv.per fun n hn => ?_
+    interval_cases n
+    · exact ⟨hnn 0, by rw [lo8_0, hi8_0]; exact h01, hdg 0, hdet 0⟩
+    · exact ⟨hnn 1, by rw [lo8_1, hi8_1]; exact ⟨lfan_sep_mod hL (by norm_num), h12⟩, hdg 1, hdet 1⟩
+    · exact ⟨hnn 2, by rw [lo8_2, hi8_2]; exact h23, hdg 2, hdet 2⟩
+    · refine ⟨hnn 3, ?_, hdg 3, hdet 3⟩
+      rw [lo8_3, hi8_3]
+      refine ⟨lfan_sep_mod hL (by norm_num), ?_⟩
+      show dist (x 3) (x 4) ≤ 2 * h0
+      rw [x4]
+      exact h30
+  obtain ⟨v, hv, hmin⟩ := qg_exists_min lo8_ge hi8_lt ⟨x, hx⟩
+  have hvx : tauD v 4 ≤ tauP x 4 := by rw [← tauD_eq_tauP hL.conv]; exact hmin x hx
+  have := m78_min8 h087 h019 h132 h029 h035 hM6 hv hmin
+  linarith
+
+/-- **`4M8` on the closed set**: every configuration of `QG lo8 hi8 3.01` has `τ ≥ 0.513`. -/
+theorem m78_q4M8c (h087 : Ineq.Entry0087) (h019 : Ineq.Entry0019) (h132 : Ineq.Entry0132) (h029 : Ineq.Entry0029)
+    (h035 : Ineq.Entry0035) (hM6 : Q4M6b) :
+    ∀ x ∈ QG lo8 hi8 3.01, 0.513 ≤ tauD x 4 := by
+  intro x hx
+  obtain ⟨v, hv, hmin⟩ := qg_exists_min lo8_ge hi8_lt ⟨x, hx⟩
+  have h1 := m78_min8 h087 h019 h132 h029 h035 hM6 hv hmin
+  have h2 := hmin x hx
+  linarith
+
 end Kepler
 
 #print axioms Kepler.m78_str8
 #print axioms Kepler.m78_q4M8
+#print axioms Kepler.m78_min8
+#print axioms Kepler.m78_q4M8c

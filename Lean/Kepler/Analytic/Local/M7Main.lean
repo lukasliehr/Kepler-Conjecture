@@ -22,34 +22,14 @@ open Set Filter Topology InnerProductGeometry
 open scoped Real RealInnerProductSpace
 
 set_option maxHeartbeats 4000000 in
-/-- **`4M7` from `4M6` on the closed set.** -/
-theorem m7_q4M7_of (h057 : Ineq.Entry0057) (h065 : Ineq.Entry0065) (h087 : Ineq.Entry0087)
+/-- **A minimizer of `τ` on `4M7` has `τ ≥ 0.513`** (from `4M6` on the closed set). -/
+theorem m7_min7 (h057 : Ineq.Entry0057) (h065 : Ineq.Entry0065) (h087 : Ineq.Entry0087)
     (h019 : Ineq.Entry0019) (h132 : Ineq.Entry0132) (h134 : Ineq.Entry0134) (h125 : Ineq.Entry0125)
-    (hM6c : ∀ w ∈ QG lo6 hi6 3.01, 0.513 ≤ tauD w 4) : Q4M7 := by
-  intro x hL h01 h30 h12 h23 hD
+    (hM6c : ∀ w ∈ QG lo6 hi6 3.01, 0.513 ≤ tauD w 4) {v : ℕ → R3} (hv : v ∈ QG lo7 hi7 3.01)
+    (hmin : ∀ w ∈ QG lo7 hi7 3.01, tauD v 4 ≤ tauD w 4) : 0.513 ≤ tauD v 4 := by
   by_contra hlt
   push Not at hlt
   have hh : h0 = 1.26 := rfl
-  -- `x` is a configuration of `4M7`
-  have hx : x ∈ QG lo7 hi7 3.01 := by
-    have hnn : ∀ m, 2 ≤ ‖x m‖ ∧ ‖x m‖ ≤ 2 * h0 := fun m => ⟨hL.norm_ge m, hL.norm_le m⟩
-    have hdet : ∀ m, 0 ≤ det3 (x m) (x (m + 1)) (x (m + 2)) :=
-      fun m => (hL.conv.convex m 2 le_rfl (by norm_num)).le
-    have hdg : ∀ m, 3.01 ≤ dist (x m) (x (m + 2)) := fun m => lfan_diag2 hL hD m
-    have x4 : x 4 = x 0 := hL.conv.x_k
-    refine qg_mem_of lo7_per hi7_per hL.conv.per fun n hn => ?_
-    interval_cases n
-    · exact ⟨hnn 0, by rw [lo7_0, hi7_0]; exact h01, hdg 0, hdet 0⟩
-    · exact ⟨hnn 1, by rw [lo7_1, hi7_1]; exact ⟨lfan_sep_mod hL (by norm_num), h12⟩, hdg 1, hdet 1⟩
-    · exact ⟨hnn 2, by rw [lo7_2, hi7_2]; exact ⟨lfan_sep_mod hL (by norm_num), h23⟩, hdg 2, hdet 2⟩
-    · refine ⟨hnn 3, ?_, hdg 3, hdet 3⟩
-      rw [lo7_3, hi7_3]
-      show 2 * h0 ≤ dist (x 3) (x 4) ∧ dist (x 3) (x 4) ≤ 3.01
-      rw [x4]
-      exact h30
-  -- a minimizer
-  obtain ⟨v, hv, hmin⟩ := qg_exists_min lo7_ge hi7_lt ⟨x, hx⟩
-  have hvx : tauD v 4 ≤ tauP x 4 := by rw [← tauD_eq_tauP hL.conv]; exact hmin x hx
   -- it is strictly convex
   have hpos : ∀ n, 0 < det3 (v n) (v (n + 1)) (v (n + 2)) := by
     intro n
@@ -176,6 +156,46 @@ theorem m7_q4M7_of (h057 : Ineq.Entry0057) (h065 : Ineq.Entry0065) (h087 : Ineq.
   rw [tauP_shift hc 3] at hlt'
   exact unsh 3 (by norm_num) w' hw' hwc' hlt'
 
+set_option maxHeartbeats 4000000 in
+/-- **`4M7` from `4M6` on the closed set.** -/
+theorem m7_q4M7_of (h057 : Ineq.Entry0057) (h065 : Ineq.Entry0065) (h087 : Ineq.Entry0087)
+    (h019 : Ineq.Entry0019) (h132 : Ineq.Entry0132) (h134 : Ineq.Entry0134) (h125 : Ineq.Entry0125)
+    (hM6c : ∀ w ∈ QG lo6 hi6 3.01, 0.513 ≤ tauD w 4) : Q4M7 := by
+  intro x hL h01 h30 h12 h23 hD
+  have hh : h0 = 1.26 := rfl
+  -- `x` is a configuration of `4M7`
+  have hx : x ∈ QG lo7 hi7 3.01 := by
+    have hnn : ∀ m, 2 ≤ ‖x m‖ ∧ ‖x m‖ ≤ 2 * h0 := fun m => ⟨hL.norm_ge m, hL.norm_le m⟩
+    have hdet : ∀ m, 0 ≤ det3 (x m) (x (m + 1)) (x (m + 2)) :=
+      fun m => (hL.conv.convex m 2 le_rfl (by norm_num)).le
+    have hdg : ∀ m, 3.01 ≤ dist (x m) (x (m + 2)) := fun m => lfan_diag2 hL hD m
+    have x4 : x 4 = x 0 := hL.conv.x_k
+    refine qg_mem_of lo7_per hi7_per hL.conv.per fun n hn => ?_
+    interval_cases n
+    · exact ⟨hnn 0, by rw [lo7_0, hi7_0]; exact h01, hdg 0, hdet 0⟩
+    · exact ⟨hnn 1, by rw [lo7_1, hi7_1]; exact ⟨lfan_sep_mod hL (by norm_num), h12⟩, hdg 1, hdet 1⟩
+    · exact ⟨hnn 2, by rw [lo7_2, hi7_2]; exact ⟨lfan_sep_mod hL (by norm_num), h23⟩, hdg 2, hdet 2⟩
+    · refine ⟨hnn 3, ?_, hdg 3, hdet 3⟩
+      rw [lo7_3, hi7_3]
+      show 2 * h0 ≤ dist (x 3) (x 4) ∧ dist (x 3) (x 4) ≤ 3.01
+      rw [x4]
+      exact h30
+  obtain ⟨v, hv, hmin⟩ := qg_exists_min lo7_ge hi7_lt ⟨x, hx⟩
+  have hvx : tauD v 4 ≤ tauP x 4 := by rw [← tauD_eq_tauP hL.conv]; exact hmin x hx
+  have := m7_min7 h057 h065 h087 h019 h132 h134 h125 hM6c hv hmin
+  linarith
+
+/-- **`4M7` on the closed set** (from `4M6` on the closed set): every configuration of `QG lo7 hi7 3.01` has `τ ≥ 0.513`. -/
+theorem m7_q4M7c_of (h057 : Ineq.Entry0057) (h065 : Ineq.Entry0065) (h087 : Ineq.Entry0087)
+    (h019 : Ineq.Entry0019) (h132 : Ineq.Entry0132) (h134 : Ineq.Entry0134) (h125 : Ineq.Entry0125)
+    (hM6c : ∀ w ∈ QG lo6 hi6 3.01, 0.513 ≤ tauD w 4) :
+    ∀ x ∈ QG lo7 hi7 3.01, 0.513 ≤ tauD x 4 := by
+  intro x hx
+  obtain ⟨v, hv, hmin⟩ := qg_exists_min lo7_ge hi7_lt ⟨x, hx⟩
+  have h1 := m7_min7 h057 h065 h087 h019 h132 h134 h125 hM6c hv hmin
+  have h2 := hmin x hx
+  linarith
+
 /-- **`4M7`** (Section 7, Proposition `completeness`, quadrilaterals): two adjacent edges `x 3 x 0`,
 `x 0 x 1 ∈ [2h₀, 3.01]`, the others standard, both diagonals `≥ 3.01`: `τ ≥ 0.513`. -/
 theorem m7_q4M7 (h057 : Ineq.Entry0057) (h065 : Ineq.Entry0065) (h087 : Ineq.Entry0087)
@@ -187,7 +207,21 @@ theorem m7_q4M7 (h057 : Ineq.Entry0057) (h065 : Ineq.Entry0065) (h087 : Ineq.Ent
   m7_q4M7_of h057 h065 h087 h019 h132 h134 h125
     (m7_q4M6c h087 h019 h212 h034 h203 h036 h037 h083 h080 h081 h078 h079 h030 h185 h820 h821 h822)
 
+/-- **`4M7` on the closed set**, from the entries: every configuration of `QG lo7 hi7 3.01` has `τ ≥ 0.513`. -/
+theorem m7_q4M7c (h057 : Ineq.Entry0057) (h065 : Ineq.Entry0065) (h087 : Ineq.Entry0087)
+    (h019 : Ineq.Entry0019) (h132 : Ineq.Entry0132) (h134 : Ineq.Entry0134) (h125 : Ineq.Entry0125)
+    (h212 : Ineq.Entry0212) (h034 : Ineq.Entry0034) (h203 : Ineq.Entry0203) (h036 : Ineq.Entry0036)
+    (h037 : Ineq.Entry0037) (h083 : Ineq.Entry0083) (h080 : Ineq.Entry0080) (h081 : Ineq.Entry0081)
+    (h078 : Ineq.Entry0078) (h079 : Ineq.Entry0079) (h030 : Ineq.Entry0030) (h185 : Ineq.Entry0185)
+    (h820 : Ineq.Entry0820) (h821 : Ineq.Entry0821) (h822 : Ineq.Entry0822) :
+    ∀ x ∈ QG lo7 hi7 3.01, 0.513 ≤ tauD x 4 :=
+  m7_q4M7c_of h057 h065 h087 h019 h132 h134 h125
+    (m7_q4M6c h087 h019 h212 h034 h203 h036 h037 h083 h080 h081 h078 h079 h030 h185 h820 h821 h822)
+
 end Kepler
 
 #print axioms Kepler.m7_q4M7_of
 #print axioms Kepler.m7_q4M7
+#print axioms Kepler.m7_min7
+#print axioms Kepler.m7_q4M7c_of
+#print axioms Kepler.m7_q4M7c
