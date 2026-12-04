@@ -94,6 +94,7 @@ KeplerConjecture`** (Lean verified, three axioms). The two hypotheses are the tw
 | `Kepler/Analytic/Tame/Sum.lean` | Theorem `tame` (4), the total weight: `τ₀ < 1.541` (`tau0_lt`) and `Σ_F τ(F) < 1.541` for a contravening packing (`sum_tau_lt`) | Lean verified |
 | `Kepler/Analytic/Geom/Slice.lean` | Slicing a convex polygon along a diagonal: the pieces are convex (`ConvPoly.sub`, `ConvPoly.chord_pos`) and `τ` is additive (`tauP_split`) | Lean verified |
 | `Kepler/Analytic/Local/TriTau.lean` | `τ` of a convex triangle is the function `τ_tri` of the list at its simplex (`ConvPoly.tri_tau_eq`) | Lean verified |
+| `Kepler/Analytic/Local/Lateral.lean`, `Tri.lean` | Theorem `main-local` (1) for triangles (`main_local_tri`, `tau_tri_nonneg`): the lateral motions (`latG_hasDerivAt`: the derivative is `num1 / (2√Δ (16 - x₄) x₄)`, `lat_ge_min`, `lat_min_ends`), the corners from the entries of (C1) | Lean verified |
 | `Kepler/Analytic/Local/Statement.lean` | The statement of Theorem `main-local` (`MainLocal`) | statement only |
 | `Kepler/Analytic/Annulus/Contra.lean` | Lemma `contravening` from Lemma `13-15` (`exists_contravening`); `kepler_of_parts`: `KeplerConjecture` from `Lemma1315`, `NoContravening` and `NegligibleG` | Lean verified |
 | `Kepler/Analytic/Geom/Girard.lean` | `solid K = 3 vol(K ∩ B(0,1))`; the solid angle of the dihedral wedge of a simplex is `2 dihV` (`solid_wedgeA`); **Girard's formula** for a trihedral cone (`solid_triCone`, Lemma `CM` (5)) | Lean verified |
