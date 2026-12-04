@@ -1,4 +1,4 @@
-import Kepler.Analytic.Marchal.Bounds
+import Kepler.Analytic.Marchal.Finite
 
 /-! Axiom check of the main results of the Marchal-cell development (Section 4). -/
 
@@ -16,3 +16,7 @@ import Kepler.Analytic.Marchal.Bounds
 #print axioms Kepler.Marchal.cap_sub_triCone3
 #print axioms Kepler.Marchal.verts_tetra3
 #print axioms Kepler.Marchal.verts_tetra4
+#print axioms Kepler.Marchal.cap_sub_triCone4
+#print axioms Kepler.Marchal.measurableSet_cells
+#print axioms Kepler.Marchal.card_cells_at_le
+#print axioms Kepler.Marchal.finite_cells_ball
