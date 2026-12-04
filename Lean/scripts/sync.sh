@@ -5,4 +5,6 @@
 set -euo pipefail
 here="$(cd "$(dirname "$0")/.." && pwd)"
 dir="${1:-Lean}"
-rsync -e 'ssh -o BatchMode=yes' -a --exclude build --exclude work --exclude .lake --exclude 'Kepler/Nonlinear/Gen' "$here/" "worldstream:Kepler-Verification/$dir/"
+# -rlc (not -a): compare by checksum and do not copy modification times; with -a, local times newer than the
+# server's oleans (e.g. after a git checkout) would make build.py recompile the generated modules.
+rsync -e 'ssh -o BatchMode=yes' -rlc --exclude build --exclude work --exclude .lake --exclude 'Kepler/Nonlinear/Gen' "$here/" "worldstream:Kepler-Verification/$dir/"

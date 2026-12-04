@@ -10,6 +10,8 @@
   tamegen.py top M DEPTH OUTDIR          the module of the tree above the units
   tamegen.py all OUTDIR                  Gen/All.lean: the last modules of the four series
   tamegen.py link OUTDIR                 Gen/Link*.lean: the graphs of the linear programs are those of the list
+  tamegen.py linkok OUTDIR               Gen/LinkOK*.lean: with Gen/Link*.lean, the graphs also pass
+                                         `Kepler.Glue.listOK` (the bounds that `Kepler.realizes_of_final` needs)
   tamegen.py selftest                    tests of the canonical form and of the dual solutions
 
 The search is the generation of Nipkow, Bauer and Schultz as in `Certificates/TameGraphs/src/tamegen.c`, with the
@@ -803,6 +805,42 @@ def write_link(outdir, nmod=16):
     open(os.path.join(outdir, 'LinkAll.lean'), 'w').write(''.join(w))
     print('link: %d graphs, %d chunks, %d modules' % (N, len(chunks), len(names)))
 
+def write_linkok(outdir, nmod=16):
+    """Gen/LinkOK<n>.lean: the graph `Kepler.LP.Gen.g<k>` passes `Kepler.Glue.listOK` (every face has at most 6
+    nodes, all below 16, and there are fewer than 256 faces: the hypotheses of `Kepler.Glue.iso_arch` on the list
+    graph), by evaluation in the kernel; with `link<k>` of Gen/Link<n>.lean (same modules and chunks of 128 graphs as
+    `write_link`, which is not changed) and `Kepler.LP.Gen.c<k>`.  Gen/LinkOKAll.lean: `link_all_ok`, the statement
+    of `link_all` with `listOK g = true` added, for every k below the number of the graphs"""
+    hashes = [l.split()[0] for l in open(os.path.join(LPDIR, 'data', 'tame_hashes.txt')) if l.strip()]
+    N = len(hashes); CH = 128
+    chunks = [(a, min(N, a + CH)) for a in range(0, N, CH)]
+    per = (len(chunks) + nmod - 1) // nmod
+    stmt = '∃ g, archNum g = arch k ∧ Kepler.LP.Checked g ∧ Kepler.Glue.listOK g = true'
+    names = []
+    for m in range(nmod):
+        cs = chunks[m * per:(m + 1) * per]
+        if not cs: continue
+        name = 'LinkOK%02d' % m; names.append((name, cs))
+        w = ['import Kepler.Tame.Gen.Link%02d\nimport Kepler.Analytic.Final.GlueKey\n\n/-! The graphs %d to %d of the linear programs pass the test `Kepler.Glue.listOK` (at most `6` nodes below `16`\nin every face, fewer than `256` faces), and with `Link%02d.lean` they are the graphs of the list of `Archive.lean`\n(written by `certgen/tamegen.py linkok`). -/\n\n'
+             'set_option maxRecDepth 100000\nset_option Elab.async false\n\nnamespace Kepler.Tame.Gen\n\nopen Kepler.Tame\n\n' % (m, cs[0][0], cs[-1][1] - 1, m)]
+        for (a, b) in cs:
+            for k in range(a, b):
+                w.append('theorem lok%d : Kepler.Glue.listOK Kepler.LP.Gen.g%d = true := by decide +kernel\n' % (k, k))
+            w.append('theorem linkokc%d : ∀ k, %d ≤ k → k < %d → %s := by\n  intro k h1 h2\n' % (a, a, b, stmt))
+            for k in range(a, b - 1):
+                w.append('  rcases Nat.lt_or_ge k %d with h | h\n  · have e : k = %d := by omega\n    rw [e]; exact ⟨_, link%d, Kepler.LP.Gen.c%d, lok%d⟩\n' % (k + 1, k, k, k, k))
+            w.append('  have e : k = %d := by omega\n  rw [e]; exact ⟨_, link%d, Kepler.LP.Gen.c%d, lok%d⟩\n\n' % (b - 1, b - 1, b - 1, b - 1))
+        w.append('end Kepler.Tame.Gen\n')
+        open(os.path.join(outdir, name + '.lean'), 'w').write(''.join(w))
+    w = [''.join('import Kepler.Tame.Gen.%s\n' % n for n, _ in names), '\n/-! Every graph of the list of `Archive.lean` is a graph of the linear programs that is checked there and passes\nthe test `Kepler.Glue.listOK` (written by `certgen/tamegen.py linkok`). -/\n\nnamespace Kepler.Tame.Gen\n\nopen Kepler.Tame\n\n']
+    w.append('theorem link_all_ok : ∀ k, k < %d → %s := by\n  intro k hk\n' % (N, stmt))
+    for (a, b) in chunks[:-1]:
+        w.append('  rcases Nat.lt_or_ge k %d with h | h\n  · exact linkokc%d k (by omega) h\n' % (b, a))
+    a, b = chunks[-1]
+    w.append('  exact linkokc%d k (by omega) (by omega)\n\nend Kepler.Tame.Gen\n' % a)
+    open(os.path.join(outdir, 'LinkOKAll.lean'), 'w').write(''.join(w))
+    print('linkok: %d graphs, %d chunks, %d modules' % (N, len(chunks), len(names)))
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'data': write_data(sys.argv[2])
@@ -811,4 +849,5 @@ if __name__ == '__main__':
     elif cmd == 'top': write_top(int(sys.argv[2]), int(sys.argv[3]), sys.argv[4])
     elif cmd == 'all': write_all(sys.argv[2])
     elif cmd == 'link': write_link(sys.argv[2])
+    elif cmd == 'linkok': write_linkok(sys.argv[2])
     else: raise SystemExit(__doc__)
