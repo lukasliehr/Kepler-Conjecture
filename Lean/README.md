@@ -77,6 +77,8 @@ KeplerConjecture`** (Lean verified, three axioms). The two hypotheses are the tw
 | `Kepler/Analytic/Graph/Face.lean` | convexity of a face, the face as the union of its fan, no edge in its interior, its area `Σ∠ − (k−2)π` (`Walk.solid_wcone`) | Lean verified |
 | `Kepler/Analytic/Graph/Cover.lean` | the faces (orbits of darts); disjoint interiors (`fint_disjoint`); they cover `ℝ³` (`cover`); their solid angles add up to `4π` (`sum_solid`); Euler's formula (`euler`) | Lean verified |
 | `Kepler/Analytic/Annulus/Graph.lean` | the plane graph of a packing (`pgraph`, Lemma `planar`: `pgraph_pre`); the weight `τ`; Lemma `target` (`target`) | Lean verified |
+| `Kepler/Analytic/Annulus/Disks.lean` | Lemma `disks` (`disks`), the angle between two points of a packing (`angle_ge_gdisk`) | Lean verified |
+| `Kepler/Analytic/Geom/PolyArea.lean` | volumes in cylindrical coordinates for regions depending on the angle; Lemma `poly-area` (`poly_area`, cone form) | Lean verified |
 | `Kepler/Analytic/Annulus/Contra.lean` | Lemma `contravening` from Lemma `13-15` (`exists_contravening`); `kepler_of_parts`: `KeplerConjecture` from `Lemma1315`, `NoContravening` and `NegligibleG` | Lean verified |
 | `Kepler/Analytic/Geom/Girard.lean` | `solid K = 3 vol(K ∩ B(0,1))`; the solid angle of the dihedral wedge of a simplex is `2 dihV` (`solid_wedgeA`); **Girard's formula** for a trihedral cone (`solid_triCone`, Lemma `CM` (5)) | Lean verified |
 
