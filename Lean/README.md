@@ -70,6 +70,7 @@ KeplerConjecture`** (Lean verified, three axioms). The two hypotheses are the tw
 | `Kepler/Analytic/Geom/Simplex.lean` | Section 2: coordinates, `Δ = 4 det²`, the identities of Lemma `CM`, the dihedral angle and `dihV_eq_dihatn` | Lean verified (Lemma `CM` (1), (3)); the rest of Section 2 to do |
 | `Kepler/Analytic/Geom/Cyl.lean` | orthonormal frames; cylindrical coordinates preserve volume; polar coordinates; the volume of an angular wedge of the unit ball is `(2/3)·(angle)` | Lean verified |
 | `Kepler/Analytic/Geom/Azim.lean` | cross product; the azimuth `azim v u w ∈ [0, 2π)`; `azim ∈ (0, π)` iff `det(v, u, w) > 0` (`azim_pos_lt_pi_iff`); then it is the dihedral angle (`azim_eq_dihV`); additivity mod `2π` (`azim_add`) | Lean verified |
+| `Kepler/Analytic/Annulus/Basic.lean` | Section 6: packings in `𝔹`, Lemma `reduce-annulus` (`main_of_annulus`), Lemma `segment-triangle`, Lemma `planar` | Lean verified |
 | `Kepler/Analytic/Geom/Girard.lean` | `solid K = 3 vol(K ∩ B(0,1))`; the solid angle of the dihedral wedge of a simplex is `2 dihV` (`solid_wedgeA`); **Girard's formula** for a trihedral cone (`solid_triCone`, Lemma `CM` (5)) | Lean verified |
 
 What remains for a proof of `KeplerConjecture`: the hypotheses `MainEstimate` and `NegligibleG`, that is
