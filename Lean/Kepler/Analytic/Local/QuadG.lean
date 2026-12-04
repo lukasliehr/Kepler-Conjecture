@@ -17,6 +17,9 @@ cone of its neighbours (`v 2 = a v 1 + b v 3` with `a, b > 0`), with `det(v 3, v
 **`Q4G'`** is the mirror image (`v 3 = a v 2 + b v 0`, `det(v 0, v 1, v 2) > 0`, `|v 1 - v 2| = 2`). It follows from
 `Q4G` by the reflection `v ↦ (-v 1, -v 0, -v 3, -v 2)` (`q4G'_of_G`, `Local/QuadRefl.lean`).
 
+**Both are proved**: `q4G : Q4G` (`Local/QuadGProof.lean`; it uses only the norms, `|v 0 - v 1| ≤ 3.01`,
+`|v 1 - v 2| ≥ 2`, `|v 0 - v 2| ≥ 3.01` and the cone condition), hence `Q4G'` by `q4G'_of_G`.
+
 Use: at a minimizer of `τ` on `4M6` with a straight vertex, the lateral motion of a vertex of the distinguished edge
 (which keeps the straight vertex straight) forces the adjacent standard edge to be `2` or the diagonal to be `3.01`;
 the latter is `4T5`, the former is excluded by `Q4G` / `Q4G'` (`Local/QuadStr.lean`).
