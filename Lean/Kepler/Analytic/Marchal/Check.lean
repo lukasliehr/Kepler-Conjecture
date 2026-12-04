@@ -1,4 +1,4 @@
-import Kepler.Analytic.Marchal.Cell2
+import Kepler.Analytic.Marchal.ClLeaf
 
 /-! Axiom check of the main results of the Marchal-cell development (Section 4). -/
 
@@ -39,3 +39,13 @@ import Kepler.Analytic.Marchal.Cell2
 #print axioms Kepler.Marchal.two_cell_formulas
 #print axioms Kepler.Marchal.shapes
 #print axioms Kepler.Marchal.marchalCells_of_clusters
+#print axioms Kepler.Marchal.dih_sum_eq
+#print axioms Kepler.Marchal.contrib_C2
+#print axioms Kepler.Marchal.contrib_3
+#print axioms Kepler.Marchal.contrib_4
+#print axioms Kepler.Marchal.dih_apex_spine
+#print axioms Kepler.Marchal.dih_small4_spine
+#print axioms Kepler.Marchal.leaf_of_apex
+#print axioms Kepler.Marchal.cell4_of_small4
+#print axioms Kepler.Marchal.finite_leaves
+#print axioms Kepler.Marchal.leaf_angle_ne
