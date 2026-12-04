@@ -69,17 +69,19 @@ measurements: [Lean/README.md](Lean/README.md).
 **The Kepler conjecture is not yet Lean verified.**  Its statement is
 [Lean/Kepler/Statement.lean](Lean/Kepler/Statement.lean) (`Kepler.KeplerConjecture`).
 
-**It is Lean verified from two remaining statements** ([Lean/Kepler/Final.lean](Lean/Kepler/Final.lean)):
+**It is Lean verified from three remaining statements of Section 7** ([Lean/Kepler/Final.lean](Lean/Kepler/Final.lean)):
 
 ```lean
-theorem Kepler.kepler_of_local_cells (hML : MainLocal) (h4 : MarchalCells) : KeplerConjecture
+theorem Kepler.kepler_of_open7 (hM7 : Q4M7) (h5s : P5str) (h6s : P6str) : KeplerConjecture
+theorem Kepler.kepler_of_main_local (hML : MainLocal) : KeplerConjecture
 ```
 
-depends only on `propext`, `Classical.choice`, `Quot.sound`; all of (C1), (C2), (C3) and the rest of the analytic part
-are discharged (built on the server of the runs, with the generated modules).  The two hypotheses, still being
-formalized: Theorem `main-local` (Section 7; it follows from four core systems for quadrilaterals, pentagons and
-hexagons with all diagonals > 3.01, `Kepler.main_local_of_cores`) and the cluster data of the Marchal cells (Section 4;
-`MarchalCells` follows from `Clusters`, `Kepler.Marchal.marchalCells_of_clusters`).
+both depend only on `propext`, `Classical.choice`, `Quot.sound`; all of (C1), (C2), (C3), Sections 3–6, 8–9 and
+the rest of Section 7 are discharged (built on the server of the runs, with the generated modules).  The three
+hypotheses, still being formalized: the quadrilateral system `4M7` (`Kepler.Q4M7`: two adjacent edges in
+[2h₀, 3.01]) and the straight vertices at the minimizers of the pentagon system `5M2` and of the hexagons
+(`Kepler.P5str`, `Kepler.P6str`, stated in `Lean/Kepler/Analytic/Local/PolyStr.lean`).  Theorem `main-local`
+follows from them (`Kepler.main_local_of_open5`), with 4M6, 4M8, 5T1, 6T1 and the entries of (C1).
 
 | Part of the proof | Lean status |
 | --- | --- |

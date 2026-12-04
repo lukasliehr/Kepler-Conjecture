@@ -678,6 +678,98 @@ import Kepler.Nonlinear.Gen.I0567
 import Kepler.Nonlinear.Gen.CT0
 import Kepler.Nonlinear.Gen.CT1
 import Kepler.Nonlinear.Gen.CT4
+import Kepler.Analytic.Marchal.ClMain
+import Kepler.Analytic.Local.P5eMain
+import Kepler.Analytic.Local.M78M8
+import Kepler.Analytic.Local.Hex6T1
+import Kepler.Nonlinear.Gen.CT2
+import Kepler.Nonlinear.Gen.I0000
+import Kepler.Nonlinear.Gen.I0005
+import Kepler.Nonlinear.Gen.I0010
+import Kepler.Nonlinear.Gen.I0019
+import Kepler.Nonlinear.Gen.I0022
+import Kepler.Nonlinear.Gen.I0029
+import Kepler.Nonlinear.Gen.I0030
+import Kepler.Nonlinear.Gen.I0031
+import Kepler.Nonlinear.Gen.I0034
+import Kepler.Nonlinear.Gen.I0035
+import Kepler.Nonlinear.Gen.I0036
+import Kepler.Nonlinear.Gen.I0037
+import Kepler.Nonlinear.Gen.I0040
+import Kepler.Nonlinear.Gen.I0057
+import Kepler.Nonlinear.Gen.I0059
+import Kepler.Nonlinear.Gen.I0065
+import Kepler.Nonlinear.Gen.I0078
+import Kepler.Nonlinear.Gen.I0079
+import Kepler.Nonlinear.Gen.I0080
+import Kepler.Nonlinear.Gen.I0081
+import Kepler.Nonlinear.Gen.I0083
+import Kepler.Nonlinear.Gen.I0087
+import Kepler.Nonlinear.Gen.I0090
+import Kepler.Nonlinear.Gen.I0092
+import Kepler.Nonlinear.Gen.I0095
+import Kepler.Nonlinear.Gen.I0097
+import Kepler.Nonlinear.Gen.I0100
+import Kepler.Nonlinear.Gen.I0101
+import Kepler.Nonlinear.Gen.I0108
+import Kepler.Nonlinear.Gen.I0125
+import Kepler.Nonlinear.Gen.I0126
+import Kepler.Nonlinear.Gen.I0131
+import Kepler.Nonlinear.Gen.I0132
+import Kepler.Nonlinear.Gen.I0134
+import Kepler.Nonlinear.Gen.I0135
+import Kepler.Nonlinear.Gen.I0140
+import Kepler.Nonlinear.Gen.I0146
+import Kepler.Nonlinear.Gen.I0147
+import Kepler.Nonlinear.Gen.I0148
+import Kepler.Nonlinear.Gen.I0149
+import Kepler.Nonlinear.Gen.I0150
+import Kepler.Nonlinear.Gen.I0151
+import Kepler.Nonlinear.Gen.I0152
+import Kepler.Nonlinear.Gen.I0153
+import Kepler.Nonlinear.Gen.I0154
+import Kepler.Nonlinear.Gen.I0155
+import Kepler.Nonlinear.Gen.I0156
+import Kepler.Nonlinear.Gen.I0157
+import Kepler.Nonlinear.Gen.I0158
+import Kepler.Nonlinear.Gen.I0159
+import Kepler.Nonlinear.Gen.I0160
+import Kepler.Nonlinear.Gen.I0161
+import Kepler.Nonlinear.Gen.I0162
+import Kepler.Nonlinear.Gen.I0163
+import Kepler.Nonlinear.Gen.I0164
+import Kepler.Nonlinear.Gen.I0165
+import Kepler.Nonlinear.Gen.I0166
+import Kepler.Nonlinear.Gen.I0167
+import Kepler.Nonlinear.Gen.I0168
+import Kepler.Nonlinear.Gen.I0169
+import Kepler.Nonlinear.Gen.I0170
+import Kepler.Nonlinear.Gen.I0171
+import Kepler.Nonlinear.Gen.I0172
+import Kepler.Nonlinear.Gen.I0173
+import Kepler.Nonlinear.Gen.I0174
+import Kepler.Nonlinear.Gen.I0175
+import Kepler.Nonlinear.Gen.I0176
+import Kepler.Nonlinear.Gen.I0177
+import Kepler.Nonlinear.Gen.I0178
+import Kepler.Nonlinear.Gen.I0179
+import Kepler.Nonlinear.Gen.I0180
+import Kepler.Nonlinear.Gen.I0185
+import Kepler.Nonlinear.Gen.I0190
+import Kepler.Nonlinear.Gen.I0192
+import Kepler.Nonlinear.Gen.I0203
+import Kepler.Nonlinear.Gen.I0211
+import Kepler.Nonlinear.Gen.I0212
+import Kepler.Nonlinear.Gen.I0220
+import Kepler.Nonlinear.Gen.I0221
+import Kepler.Nonlinear.Gen.I0222
+import Kepler.Nonlinear.Gen.I0224
+import Kepler.Nonlinear.Gen.I0809
+import Kepler.Nonlinear.Gen.I0810
+import Kepler.Nonlinear.Gen.I0811
+import Kepler.Nonlinear.Gen.I0820
+import Kepler.Nonlinear.Gen.I0821
+import Kepler.Nonlinear.Gen.I0822
 
 /-!
 # The Kepler conjecture from Theorem `main-local`, the Marchal cells and four claims of Section 5
@@ -1032,7 +1124,34 @@ claims of Section 5 are derived from their entries of (C1) (`Cells.claimsOpen_of
 theorem kepler_of_local_cells (hML : MainLocal) (h4 : MarchalCells) : KeplerConjecture :=
   kepler_of_open hML h4 (Cells.claimsOpen_of Final.entriesOpen)
 
+/-- **The Kepler conjecture from Theorem `main-local`**: the cell decomposition of Section 4 is proved
+(`Kepler.Marchal.marchalCells`). -/
+theorem kepler_of_main_local (hML : MainLocal) : KeplerConjecture :=
+  kepler_of_local_cells hML Marchal.marchalCells
+
+/-- **The Kepler conjecture from the three remaining claims of Section 7**: the quadrilateral system `4M7`
+(`Q4M7`) and the straight vertices at the minimizers of `5M2` and of the hexagons (`P5str`, `P6str`). Theorem
+`main-local` follows from them by `main_local_of_open5`, with `4M6` (`q4M6b`), `4M8` (`m78_q4M8`), `6T1`
+(`p6T1`) and the entries of (C1). -/
+theorem kepler_of_open7 (hM7 : Q4M7) (h5s : P5str) (h6s : P6str) : KeplerConjecture := by
+  have hM6 : Q4M6b := q4M6b P0087.ineq P0019.ineq P0212.ineq P0034.ineq P0203.ineq P0036.ineq P0037.ineq
+    P0083.ineq P0080.ineq P0081.ineq P0078.ineq P0079.ineq P0030.ineq P0185.ineq P0820.ineq P0821.ineq P0822.ineq
+  have hM8 : Q4M8 := m78_q4M8 P0087.ineq P0019.ineq P0132.ineq P0029.ineq P0035.ineq hM6
+  have hT6 : P6T1 := p6T1 P0125.ineq P0030.ineq P0185.ineq P0820.ineq P0821.ineq P0822.ineq P0224.ineq P0135.ineq
+    P0146.ineq P0147.ineq P0148.ineq P0149.ineq P0150.ineq P0151.ineq P0152.ineq P0153.ineq P0154.ineq P0155.ineq
+    P0156.ineq P0157.ineq P0158.ineq P0159.ineq P0160.ineq P0161.ineq P0162.ineq P0163.ineq P0164.ineq P0165.ineq
+    P0166.ineq P0167.ineq P0168.ineq P0169.ineq P0170.ineq P0171.ineq P0172.ineq P0173.ineq P0174.ineq P0175.ineq
+    P0176.ineq P0177.ineq P0178.ineq P0179.ineq P0180.ineq
+  exact kepler_of_main_local (main_local_of_open5 P0019.ineq P0084.ineq P0100.ineq P0809.ineq P0810.ineq
+    P0811.ineq Corner2.ineq P0036.ineq P0037.ineq P0087.ineq P0107.ineq P0220.ineq P0221.ineq P0222.ineq P0057.ineq
+    P0095.ineq P0212.ineq P0034.ineq P0203.ineq P0083.ineq P0080.ineq P0081.ineq P0078.ineq P0079.ineq P0030.ineq
+    P0185.ineq P0820.ineq P0821.ineq P0822.ineq P0132.ineq P0065.ineq P0092.ineq P0059.ineq P0190.ineq P0192.ineq
+    P0031.ineq P0097.ineq P0108.ineq P0101.ineq P0040.ineq P0022.ineq P0000.ineq P0010.ineq P0211.ineq P0005.ineq
+    P0126.ineq P0140.ineq P0131.ineq P0090.ineq P0134.ineq P0125.ineq hM7 hM8 hT6 h5s h6s)
+
 end Kepler
 
 #print axioms Kepler.kepler_of_open
 #print axioms Kepler.kepler_of_local_cells
+#print axioms Kepler.kepler_of_main_local
+#print axioms Kepler.kepler_of_open7
