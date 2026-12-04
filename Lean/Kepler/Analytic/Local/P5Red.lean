@@ -33,11 +33,11 @@ theorem hiP5_0 : hiP5 0 = 3.01 := if_pos rfl
 theorem hiP5_ne {n : ℕ} (h : n % 5 ≠ 0) : hiP5 n = 2 * h0 := if_neg h
 
 set_option maxHeartbeats 1000000 in
-/-- **`5M2 ⇒ 5T1`**: `P5M2` from `5T1`, `4M6`, `4M7`, `4M8`, the entries and `P5str`, `P5e`. -/
-theorem p5M2_of (h087 : Ineq.Entry0087) (h019 : Ineq.Entry0019) (h057 : Ineq.Entry0057)
+/-- **A minimizer of `τ` on `5M2` has `τ ≥ 0.616`** (from `5T1`, `4M6`, `4M7`, `4M8`, the entries and `P5str`, `P5e`). -/
+theorem p5_min (h087 : Ineq.Entry0087) (h019 : Ineq.Entry0019) (h057 : Ineq.Entry0057)
     (h100 : Ineq.Entry0100) (h132 : Ineq.Entry0132) (h065 : Ineq.Entry0065) (h092 : Ineq.Entry0092)
-    (hT1 : P5T1) (hM6 : Q4M6b) (hM7 : Q4M7) (hM8 : Q4M8) (hstr : P5str) (he : P5e) : P5M2 := by
-  intro x hL h01 hE hD
+    (hT1 : P5T1) (hM6 : Q4M6b) (hM7 : Q4M7) (hM8 : Q4M8) (hstr : P5str) (he : P5e) {v : ℕ → R3} (hv : v ∈ PG 5 loP hiP5 3.01)
+    (hmin : ∀ w ∈ PG 5 loP hiP5 3.01, tauD v 5 ≤ tauD w 5) : 0.616 ≤ tauD v 5 := by
   by_contra hlt
   push Not at hlt
   have hh : h0 = 1.26 := rfl
@@ -45,18 +45,6 @@ theorem p5M2_of (h087 : Ineq.Entry0087) (h019 : Ineq.Entry0019) (h057 : Ineq.Ent
   have hlo2 : ∀ n, 2 ≤ loP n := fun n => le_refl (2 : ℝ)
   have hhi4 : ∀ n, hiP5 n < 4 := fun n => by unfold hiP5; split_ifs <;> norm_num [hh]
   have hhi301 : ∀ n, hiP5 n ≤ 3.01 := fun n => by unfold hiP5; split_ifs <;> norm_num [hh]
-  -- `x` is a configuration of `5M2`
-  have hx : x ∈ PG 5 loP hiP5 3.01 := by
-    refine pg_mem_lfan (by norm_num) hlo hiP5_per hL (fun n hn => ⟨lfan_edge hL (by norm_num) n, ?_⟩) hD
-    rcases Nat.eq_zero_or_pos n with h | h
-    · subst h
-      rw [hiP5_0]
-      exact h01
-    · rw [hiP5_ne (by omega)]
-      exact hE n h hn
-  -- a minimizer
-  obtain ⟨v, hv, hmin⟩ := pg_exists_min hlo2 hhi4 ⟨x, hx⟩
-  have hvx : tauD v 5 ≤ tauP x 5 := by rw [← tauD_eq_tauP hL.conv]; exact hmin x hx
   -- it is strictly convex (`P5str`)
   have hpos : ∀ n < 5, ∀ l, 2 ≤ l → l + 1 ≤ 5 → 0 < det3 (v n) (v (n + 1)) (v (n + l)) := by
     intro n _ l h1 h2
@@ -129,6 +117,47 @@ theorem p5M2_of (h087 : Ineq.Entry0087) (h019 : Ineq.Entry0019) (h057 : Ineq.Ent
   · exact pg_ext h019 (by norm_num) hlo hiP5_per hv hc hminP (by norm_num) hd1 (hlo2 0) (by linarith [hhi301 0])
       (hlo2 1) (by rw [hiP5_ne (by norm_num)]) h2 h3
 
+set_option maxHeartbeats 1000000 in
+/-- **`5M2 ⇒ 5T1`**: `P5M2` from `5T1`, `4M6`, `4M7`, `4M8`, the entries and `P5str`, `P5e`. -/
+theorem p5M2_of (h087 : Ineq.Entry0087) (h019 : Ineq.Entry0019) (h057 : Ineq.Entry0057)
+    (h100 : Ineq.Entry0100) (h132 : Ineq.Entry0132) (h065 : Ineq.Entry0065) (h092 : Ineq.Entry0092)
+    (hT1 : P5T1) (hM6 : Q4M6b) (hM7 : Q4M7) (hM8 : Q4M8) (hstr : P5str) (he : P5e) : P5M2 := by
+  intro x hL h01 hE hD
+  have hh : h0 = 1.26 := rfl
+  have hlo : ∀ n, loP (n + 5) = loP n := fun n => rfl
+  have hlo2 : ∀ n, 2 ≤ loP n := fun n => le_refl (2 : ℝ)
+  have hhi4 : ∀ n, hiP5 n < 4 := fun n => by unfold hiP5; split_ifs <;> norm_num [hh]
+  have hhi301 : ∀ n, hiP5 n ≤ 3.01 := fun n => by unfold hiP5; split_ifs <;> norm_num [hh]
+  -- `x` is a configuration of `5M2`
+  have hx : x ∈ PG 5 loP hiP5 3.01 := by
+    refine pg_mem_lfan (by norm_num) hlo hiP5_per hL (fun n hn => ⟨lfan_edge hL (by norm_num) n, ?_⟩) hD
+    rcases Nat.eq_zero_or_pos n with h | h
+    · subst h
+      rw [hiP5_0]
+      exact h01
+    · rw [hiP5_ne (by omega)]
+      exact hE n h hn
+  obtain ⟨v, hv, hmin⟩ := pg_exists_min hlo2 hhi4 ⟨x, hx⟩
+  have hvx : tauD v 5 ≤ tauP x 5 := by rw [← tauD_eq_tauP hL.conv]; exact hmin x hx
+  have := p5_min h087 h019 h057 h100 h132 h065 h092 hT1 hM6 hM7 hM8 hstr he hv hmin
+  linarith
+
+/-- **`5M2` on the closed set**: every configuration of `PG 5 loP hiP5 3.01` has `τ ≥ 0.616`. -/
+theorem p5M2c (h087 : Ineq.Entry0087) (h019 : Ineq.Entry0019) (h057 : Ineq.Entry0057)
+    (h100 : Ineq.Entry0100) (h132 : Ineq.Entry0132) (h065 : Ineq.Entry0065) (h092 : Ineq.Entry0092)
+    (hT1 : P5T1) (hM6 : Q4M6b) (hM7 : Q4M7) (hM8 : Q4M8) (hstr : P5str) (he : P5e) :
+    ∀ x ∈ PG 5 loP hiP5 3.01, 0.616 ≤ tauD x 5 := by
+  intro x hx
+  have hh : h0 = 1.26 := rfl
+  have hlo2 : ∀ n, 2 ≤ loP n := fun n => le_refl (2 : ℝ)
+  have hhi4 : ∀ n, hiP5 n < 4 := fun n => by unfold hiP5; split_ifs <;> norm_num [hh]
+  obtain ⟨v, hv, hmin⟩ := pg_exists_min hlo2 hhi4 ⟨x, hx⟩
+  have h1 := p5_min h087 h019 h057 h100 h132 h065 h092 hT1 hM6 hM7 hM8 hstr he hv hmin
+  have h2 := hmin x hx
+  linarith
+
 end Kepler
 
 #print axioms Kepler.p5M2_of
+#print axioms Kepler.p5_min
+#print axioms Kepler.p5M2c
