@@ -682,6 +682,10 @@ import Kepler.Analytic.Marchal.ClMain
 import Kepler.Analytic.Local.P5eMain
 import Kepler.Analytic.Local.M78M8
 import Kepler.Analytic.Local.M7Main
+import Kepler.Analytic.Local.PStr5W
+import Kepler.Analytic.Local.P5R1B
+import Kepler.Analytic.Local.P6StrS3
+import Kepler.Analytic.Local.W6T1M
 import Kepler.Analytic.Local.Hex6T1
 import Kepler.Nonlinear.Gen.CT2
 import Kepler.Nonlinear.Gen.I0000
@@ -1157,6 +1161,40 @@ theorem kepler_of_str (h5s : P5str) (h6s : P6str) : KeplerConjecture :=
     P0212.ineq P0034.ineq P0203.ineq P0036.ineq P0037.ineq P0083.ineq P0080.ineq P0081.ineq P0078.ineq P0079.ineq
     P0030.ineq P0185.ineq P0820.ineq P0821.ineq P0822.ineq) h5s h6s
 
+/-- **The Kepler conjecture from the two remaining claims about minimizers** of Section 7: two non-adjacent
+straight vertices at a minimizer of `5M2` (`P5TwoR2`) and straight vertices at distance `1` or `2` at a minimizer of
+the hexagon system (`P6sIIrest`). All other parts of `P5str`, `P6str` are proved: `p5One_ent`, `p5two_of` with
+`p5twoR1`, `p6str_of` with Case I, `p6s_IIsep` and `p6T1w`. -/
+theorem kepler_of_last2 (hR2 : P5TwoR2) (hrest : P6sIIrest) : KeplerConjecture := by
+  have hM6b : Q4M6b := q4M6b P0087.ineq P0019.ineq P0212.ineq P0034.ineq P0203.ineq P0036.ineq P0037.ineq P0083.ineq
+    P0080.ineq P0081.ineq P0078.ineq P0079.ineq P0030.ineq P0185.ineq P0820.ineq P0821.ineq P0822.ineq
+  have hM6c := m7_q4M6c P0087.ineq P0019.ineq P0212.ineq P0034.ineq P0203.ineq P0036.ineq P0037.ineq P0083.ineq
+    P0080.ineq P0081.ineq P0078.ineq P0079.ineq P0030.ineq P0185.ineq P0820.ineq P0821.ineq P0822.ineq
+  have hM7c := m7_q4M7c P0057.ineq P0065.ineq P0087.ineq P0019.ineq P0132.ineq P0134.ineq P0125.ineq P0212.ineq
+    P0034.ineq P0203.ineq P0036.ineq P0037.ineq P0083.ineq P0080.ineq P0081.ineq P0078.ineq P0079.ineq P0030.ineq
+    P0185.ineq P0820.ineq P0821.ineq P0822.ineq
+  have hM8c := m78_q4M8c P0087.ineq P0019.ineq P0132.ineq P0029.ineq P0035.ineq hM6b
+  have h5s : P5str := p5str_of_parts (p5One_ent P0057.ineq P0132.ineq P0087.ineq P0134.ineq hM6c hM7c hM8c)
+    (p5two_of P0057.ineq P0132.ineq hM6c hM7c hM8c p5twoR1 hR2)
+  have hM7 : Q4M7 := m7_q4M7 P0057.ineq P0065.ineq P0087.ineq P0019.ineq P0132.ineq P0134.ineq P0125.ineq P0212.ineq
+    P0034.ineq P0203.ineq P0036.ineq P0037.ineq P0083.ineq P0080.ineq P0081.ineq P0078.ineq P0079.ineq P0030.ineq
+    P0185.ineq P0820.ineq P0821.ineq P0822.ineq
+  have hM8 : Q4M8 := m78_q4M8 P0087.ineq P0019.ineq P0132.ineq P0029.ineq P0035.ineq hM6b
+  have hT1 : P5T1 := p5T1 P0059.ineq P0190.ineq P0192.ineq P0031.ineq P0097.ineq P0108.ineq P0101.ineq P0040.ineq
+    P0022.ineq P0000.ineq P0010.ineq P0211.ineq P0005.ineq P0126.ineq P0030.ineq P0185.ineq P0820.ineq P0821.ineq
+    P0822.ineq P0140.ineq P0131.ineq P0090.ineq
+  have G5 := p5M2c P0087.ineq P0019.ineq P0057.ineq P0100.ineq P0132.ineq P0065.ineq P0092.ineq hT1 hM6b hM7 hM8
+    h5s (p5e P0134.ineq P0125.ineq)
+  have H : H6Ents := ⟨ P0146.ineq, P0147.ineq, P0148.ineq, P0149.ineq, P0150.ineq, P0151.ineq, P0152.ineq,
+    P0153.ineq, P0154.ineq, P0155.ineq, P0156.ineq, P0157.ineq, P0158.ineq, P0159.ineq, P0160.ineq, P0161.ineq,
+    P0162.ineq, P0163.ineq, P0164.ineq, P0165.ineq, P0166.ineq, P0167.ineq, P0168.ineq, P0169.ineq, P0170.ineq,
+    P0171.ineq, P0172.ineq, P0173.ineq, P0174.ineq, P0175.ineq, P0176.ineq, P0177.ineq, P0178.ineq, P0179.ineq,
+    P0180.ineq⟩
+  have hT6w : P6T1w := p6T1w P0125.ineq P0030.ineq P0185.ineq P0820.ineq P0821.ineq P0822.ineq P0224.ineq
+    P0135.ineq H
+  have h6s : P6str := p6str_of G5 hM6c P0057.ineq (p6s_IIsep P0087.ineq hT6w) hrest
+  exact kepler_of_str h5s h6s
+
 end Kepler
 
 #print axioms Kepler.kepler_of_open
@@ -1164,3 +1202,4 @@ end Kepler
 #print axioms Kepler.kepler_of_main_local
 #print axioms Kepler.kepler_of_open7
 #print axioms Kepler.kepler_of_str
+#print axioms Kepler.kepler_of_last2
