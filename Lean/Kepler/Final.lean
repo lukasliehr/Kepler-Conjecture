@@ -685,6 +685,7 @@ import Kepler.Analytic.Local.M7Main
 import Kepler.Analytic.Local.PStr5W
 import Kepler.Analytic.Local.P5R1B
 import Kepler.Analytic.Local.P6StrS3
+import Kepler.Analytic.Local.P6StrR4
 import Kepler.Analytic.Local.W6T1M
 import Kepler.Analytic.Local.Hex6T1
 import Kepler.Nonlinear.Gen.CT2
@@ -1195,6 +1196,18 @@ theorem kepler_of_last2 (hR2 : P5TwoR2) (hrest : P6sIIrest) : KeplerConjecture :
   have h6s : P6str := p6str_of G5 hM6c P0057.ineq (p6s_IIsep P0087.ineq hT6w) hrest
   exact kepler_of_str h5s h6s
 
+/-- **The Kepler conjecture from the last remaining claim**: two non-adjacent straight vertices at a minimizer
+of `5M2` (`P5TwoR2`). The hexagon claim `P6sIIrest` is `p6s_IIrest`. -/
+theorem kepler_of_R2 (hR2 : P5TwoR2) : KeplerConjecture := by
+  have H : H6Ents := ⟨ P0146.ineq, P0147.ineq, P0148.ineq, P0149.ineq, P0150.ineq, P0151.ineq, P0152.ineq,
+    P0153.ineq, P0154.ineq, P0155.ineq, P0156.ineq, P0157.ineq, P0158.ineq, P0159.ineq, P0160.ineq, P0161.ineq,
+    P0162.ineq, P0163.ineq, P0164.ineq, P0165.ineq, P0166.ineq, P0167.ineq, P0168.ineq, P0169.ineq, P0170.ineq,
+    P0171.ineq, P0172.ineq, P0173.ineq, P0174.ineq, P0175.ineq, P0176.ineq, P0177.ineq, P0178.ineq, P0179.ineq,
+    P0180.ineq⟩
+  have hT6w : P6T1w := p6T1w P0125.ineq P0030.ineq P0185.ineq P0820.ineq P0821.ineq P0822.ineq P0224.ineq
+    P0135.ineq H
+  exact kepler_of_last2 hR2 (p6s_IIrest P0087.ineq hT6w)
+
 end Kepler
 
 #print axioms Kepler.kepler_of_open
@@ -1203,3 +1216,4 @@ end Kepler
 #print axioms Kepler.kepler_of_open7
 #print axioms Kepler.kepler_of_str
 #print axioms Kepler.kepler_of_last2
+#print axioms Kepler.kepler_of_R2
