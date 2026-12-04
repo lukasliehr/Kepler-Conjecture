@@ -1,4 +1,5 @@
 import Kepler.Analytic.Marchal.ClLeaf
+import Kepler.Analytic.Marchal.ClMain
 
 /-! Axiom check of the main results of the Marchal-cell development (Section 4). -/
 
@@ -49,3 +50,34 @@ import Kepler.Analytic.Marchal.ClLeaf
 #print axioms Kepler.Marchal.cell4_of_small4
 #print axioms Kepler.Marchal.finite_leaves
 #print axioms Kepler.Marchal.leaf_angle_ne
+#print axioms Kepler.Marchal.nu_unique
+#print axioms Kepler.Marchal.dihV_nu
+#print axioms Kepler.Marchal.arc_of_mem_wedgeA
+#print axioms Kepler.Marchal.Arc.dih_eq
+#print axioms Kepler.Marchal.Arc.eq_of_meet
+#print axioms Kepler.Marchal.Arc.angle_mem
+#print axioms Kepler.Marchal.arc_of_tet
+#print axioms Kepler.Marchal.sep_cc3
+#print axioms Kepler.Marchal.side_cell
+#print axioms Kepler.Marchal.side_plus
+#print axioms Kepler.Marchal.side_minus
+#print axioms Kepler.Marchal.exists_leafSeq
+#print axioms Kepler.Marchal.cell_cases
+#print axioms Kepler.Marchal.no_leaf_in
+#print axioms Kepler.Marchal.plus3
+#print axioms Kepler.Marchal.minus3
+#print axioms Kepler.Marchal.pm_ne
+#print axioms Kepler.Marchal.pm_le
+#print axioms Kepler.Marchal.inW_unique
+#print axioms Kepler.Marchal.inW_of_tet
+#print axioms Kepler.Marchal.inW_eq4
+#print axioms Kepler.Marchal.inW_eq23
+#print axioms Kepler.Marchal.leaf_pair_bound
+#print axioms Kepler.Marchal.rot_tet
+#print axioms Kepler.Marchal.w23_big
+#print axioms Kepler.Marchal.leaf_of_leafPt
+#print axioms Kepler.Marchal.clData_valid
+#print axioms Kepler.Marchal.sum_wedges
+#print axioms Kepler.Marchal.gam_eq
+#print axioms Kepler.Marchal.clusters
+#print axioms Kepler.Marchal.marchalCells
