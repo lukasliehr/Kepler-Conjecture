@@ -71,6 +71,12 @@ KeplerConjecture`** (Lean verified, three axioms). The two hypotheses are the tw
 | `Kepler/Analytic/Geom/Cyl.lean` | orthonormal frames; cylindrical coordinates preserve volume; polar coordinates; the volume of an angular wedge of the unit ball is `(2/3)·(angle)` | Lean verified |
 | `Kepler/Analytic/Geom/Azim.lean` | cross product; the azimuth `azim v u w ∈ [0, 2π)`; `azim ∈ (0, π)` iff `det(v, u, w) > 0` (`azim_pos_lt_pi_iff`); then it is the dihedral angle (`azim_eq_dihV`); additivity mod `2π` (`azim_add`) | Lean verified |
 | `Kepler/Analytic/Annulus/Basic.lean` | Section 6: packings in `𝔹`, Lemma `reduce-annulus` (`main_of_annulus`), Lemma `segment-triangle`, Lemma `planar` | Lean verified |
+| `Kepler/Analytic/Graph/Rot.lean` | admissible graphs; the rotation system (`nxt`, `prv`); the angles at a node add up to `2π` (`angle_sum`) | Lean verified |
+| `Kepler/Analytic/Graph/Empty.lean` | Lemma `empty-triangle`, in the form needed for the fans (`ETHyp.empty_triangle`) | Lean verified |
+| `Kepler/Analytic/Graph/Walk.lean` | darts, facial walks (`walk_of_dart`), statement (F) of the proof of Lemma `faces` (`Walk.fan`) | Lean verified |
+| `Kepler/Analytic/Graph/Face.lean` | convexity of a face, the face as the union of its fan, no edge in its interior, its area `Σ∠ − (k−2)π` (`Walk.solid_wcone`) | Lean verified |
+| `Kepler/Analytic/Graph/Cover.lean` | the faces (orbits of darts); disjoint interiors (`fint_disjoint`); they cover `ℝ³` (`cover`); their solid angles add up to `4π` (`sum_solid`); Euler's formula (`euler`) | Lean verified |
+| `Kepler/Analytic/Annulus/Graph.lean` | the plane graph of a packing (`pgraph`, Lemma `planar`: `pgraph_pre`); the weight `τ`; Lemma `target` (`target`) | Lean verified |
 | `Kepler/Analytic/Geom/Girard.lean` | `solid K = 3 vol(K ∩ B(0,1))`; the solid angle of the dihedral wedge of a simplex is `2 dihV` (`solid_wedgeA`); **Girard's formula** for a trihedral cone (`solid_triCone`, Lemma `CM` (5)) | Lean verified |
 
 What remains for a proof of `KeplerConjecture`: the hypotheses `MainEstimate` and `NegligibleG`, that is
