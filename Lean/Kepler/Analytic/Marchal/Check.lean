@@ -1,4 +1,4 @@
-import Kepler.Analytic.Marchal.Finite
+import Kepler.Analytic.Marchal.Cell2
 
 /-! Axiom check of the main results of the Marchal-cell development (Section 4). -/
 
@@ -20,3 +20,22 @@ import Kepler.Analytic.Marchal.Finite
 #print axioms Kepler.Marchal.measurableSet_cells
 #print axioms Kepler.Marchal.card_cells_at_le
 #print axioms Kepler.Marchal.finite_cells_ball
+#print axioms Kepler.Marchal.tcone_aedisjoint
+#print axioms Kepler.Marchal.sum_solid_eq
+#print axioms Kepler.Marchal.locCone_tetra_vertex
+#print axioms Kepler.Marchal.tcone_tetra_mid
+#print axioms Kepler.Marchal.tcone_C1
+#print axioms Kepler.Marchal.tcone_C2
+#print axioms Kepler.Marchal.tcone_C2_mid
+#print axioms Kepler.Marchal.tcone_cover
+#print axioms Kepler.Marchal.sol_sum
+#print axioms Kepler.Marchal.dih_sum
+#print axioms Kepler.Marchal.cellSystem
+#print axioms Kepler.Marchal.r4_sq_eq
+#print axioms Kepler.Marchal.gam_tetra4
+#print axioms Kepler.Marchal.gam_tetra3
+#print axioms Kepler.Marchal.shapes_one_C1
+#print axioms Kepler.Marchal.shapes_of_two
+#print axioms Kepler.Marchal.two_cell_formulas
+#print axioms Kepler.Marchal.shapes
+#print axioms Kepler.Marchal.marchalCells_of_clusters
