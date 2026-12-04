@@ -69,17 +69,19 @@ measurements: [Lean/README.md](Lean/README.md).
 **The Kepler conjecture is not yet Lean verified.**  Its statement is
 [Lean/Kepler/Statement.lean](Lean/Kepler/Statement.lean) (`Kepler.KeplerConjecture`).
 
-**It is Lean verified from one remaining claim of Section 7** ([Lean/Kepler/Final.lean](Lean/Kepler/Final.lean)):
+**It is Lean verified from three remaining facts of plane geometry** ([Lean/Kepler/Final.lean](Lean/Kepler/Final.lean)):
 
 ```lean
+theorem Kepler.kepler_of_geo (GD : P5NGeoD02) (G01 : P5NGeo01) (G23 : P5NGeo23) : KeplerConjecture
 theorem Kepler.kepler_of_R2 (hR2 : P5TwoR2) : KeplerConjecture
 ```
 
-depends only on `propext`, `Classical.choice`, `Quot.sound`; all of (C1), (C2), (C3), Sections 3–6, 8–9 and the
-rest of Section 7 are discharged (built on the server of the runs, with the generated modules).  The hypothesis,
-still being formalized, concerns a case of the deformation argument of Theorem `main-local` that the text does not
-treat: two non-adjacent straight vertices at a minimizer of the pentagon system `5M2` (`Kepler.P5TwoR2`,
-`Lean/Kepler/Analytic/Local/P5TwoC.lean`).
+both depend only on `propext`, `Classical.choice`, `Quot.sound`; all of (C1), (C2), (C3), Sections 3–6, 8–9 and the
+rest of Section 7 are discharged (built on the server of the runs, with the generated modules).  The three
+hypotheses (`Lean/Kepler/Analytic/Local/P5NGeo.lean`) are statements about five points in space: a pentagon with
+two non-adjacent straight vertices, edges `2` except possibly one, norms in `[2, 2.52]`; they close the last case
+of the deformation argument of Theorem `main-local` (two straight vertices at a minimizer of the pentagon system
+`5M2`, `Kepler.P5TwoR2`, which the text does not treat).
 
 | Part of the proof | Lean status |
 | --- | --- |
