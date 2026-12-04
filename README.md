@@ -58,6 +58,29 @@ data — the inequality list, the archive of tame graphs and the linear programm
 taken from the Flyspeck repository (commit `32948714`, MIT licence, see
 [Certificates/FLYSPECK_LICENSE.txt](Certificates/FLYSPECK_LICENSE.txt)).
 
+## Lean verification status
+
+The folder [Lean](Lean) is a Lean 4 formalization of the proof, in progress.  *Lean verified*
+means: proved in Lean (Mathlib) and checked by the Lean kernel down to the three standard axioms
+`propext`, `Classical.choice`, `Quot.sound`, with no `sorry` and no `native_decide`; the large
+computations are evaluated by the kernel itself (`decide +kernel`).  Details, file lists and
+measurements: [Lean/README.md](Lean/README.md).
+
+**The Kepler conjecture is not yet Lean verified.**  Its statement is
+[Lean/Kepler/Statement.lean](Lean/Kepler/Statement.lean) (`Kepler.KeplerConjecture`).
+
+| Part of the proof | Lean status |
+| --- | --- |
+| (C1) nonlinear inequalities | **Lean verified**: the 823 statements of the prepared list and the 5 corner cases of the sharp inequalities, each a theorem (statements: [Lean/Kepler/Ineq/Statements.lean](Lean/Kepler/Ineq/Statements.lean)); 34.5 CPU-hours of kernel time. Not in Lean: the bookkeeping that Flyspeck's 23,237 cases cover the entries (not needed, the Lean statements are the entries themselves) and `ox3q1h.py` (Section 5). |
+| (C2) tame graphs | **Lean verified for the graphs of the generation**: a tame graph produced by the plane-graph generation from one of the four seeds is isomorphic to one of the 19,482 listed graphs (`Kepler.Tame.classification`); 19.2 CPU-hours. **Not Lean verified:** that every tame plane graph is produced by the generation (cited in the text), and the node bounds (`nodelp.py`). |
+| (C3) linear programs | **Lean verified**: every one of the 19,482 graphs is refuted by its tree of linear programs (`Kepler.LP.lp_claim`); 1.8 CPU-hours.  (C2) and (C3) combined: `Kepler.Tame.tame_refuted`. |
+| Section 3: reduction to a local inequality | in progress |
+| Section 2: geometry of simplices, angles, spherical polygons | not started |
+| Sections 4–5: Marchal cells, cell and cluster inequalities | not started |
+| Section 6: the annulus, contravening packings, the plane graph | not started |
+| Section 7: the main estimate for faces | not started |
+| Sections 8–9: tameness, the linear relations, link to (C1)–(C3) | not started |
+
 ## Repository layout
 
 | Path | Contents |
