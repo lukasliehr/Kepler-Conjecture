@@ -12,9 +12,11 @@ the claim **`P5DS`** below. Let `v` be a minimizer in the normal form with `v 0`
   lateral motions (`ps5_latBC`, `ps5_latCD`, `ps5_latDA`, entry `4828966562`), the distinguished edge among them is
   `2` by the ear rotations (`ps5_earBC`, `ps5_earCD`, `ps5_earDA`, entry `6843920790`). By `ps5_Sterm`, `|v 0| = 2` or
   both edges at `v 0` are `2`. If both edges at `v 0` are standard, `ps5_CD` gives `|v 2 - v 3| > 2`, a contradiction.
-* Left open (`P5DS`): the distinguished edge at `v 0` longer than `2h₀` and `|v 0| = 2` (by the reflection we may take
-  it to be `v 0 v 1`). Numerically these configurations do not exist (with all other constraints, the minimum of
-  `|v 2 - v 3|` is `2.033 > 2`), but the projection of `ps5_CD` is not sharp enough there.
+* `P5DS`: the distinguished edge at `v 0` longer than `2h₀` and `|v 0| = 2` (by the reflection we may take it to be
+  `v 0 v 1`; the minimum of `|v 2 - v 3|` there is `2.033 > 2`, the projection of `ps5_CD` is not sharp enough). It is
+  proved in `Local/PStr5W.lean` (`p5DS`: an ear rotation with entry `6843920790` if the dihedral angle at `v 1` is
+  obtuse, the sharper projection `ps5_CDac` of `Local/PStr5V.lean` otherwise), and `p5One_ent` gives `P5One` from
+  the entries and the closed-set quadrilateral bounds.
 -/
 
 namespace Kepler
