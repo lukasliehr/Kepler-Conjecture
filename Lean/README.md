@@ -92,6 +92,7 @@ KeplerConjecture`** (Lean verified, three axioms). The two hypotheses are the tw
 | `Kepler/Analytic/Tame/Arctan.lean` | For Lemma `quadtab`: Lemma `CM` (3) as an arc tangent criterion (`dihatn_lt_arctan_sqrt`, `pi_sub_dihatn_lt_arctan_sqrt`) and the eight constants `arctan √b < c` of the text | Lean verified |
 | `Kepler/Analytic/Tame/QuadTab.lean` | Lemma `quadtab` (`quadTab`): the two inequalities at the corners of quadrilaterals, from the entries of (C1), given `MainLocal` | Lean verified (with the hypothesis) |
 | `Kepler/Analytic/Tame/Sum.lean` | Theorem `tame` (4), the total weight: `τ₀ < 1.541` (`tau0_lt`) and `Σ_F τ(F) < 1.541` for a contravening packing (`sum_tau_lt`) | Lean verified |
+| `Kepler/Analytic/Tame/CrossDiag.lean` | The inequality `crossdiag` of Section 9 (`crossdiag_core`): entries `1085358243`, `crossdiag delta` and Lemma `CM` (4) | Lean verified |
 | `Kepler/Analytic/Geom/Slice.lean` | Slicing a convex polygon along a diagonal: the pieces are convex (`ConvPoly.sub`, `ConvPoly.chord_pos`) and `τ` is additive (`tauP_split`) | Lean verified |
 | `Kepler/Analytic/Local/TriTau.lean` | `τ` of a convex triangle is the function `τ_tri` of the list at its simplex (`ConvPoly.tri_tau_eq`) | Lean verified |
 | `Kepler/Analytic/Local/Lateral.lean`, `Tri.lean` | Theorem `main-local` (1) for triangles (`main_local_tri`, `tau_tri_nonneg`): the lateral motions (`latG_hasDerivAt`: the derivative is `num1 / (2√Δ (16 - x₄) x₄)`, `lat_ge_min`, `lat_min_ends`), the corners from the entries of (C1) | Lean verified |
