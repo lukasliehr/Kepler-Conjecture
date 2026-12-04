@@ -426,6 +426,258 @@ import Kepler.Nonlinear.Gen.I0816
 import Kepler.Nonlinear.Gen.I0817
 import Kepler.Nonlinear.Gen.I0818
 import Kepler.Nonlinear.Gen.I0819
+import Kepler.Analytic.Cells.Open
+import Kepler.Nonlinear.Gen.I0620
+import Kepler.Nonlinear.Gen.I0621
+import Kepler.Nonlinear.Gen.I0622
+import Kepler.Nonlinear.Gen.I0623
+import Kepler.Nonlinear.Gen.I0624
+import Kepler.Nonlinear.Gen.I0625
+import Kepler.Nonlinear.Gen.I0626
+import Kepler.Nonlinear.Gen.I0627
+import Kepler.Nonlinear.Gen.I0634
+import Kepler.Nonlinear.Gen.I0635
+import Kepler.Nonlinear.Gen.I0636
+import Kepler.Nonlinear.Gen.I0637
+import Kepler.Nonlinear.Gen.I0638
+import Kepler.Nonlinear.Gen.I0639
+import Kepler.Nonlinear.Gen.I0640
+import Kepler.Nonlinear.Gen.I0641
+import Kepler.Nonlinear.Gen.I0807
+import Kepler.Nonlinear.Gen.I0808
+import Kepler.Nonlinear.Gen.I0338
+import Kepler.Nonlinear.Gen.I0339
+import Kepler.Nonlinear.Gen.I0340
+import Kepler.Nonlinear.Gen.I0341
+import Kepler.Nonlinear.Gen.I0342
+import Kepler.Nonlinear.Gen.I0343
+import Kepler.Nonlinear.Gen.I0344
+import Kepler.Nonlinear.Gen.I0345
+import Kepler.Nonlinear.Gen.I0346
+import Kepler.Nonlinear.Gen.I0347
+import Kepler.Nonlinear.Gen.I0348
+import Kepler.Nonlinear.Gen.I0349
+import Kepler.Nonlinear.Gen.I0350
+import Kepler.Nonlinear.Gen.I0351
+import Kepler.Nonlinear.Gen.I0352
+import Kepler.Nonlinear.Gen.I0353
+import Kepler.Nonlinear.Gen.I0354
+import Kepler.Nonlinear.Gen.I0355
+import Kepler.Nonlinear.Gen.I0356
+import Kepler.Nonlinear.Gen.I0357
+import Kepler.Nonlinear.Gen.I0358
+import Kepler.Nonlinear.Gen.I0359
+import Kepler.Nonlinear.Gen.I0360
+import Kepler.Nonlinear.Gen.I0361
+import Kepler.Nonlinear.Gen.I0362
+import Kepler.Nonlinear.Gen.I0363
+import Kepler.Nonlinear.Gen.I0364
+import Kepler.Nonlinear.Gen.I0365
+import Kepler.Nonlinear.Gen.I0366
+import Kepler.Nonlinear.Gen.I0367
+import Kepler.Nonlinear.Gen.I0368
+import Kepler.Nonlinear.Gen.I0369
+import Kepler.Nonlinear.Gen.I0370
+import Kepler.Nonlinear.Gen.I0371
+import Kepler.Nonlinear.Gen.I0372
+import Kepler.Nonlinear.Gen.I0373
+import Kepler.Nonlinear.Gen.I0374
+import Kepler.Nonlinear.Gen.I0375
+import Kepler.Nonlinear.Gen.I0376
+import Kepler.Nonlinear.Gen.I0377
+import Kepler.Nonlinear.Gen.I0378
+import Kepler.Nonlinear.Gen.I0379
+import Kepler.Nonlinear.Gen.I0380
+import Kepler.Nonlinear.Gen.I0381
+import Kepler.Nonlinear.Gen.I0382
+import Kepler.Nonlinear.Gen.I0383
+import Kepler.Nonlinear.Gen.I0384
+import Kepler.Nonlinear.Gen.I0385
+import Kepler.Nonlinear.Gen.I0386
+import Kepler.Nonlinear.Gen.I0387
+import Kepler.Nonlinear.Gen.I0388
+import Kepler.Nonlinear.Gen.I0389
+import Kepler.Nonlinear.Gen.I0390
+import Kepler.Nonlinear.Gen.I0391
+import Kepler.Nonlinear.Gen.I0392
+import Kepler.Nonlinear.Gen.I0393
+import Kepler.Nonlinear.Gen.I0394
+import Kepler.Nonlinear.Gen.I0395
+import Kepler.Nonlinear.Gen.I0396
+import Kepler.Nonlinear.Gen.I0397
+import Kepler.Nonlinear.Gen.I0398
+import Kepler.Nonlinear.Gen.I0399
+import Kepler.Nonlinear.Gen.I0400
+import Kepler.Nonlinear.Gen.I0401
+import Kepler.Nonlinear.Gen.I0402
+import Kepler.Nonlinear.Gen.I0403
+import Kepler.Nonlinear.Gen.I0404
+import Kepler.Nonlinear.Gen.I0405
+import Kepler.Nonlinear.Gen.I0406
+import Kepler.Nonlinear.Gen.I0407
+import Kepler.Nonlinear.Gen.I0408
+import Kepler.Nonlinear.Gen.I0409
+import Kepler.Nonlinear.Gen.I0410
+import Kepler.Nonlinear.Gen.I0411
+import Kepler.Nonlinear.Gen.I0412
+import Kepler.Nonlinear.Gen.I0413
+import Kepler.Nonlinear.Gen.I0414
+import Kepler.Nonlinear.Gen.I0415
+import Kepler.Nonlinear.Gen.I0416
+import Kepler.Nonlinear.Gen.I0417
+import Kepler.Nonlinear.Gen.I0418
+import Kepler.Nonlinear.Gen.I0419
+import Kepler.Nonlinear.Gen.I0420
+import Kepler.Nonlinear.Gen.I0421
+import Kepler.Nonlinear.Gen.I0422
+import Kepler.Nonlinear.Gen.I0423
+import Kepler.Nonlinear.Gen.I0424
+import Kepler.Nonlinear.Gen.I0425
+import Kepler.Nonlinear.Gen.I0426
+import Kepler.Nonlinear.Gen.I0427
+import Kepler.Nonlinear.Gen.I0428
+import Kepler.Nonlinear.Gen.I0429
+import Kepler.Nonlinear.Gen.I0430
+import Kepler.Nonlinear.Gen.I0431
+import Kepler.Nonlinear.Gen.I0432
+import Kepler.Nonlinear.Gen.I0433
+import Kepler.Nonlinear.Gen.I0434
+import Kepler.Nonlinear.Gen.I0435
+import Kepler.Nonlinear.Gen.I0436
+import Kepler.Nonlinear.Gen.I0437
+import Kepler.Nonlinear.Gen.I0438
+import Kepler.Nonlinear.Gen.I0439
+import Kepler.Nonlinear.Gen.I0440
+import Kepler.Nonlinear.Gen.I0441
+import Kepler.Nonlinear.Gen.I0442
+import Kepler.Nonlinear.Gen.I0443
+import Kepler.Nonlinear.Gen.I0444
+import Kepler.Nonlinear.Gen.I0445
+import Kepler.Nonlinear.Gen.I0446
+import Kepler.Nonlinear.Gen.I0447
+import Kepler.Nonlinear.Gen.I0448
+import Kepler.Nonlinear.Gen.I0449
+import Kepler.Nonlinear.Gen.I0450
+import Kepler.Nonlinear.Gen.I0451
+import Kepler.Nonlinear.Gen.I0452
+import Kepler.Nonlinear.Gen.I0453
+import Kepler.Nonlinear.Gen.I0454
+import Kepler.Nonlinear.Gen.I0455
+import Kepler.Nonlinear.Gen.I0456
+import Kepler.Nonlinear.Gen.I0457
+import Kepler.Nonlinear.Gen.I0458
+import Kepler.Nonlinear.Gen.I0459
+import Kepler.Nonlinear.Gen.I0460
+import Kepler.Nonlinear.Gen.I0461
+import Kepler.Nonlinear.Gen.I0462
+import Kepler.Nonlinear.Gen.I0463
+import Kepler.Nonlinear.Gen.I0464
+import Kepler.Nonlinear.Gen.I0465
+import Kepler.Nonlinear.Gen.I0466
+import Kepler.Nonlinear.Gen.I0467
+import Kepler.Nonlinear.Gen.I0468
+import Kepler.Nonlinear.Gen.I0469
+import Kepler.Nonlinear.Gen.I0470
+import Kepler.Nonlinear.Gen.I0471
+import Kepler.Nonlinear.Gen.I0472
+import Kepler.Nonlinear.Gen.I0473
+import Kepler.Nonlinear.Gen.I0474
+import Kepler.Nonlinear.Gen.I0475
+import Kepler.Nonlinear.Gen.I0476
+import Kepler.Nonlinear.Gen.I0477
+import Kepler.Nonlinear.Gen.I0478
+import Kepler.Nonlinear.Gen.I0479
+import Kepler.Nonlinear.Gen.I0480
+import Kepler.Nonlinear.Gen.I0481
+import Kepler.Nonlinear.Gen.I0482
+import Kepler.Nonlinear.Gen.I0483
+import Kepler.Nonlinear.Gen.I0484
+import Kepler.Nonlinear.Gen.I0485
+import Kepler.Nonlinear.Gen.I0486
+import Kepler.Nonlinear.Gen.I0487
+import Kepler.Nonlinear.Gen.I0488
+import Kepler.Nonlinear.Gen.I0489
+import Kepler.Nonlinear.Gen.I0490
+import Kepler.Nonlinear.Gen.I0491
+import Kepler.Nonlinear.Gen.I0492
+import Kepler.Nonlinear.Gen.I0493
+import Kepler.Nonlinear.Gen.I0494
+import Kepler.Nonlinear.Gen.I0495
+import Kepler.Nonlinear.Gen.I0496
+import Kepler.Nonlinear.Gen.I0497
+import Kepler.Nonlinear.Gen.I0498
+import Kepler.Nonlinear.Gen.I0499
+import Kepler.Nonlinear.Gen.I0500
+import Kepler.Nonlinear.Gen.I0501
+import Kepler.Nonlinear.Gen.I0502
+import Kepler.Nonlinear.Gen.I0503
+import Kepler.Nonlinear.Gen.I0504
+import Kepler.Nonlinear.Gen.I0505
+import Kepler.Nonlinear.Gen.I0506
+import Kepler.Nonlinear.Gen.I0507
+import Kepler.Nonlinear.Gen.I0508
+import Kepler.Nonlinear.Gen.I0509
+import Kepler.Nonlinear.Gen.I0510
+import Kepler.Nonlinear.Gen.I0511
+import Kepler.Nonlinear.Gen.I0512
+import Kepler.Nonlinear.Gen.I0513
+import Kepler.Nonlinear.Gen.I0514
+import Kepler.Nonlinear.Gen.I0515
+import Kepler.Nonlinear.Gen.I0516
+import Kepler.Nonlinear.Gen.I0517
+import Kepler.Nonlinear.Gen.I0518
+import Kepler.Nonlinear.Gen.I0519
+import Kepler.Nonlinear.Gen.I0520
+import Kepler.Nonlinear.Gen.I0521
+import Kepler.Nonlinear.Gen.I0522
+import Kepler.Nonlinear.Gen.I0523
+import Kepler.Nonlinear.Gen.I0524
+import Kepler.Nonlinear.Gen.I0525
+import Kepler.Nonlinear.Gen.I0526
+import Kepler.Nonlinear.Gen.I0527
+import Kepler.Nonlinear.Gen.I0528
+import Kepler.Nonlinear.Gen.I0529
+import Kepler.Nonlinear.Gen.I0530
+import Kepler.Nonlinear.Gen.I0531
+import Kepler.Nonlinear.Gen.I0532
+import Kepler.Nonlinear.Gen.I0533
+import Kepler.Nonlinear.Gen.I0534
+import Kepler.Nonlinear.Gen.I0535
+import Kepler.Nonlinear.Gen.I0536
+import Kepler.Nonlinear.Gen.I0537
+import Kepler.Nonlinear.Gen.I0538
+import Kepler.Nonlinear.Gen.I0539
+import Kepler.Nonlinear.Gen.I0540
+import Kepler.Nonlinear.Gen.I0541
+import Kepler.Nonlinear.Gen.I0542
+import Kepler.Nonlinear.Gen.I0543
+import Kepler.Nonlinear.Gen.I0544
+import Kepler.Nonlinear.Gen.I0545
+import Kepler.Nonlinear.Gen.I0546
+import Kepler.Nonlinear.Gen.I0547
+import Kepler.Nonlinear.Gen.I0548
+import Kepler.Nonlinear.Gen.I0549
+import Kepler.Nonlinear.Gen.I0550
+import Kepler.Nonlinear.Gen.I0551
+import Kepler.Nonlinear.Gen.I0552
+import Kepler.Nonlinear.Gen.I0553
+import Kepler.Nonlinear.Gen.I0554
+import Kepler.Nonlinear.Gen.I0555
+import Kepler.Nonlinear.Gen.I0556
+import Kepler.Nonlinear.Gen.I0557
+import Kepler.Nonlinear.Gen.I0558
+import Kepler.Nonlinear.Gen.I0559
+import Kepler.Nonlinear.Gen.I0560
+import Kepler.Nonlinear.Gen.I0561
+import Kepler.Nonlinear.Gen.I0562
+import Kepler.Nonlinear.Gen.I0563
+import Kepler.Nonlinear.Gen.I0564
+import Kepler.Nonlinear.Gen.I0565
+import Kepler.Nonlinear.Gen.I0566
+import Kepler.Nonlinear.Gen.I0567
+import Kepler.Nonlinear.Gen.CT0
+import Kepler.Nonlinear.Gen.CT1
+import Kepler.Nonlinear.Gen.CT4
 
 /-!
 # The Kepler conjecture from Theorem `main-local`, the Marchal cells and four claims of Section 5
@@ -695,6 +947,78 @@ theorem noContravening (hML : MainLocal) : NoContravening := by
   obtain ⟨W', n, σ, hC', hR⟩ := realizes_of_final hC hcorr hr hfin hiso ha ha6 ha256
   exact S9.lp_not_realized_E s9Entries hML hC' hR hrf
 
+/-- The 249 entries and 3 corner cases of (C1) for `ClaimsOpen`. -/
+theorem entriesOpen : Cells.EntriesOpen where
+  e238 := P0238.ineq
+  e620 := P0620.ineq
+  e621 := P0621.ineq
+  e622 := P0622.ineq
+  e623 := P0623.ineq
+  e624 := P0624.ineq
+  e625 := P0625.ineq
+  e626 := P0626.ineq
+  e627 := P0627.ineq
+  e634 := P0634.ineq
+  e635 := P0635.ineq
+  e636 := P0636.ineq
+  e637 := P0637.ineq
+  e638 := P0638.ineq
+  e639 := P0639.ineq
+  e640 := P0640.ineq
+  e641 := P0641.ineq
+  e807 := P0807.ineq
+  e808 := P0808.ineq
+  c0 := Corner0.ineq
+  c1 := Corner1.ineq
+  c4 := Corner4.ineq
+  ox :=
+    { e338 := P0338.ineq, e339 := P0339.ineq, e340 := P0340.ineq, e341 := P0341.ineq, e342 := P0342.ineq,
+      e343 := P0343.ineq, e344 := P0344.ineq, e345 := P0345.ineq, e346 := P0346.ineq, e347 := P0347.ineq,
+      e348 := P0348.ineq, e349 := P0349.ineq, e350 := P0350.ineq, e351 := P0351.ineq, e352 := P0352.ineq,
+      e353 := P0353.ineq, e354 := P0354.ineq, e355 := P0355.ineq, e356 := P0356.ineq, e357 := P0357.ineq,
+      e358 := P0358.ineq, e359 := P0359.ineq, e360 := P0360.ineq, e361 := P0361.ineq, e362 := P0362.ineq,
+      e363 := P0363.ineq, e364 := P0364.ineq, e365 := P0365.ineq, e366 := P0366.ineq, e367 := P0367.ineq,
+      e368 := P0368.ineq, e369 := P0369.ineq, e370 := P0370.ineq, e371 := P0371.ineq, e372 := P0372.ineq,
+      e373 := P0373.ineq, e374 := P0374.ineq, e375 := P0375.ineq, e376 := P0376.ineq, e377 := P0377.ineq,
+      e378 := P0378.ineq, e379 := P0379.ineq, e380 := P0380.ineq, e381 := P0381.ineq, e382 := P0382.ineq,
+      e383 := P0383.ineq, e384 := P0384.ineq, e385 := P0385.ineq, e386 := P0386.ineq, e387 := P0387.ineq,
+      e388 := P0388.ineq, e389 := P0389.ineq, e390 := P0390.ineq, e391 := P0391.ineq, e392 := P0392.ineq,
+      e393 := P0393.ineq, e394 := P0394.ineq, e395 := P0395.ineq, e396 := P0396.ineq, e397 := P0397.ineq,
+      e398 := P0398.ineq, e399 := P0399.ineq, e400 := P0400.ineq, e401 := P0401.ineq, e402 := P0402.ineq,
+      e403 := P0403.ineq, e404 := P0404.ineq, e405 := P0405.ineq, e406 := P0406.ineq, e407 := P0407.ineq,
+      e408 := P0408.ineq, e409 := P0409.ineq, e410 := P0410.ineq, e411 := P0411.ineq, e412 := P0412.ineq,
+      e413 := P0413.ineq, e414 := P0414.ineq, e415 := P0415.ineq, e416 := P0416.ineq, e417 := P0417.ineq,
+      e418 := P0418.ineq, e419 := P0419.ineq, e420 := P0420.ineq, e421 := P0421.ineq, e422 := P0422.ineq,
+      e423 := P0423.ineq, e424 := P0424.ineq, e425 := P0425.ineq, e426 := P0426.ineq, e427 := P0427.ineq,
+      e428 := P0428.ineq, e429 := P0429.ineq, e430 := P0430.ineq, e431 := P0431.ineq, e432 := P0432.ineq,
+      e433 := P0433.ineq, e434 := P0434.ineq, e435 := P0435.ineq, e436 := P0436.ineq, e437 := P0437.ineq,
+      e438 := P0438.ineq, e439 := P0439.ineq, e440 := P0440.ineq, e441 := P0441.ineq, e442 := P0442.ineq,
+      e443 := P0443.ineq, e444 := P0444.ineq, e445 := P0445.ineq, e446 := P0446.ineq, e447 := P0447.ineq,
+      e448 := P0448.ineq, e449 := P0449.ineq, e450 := P0450.ineq, e451 := P0451.ineq, e452 := P0452.ineq,
+      e453 := P0453.ineq, e454 := P0454.ineq, e455 := P0455.ineq, e456 := P0456.ineq, e457 := P0457.ineq,
+      e458 := P0458.ineq, e459 := P0459.ineq, e460 := P0460.ineq, e461 := P0461.ineq, e462 := P0462.ineq,
+      e463 := P0463.ineq, e464 := P0464.ineq, e465 := P0465.ineq, e466 := P0466.ineq, e467 := P0467.ineq,
+      e468 := P0468.ineq, e469 := P0469.ineq, e470 := P0470.ineq, e471 := P0471.ineq, e472 := P0472.ineq,
+      e473 := P0473.ineq, e474 := P0474.ineq, e475 := P0475.ineq, e476 := P0476.ineq, e477 := P0477.ineq,
+      e478 := P0478.ineq, e479 := P0479.ineq, e480 := P0480.ineq, e481 := P0481.ineq, e482 := P0482.ineq,
+      e483 := P0483.ineq, e484 := P0484.ineq, e485 := P0485.ineq, e486 := P0486.ineq, e487 := P0487.ineq,
+      e488 := P0488.ineq, e489 := P0489.ineq, e490 := P0490.ineq, e491 := P0491.ineq, e492 := P0492.ineq,
+      e493 := P0493.ineq, e494 := P0494.ineq, e495 := P0495.ineq, e496 := P0496.ineq, e497 := P0497.ineq,
+      e498 := P0498.ineq, e499 := P0499.ineq, e500 := P0500.ineq, e501 := P0501.ineq, e502 := P0502.ineq,
+      e503 := P0503.ineq, e504 := P0504.ineq, e505 := P0505.ineq, e506 := P0506.ineq, e507 := P0507.ineq,
+      e508 := P0508.ineq, e509 := P0509.ineq, e510 := P0510.ineq, e511 := P0511.ineq, e512 := P0512.ineq,
+      e513 := P0513.ineq, e514 := P0514.ineq, e515 := P0515.ineq, e516 := P0516.ineq, e517 := P0517.ineq,
+      e518 := P0518.ineq, e519 := P0519.ineq, e520 := P0520.ineq, e521 := P0521.ineq, e522 := P0522.ineq,
+      e523 := P0523.ineq, e524 := P0524.ineq, e525 := P0525.ineq, e526 := P0526.ineq, e527 := P0527.ineq,
+      e528 := P0528.ineq, e529 := P0529.ineq, e530 := P0530.ineq, e531 := P0531.ineq, e532 := P0532.ineq,
+      e533 := P0533.ineq, e534 := P0534.ineq, e535 := P0535.ineq, e536 := P0536.ineq, e537 := P0537.ineq,
+      e538 := P0538.ineq, e539 := P0539.ineq, e540 := P0540.ineq, e541 := P0541.ineq, e542 := P0542.ineq,
+      e543 := P0543.ineq, e544 := P0544.ineq, e545 := P0545.ineq, e546 := P0546.ineq, e547 := P0547.ineq,
+      e548 := P0548.ineq, e549 := P0549.ineq, e550 := P0550.ineq, e551 := P0551.ineq, e552 := P0552.ineq,
+      e553 := P0553.ineq, e554 := P0554.ineq, e555 := P0555.ineq, e556 := P0556.ineq, e557 := P0557.ineq,
+      e558 := P0558.ineq, e559 := P0559.ineq, e560 := P0560.ineq, e561 := P0561.ineq, e562 := P0562.ineq,
+      e563 := P0563.ineq, e564 := P0564.ineq, e565 := P0565.ineq, e566 := P0566.ineq, e567 := P0567.ineq }
+
 end Final
 
 /-- **The Kepler conjecture**, from Theorem `main-local` (Section 7), the Marchal cells (Section 4) and the four
@@ -703,6 +1027,12 @@ and the linear programs (C3) are discharged by the theorems of the kernel runs. 
 theorem kepler_of_open (hML : MainLocal) (h4 : MarchalCells) (hO : Cells.ClaimsOpen) : KeplerConjecture :=
   kepler_of_parts Final.lemma1315_ok (Final.noContravening hML) (negligibleG_of_entries h4 Final.entriesQ hO)
 
+/-- **The Kepler conjecture**, from Theorem `main-local` (Section 7) and the Marchal cells (Section 4): the four
+claims of Section 5 are derived from their entries of (C1) (`Cells.claimsOpen_of`). -/
+theorem kepler_of_local_cells (hML : MainLocal) (h4 : MarchalCells) : KeplerConjecture :=
+  kepler_of_open hML h4 (Cells.claimsOpen_of Final.entriesOpen)
+
 end Kepler
 
 #print axioms Kepler.kepler_of_open
+#print axioms Kepler.kepler_of_local_cells
