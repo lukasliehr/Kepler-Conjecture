@@ -13,8 +13,8 @@ text is not formalized here so far.
 ## State (3 December 2026, 21:30 server time)
 
 **Not Lean verified: the Kepler conjecture.** The three computer parts (C1), (C2), (C3) are Lean verified in the
-sense below; the analytic part is not formalized, and one statement that the text cites, the completeness of the
-generation of plane graphs, is outside (C2).
+sense below. The analytic part is in progress (section "The analytic part"); one statement that the text
+cites, the completeness of the generation of plane graphs, is outside (C2) and still to be proved.
 
 | Part | State |
 |---|---|
@@ -53,6 +53,26 @@ The analytic proof may use the results of the computer parts as hypotheses witho
   `Kepler/Tame/Basic.lean`), and that it is `Tame` (Theorem `tame` of the text; the constants of `Tame` are at
   most those of the text). `isoOK` then gives the graph of the list, and `archNum` its list of faces, for which
   (C3) speaks.
+
+## The analytic part (in progress since 4 December 2026)
+
+The top of the proof is `Kepler/Analytic/Main.lean`: **`kepler_of_main : MainEstimate → NegligibleG →
+KeplerConjecture`** (Lean verified, three axioms). The two hypotheses are the two halves of the text:
+
+* `MainEstimate` (Theorem `main-estimate`: `𝓛(V, v) ≤ 12`), Sections 6 to 9 with (C1) to (C3);
+* `NegligibleG` (Theorem `G`: the function `G` of Lemma `accounting` is negligible), Sections 4 and 5 with (C1).
+
+| File | Contents | State |
+|---|---|---|
+| `Kepler/Analytic/Reduction.lean` | Section 3: saturated packings (Zorn), Lemma `count` (1), Voronoi cells, Lemma `reduction` (`density_bound_of_G`), `kepler_of_G` | Lean verified |
+| `Kepler/Analytic/Constants.lean` | `h₀`, `L`, bounds for `σ₀`, `τ₀ > 0`, `m₂ > 0`, `8 m₁ - 96 m₂ = 4 √2` | Lean verified |
+| `Kepler/Analytic/Main.lean` | `MainEstimate`, `NegligibleG`, Lemma `accounting` (1), `kepler_of_main` | Lean verified |
+| `Kepler/Analytic/Geom/Simplex.lean` | Section 2: coordinates, `Δ = 4 det²`, the identities of Lemma `CM`, the dihedral angle and `dihV_eq_dihatn` | Lean verified (Lemma `CM` (1), (3)); the rest of Section 2 to do |
+
+What remains for a proof of `KeplerConjecture`: the hypotheses `MainEstimate` and `NegligibleG`, that is
+Sections 2 and 4 to 9 of the text, and the parts that (C1) to (C3) leave open: the completeness of the
+plane graph generation (for (C2)), the node bounds (`nodelp.py`), the step from each entry of (C1) and each
+row of (C3) to the geometric quantities it is about, and `ox3q1h.py`.
 
 ## (C1) Nonlinear inequalities
 

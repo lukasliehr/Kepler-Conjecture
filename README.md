@@ -74,8 +74,8 @@ measurements: [Lean/README.md](Lean/README.md).
 | (C1) nonlinear inequalities | **Lean verified**: the 823 statements of the prepared list and the 5 corner cases of the sharp inequalities, each a theorem (statements: [Lean/Kepler/Ineq/Statements.lean](Lean/Kepler/Ineq/Statements.lean)); 34.5 CPU-hours of kernel time. Not in Lean: the bookkeeping that Flyspeck's 23,237 cases cover the entries (not needed, the Lean statements are the entries themselves) and `ox3q1h.py` (Section 5). |
 | (C2) tame graphs | **Lean verified for the graphs of the generation**: a tame graph produced by the plane-graph generation from one of the four seeds is isomorphic to one of the 19,482 listed graphs (`Kepler.Tame.classification`); 19.2 CPU-hours. **Not Lean verified:** that every tame plane graph is produced by the generation (cited in the text), and the node bounds (`nodelp.py`). |
 | (C3) linear programs | **Lean verified**: every one of the 19,482 graphs is refuted by its tree of linear programs (`Kepler.LP.lp_claim`); 1.8 CPU-hours.  (C2) and (C3) combined: `Kepler.Tame.tame_refuted`. |
-| Section 3: reduction to a local inequality | in progress |
-| Section 2: geometry of simplices, angles, spherical polygons | not started |
+| Section 3: reduction to a local inequality | **Lean verified**: the Kepler conjecture follows from a negligible fcc-compatible function on every saturated packing (Lemma `reduction`, `Kepler.kepler_of_G`), hence from the main estimate and the negligibility of `G` (`Kepler.kepler_of_main`). Lemma `count` (2), used in Section 5, is not formalized yet. |
+| Section 2: geometry of simplices, angles, spherical polygons | in progress: Lemma `CM` (1) and (3) are Lean verified (Δ = 144 vol², and the dihedral angle equals the arctan formula `dihatn_x` of the list, `Kepler.dihV_eq_dihatn`) |
 | Sections 4–5: Marchal cells, cell and cluster inequalities | not started |
 | Section 6: the annulus, contravening packings, the plane graph | not started |
 | Section 7: the main estimate for faces | not started |
