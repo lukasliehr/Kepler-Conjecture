@@ -14,7 +14,8 @@ Lemma `G` (`Q4G`, `Local/QuadG.lean`) and the entries. Let `v` be such a minimiz
   decreases `τ` (`qs_lat`), contradicting minimality.
 * If `v 2` is straight, the reflection `qr v` (again a minimizer) has `v 3` straight.
 
-**`main_local_quad4`**: Theorem `main-local` (4) from the entries and Lemma `G`.
+**`main_local_quad4_of_G`**: Theorem `main-local` (4) from the entries and Lemma `G` (proved in
+`Local/QuadGProof.lean`).
 -/
 
 namespace Kepler
@@ -99,7 +100,7 @@ theorem q4M6str_of_G (h036 : Ineq.Entry0036) (h037 : Ineq.Entry0037) (h087 : Ine
 
 /-- **Theorem `main-local` (4)** (quadrilaterals with a protracted edge and diagonals `≥ √8`: `τ ≥ 0.477`) from the
 entries and Lemma `G` (`Q4G`). -/
-theorem main_local_quad4 (h057 : Ineq.Entry0057) (h095 : Ineq.Entry0095) (h087 : Ineq.Entry0087)
+theorem main_local_quad4_of_G (h057 : Ineq.Entry0057) (h095 : Ineq.Entry0095) (h087 : Ineq.Entry0087)
     (h019 : Ineq.Entry0019) (h212 : Ineq.Entry0212) (h034 : Ineq.Entry0034) (h203 : Ineq.Entry0203)
     (h036 : Ineq.Entry0036) (h037 : Ineq.Entry0037)
     (h083 : Ineq.Entry0083) (h080 : Ineq.Entry0080) (h081 : Ineq.Entry0081) (h078 : Ineq.Entry0078)
@@ -113,4 +114,4 @@ end Kepler
 
 #print axioms Kepler.qs_core
 #print axioms Kepler.q4M6str_of_G
-#print axioms Kepler.main_local_quad4
+#print axioms Kepler.main_local_quad4_of_G
