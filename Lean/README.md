@@ -1,0 +1,223 @@
+# Lean verification of the Kepler conjecture
+
+This folder is the Lean project (`Kepler`) that verifies the proof of this repository. It follows the route
+of `notes/LEAN_FEASIBILITY.md`: the three computer parts are checked by evaluation in the Lean kernel with
+checkers built on [Lean4CAP](https://github.com/lukasliehr/Lean4CAP), and the checkers are proved sound.
+
+*Lean verified* means: checked by the Lean kernel down to the axioms `propext`, `Classical.choice` and
+`Quot.sound`, without `native_decide` and without `sorry` (the standard of Lean4CAP).
+
+**Scope (decision of 3 December 2026):** the computer-assisted part, (C1) to (C3). The analytic part of the
+text is not formalized here so far.
+
+## State (3 December 2026, 21:30 server time)
+
+**Not Lean verified: the Kepler conjecture.** The three computer parts (C1), (C2), (C3) are Lean verified in the
+sense below; the analytic part is not formalized, and one statement that the text cites, the completeness of the
+generation of plane graphs, is outside (C2).
+
+| Part | State |
+|---|---|
+| Statement | `Kepler/Statement.lean`: `Kepler.KeplerConjecture`, Theorem 1.1 of the text. It compiles; it is not proved. |
+| (C1) nonlinear inequalities | **Lean verified**: for each of the 823 statements `Kepler.Ineq.Entry<index>` (the 807 entries of the prepared list and 16 further statements) and for the 5 corner cases `Kepler.Ineq.Corner<c>` a theorem `ineq` (modules `Kepler/Nonlinear/Gen/I<index>`, `CT<c>` on the server), each with the axioms `propext`, `Classical.choice`, `Quot.sound` only. Record: `work/summary_C1.txt` on the server (828 statements, no failure; 37,658 certificate files, 34.5 CPU-h of kernel time). |
+| (C2) tame graphs | **Lean verified, for the graphs of the generation**: `Kepler.Tame.classification` (`Kepler/Tame/Claim.lean`): a tame final graph that arises from the seed of a series `M = 3, 4, 5, 6` by the steps of the generation is isomorphic to one of the 19,482 graphs of the list. Axioms: the three standard ones. Record: `work/summary_C2.txt` on the server (9.4 million graphs of the search, 1,174 modules, no failure, 19.2 CPU-h of kernel time). **Not contained:** that every tame plane graph arises in the generation (cited by the text). |
+| (C3) linear programs | **Lean verified**: `Kepler.LP.lp_claim` (`Kepler/LP/Claim.lean`): every one of the 19,482 graphs of the list is refuted (Computation `comp:lp` of the text). Axioms: the three standard ones. 35,606 infeasible linear programs, 1.8 CPU-h of kernel time. |
+| (C2) and (C3) | **Lean verified**: `Kepler.Tame.tame_refuted` (`Kepler/Tame/Refuted.lean`): a tame final graph of the generation is isomorphic to a graph whose linear programs are refuted. Axioms: the three standard ones. |
+| Analytic part | Not in scope so far. |
+
+Kernel time of the three parts: 55.5 CPU-h. The modules were compiled with `scripts/build.py` (one `lean` process
+a module); a build with lake has not been run. Nothing of `Lean/` is committed.
+
+Not part of (C1) in Lean: the bookkeeping of `prepcheck.py` (the 23,237 cases of Flyspeck's list cover the
+entries; the Lean statements are about the entries themselves, so this step is not needed) and the program
+`ox3q1h.py` of Section 5 of the text. The theorems of (C1) are in one module per statement; a module that
+collects them, and a build with lake, do not exist yet.
+
+## For work on the analytic part
+
+The analytic proof may use the results of the computer parts as hypotheses without the checkers.
+
+* (C1): import `Kepler.Ineq.Statements` (it needs Mathlib and `Kepler/Nonlinear/MatanReal.lean`,
+  `AtanReal.lean` only). The functions are those of Flyspeck's list in the variables `x_i = y_i²`: for instance
+  `dihatn_x` is the dihedral angle in its arc tangent form, and the equality with the geometric quantity is
+  part of the analytic work (Lemma `CM` and Section 5 of the text). `hminus` is the number
+  `1.2317544220903043901` of Section 1.
+* (C3): `Kepler/LP/Sound.lean` (it needs Mathlib and the files `Basic` to `Check` of `Kepler/LP`):
+  `Refutable`, `Feasible`, `Refutable.not_realized`. To use the claim one shows, for the property "a
+  contravening packing realizes the branch": the deductions of `propagate` hold, one branch of every
+  applicable rule of `applySplit` is realized, and the point of the packing satisfies every row of `rowAt`
+  (the relations (L1) to (L5) of Section 9; all numbers are those of `lpmodel.py` times `cD`).
+* (C2): `Kepler/Tame/Claim.lean` (`classification`) and `Refuted.lean` (`tame_refuted`). To use them one
+  shows that the plane graph of a contravening packing is, up to an isomorphism, a final graph `g` with
+  `Reach M (seed M) g` (the completeness of the generation, for the choice of face and vertex of
+  `Kepler/Tame/Basic.lean`), and that it is `Tame` (Theorem `tame` of the text; the constants of `Tame` are at
+  most those of the text). `isoOK` then gives the graph of the list, and `archNum` its list of faces, for which
+  (C3) speaks.
+
+## (C1) Nonlinear inequalities
+
+An entry of the list is `∀ x ∈ B: f₁(x) < 0 ∨ … ∨ f_m(x) < 0` for a box `B ⊂ ℝ⁶`. The certificate of an entry
+is a tree of bisections of `B`; every leaf names a disjunct. The kernel evaluates the disjunct on the box of
+the leaf in Taylor-model arithmetic of order two in six variables and tests that it is negative.
+
+| File | Contents |
+|---|---|
+| `Kepler/Nonlinear/Kernel.lean` | kernel code: the operations on models, the test of a leaf, boxes, trees, constants, programs |
+| `Kepler/Nonlinear/Ext.lean`, `ExtSound.lean`, `MatanReal.lean` | sine, cosine (the series of Lean4CAP) and `matan` (its series on `[-1/8, 1/8]`, and `atan √u / √u`), extended programs, their soundness |
+| `Kepler/Nonlinear/KernelRfl.lean`, `Tree.lean`, `Parts.lean` | equality by reduction in the kernel; the test of a tree from the tests of its parts (`check_split` for small trees, `check_of_leaves` for large ones: the kernel computes the boxes of the parts) |
+| `GPat.lean`, `GPatSound.lean`, `GPatSem.lean`, `Six.lean` | the models of the pattern of kept slots, as a semantics of Lean4CAP |
+| `OpSound.lean`, `AtanReal.lean`, `AtanConst.lean`, `AtanSound.lean`, `ProgSound.lean`, `Entry.lean` | soundness of the operations, of programs, and the theorem of an entry (`entry_sound`) |
+| `Expr.lean`, `Validate.lean` | expressions in the functions of the list (`RExpr`); `validate`: a program computes an expression (tested in the kernel), `validate_sound` |
+| `Link.lean` | from the theorem of the checker to the statement of an entry: the named number, the box (`domOK`), the bodies (`entry_statement`) |
+| `Diff.lean`, `CornerValues.lean` | the corner cases: derivatives of expressions (`hasDerivAt_eval`), the corner of a box (`corner_le`), and the five values at the corners (proved by hand) |
+| `Kepler/Ineq/Functions.lean`, `Statements.lean`, `Kepler/Nonlinear/Lib.lean` | written by `certgen/linkgen.py`: the functions, the statements, and the expressions of the functions with their proof |
+| `Diag.lean` | evaluation of a certificate by `#eval` (a tool of the search) |
+| `certgen/ineqgen.py` | the entries as programs, and the modules of an entry: `P` (constants, programs, tests), `B` (the two forms of the programs agree), `C` (tests of parts of the tree), `D` (groups of parts, for large trees), `T` (the tree), `S` (the inequality for the programs) |
+| `certgen/linkgen.py` | the functions and the statements; the module `I<index>` of an entry: `ineq : Kepler.Ineq.Entry<index>` |
+| `certgen/cornergen.py`, `mkextra.py` | the corner cases (modules `CD`, `K`, `CT`); the further statements (`extra_table.txt`, `corner_table.txt`) |
+| `certgen/nlsearch.c` | the search for the trees (floating point, not a checker) |
+| `certgen/validate.py`, `selftest.py` | numerical tests of the generator (not proofs) |
+| `scripts/build.py`, `sync.sh`, `summary.py`, `phase_T.sh`, `phase_I.sh`, `phase_C.sh` | compilation on the server without lake, with a guard for its memory; the phases of the run |
+
+**How an entry is proved.** (1) `S<index>.sound`: at every point of the box of the checker the value
+`progVal` of some program is negative. (2) `I<index>.vals`: every program computes the body of the list
+(`validate`, in the kernel). (3) `I<index>.dom_ok`: the box of the checker contains the box of the list.
+(4) `ineq`: the statement in the functions of the list.
+
+**How a corner case is proved.** The body `f` vanishes at a corner of its box. `F` is `f` without calls. For
+every variable the derivative `F.diff k` has the sign of the flag on the box, and every condition of
+`F.obls` (a square root of a positive number, a denominator that is not zero) holds on the box: these are
+137 statements of the ordinary kind (each a single leaf). `corner_le` gives `F ≤ F(corner)`, and
+`CornerValues.lean` gives the value `0` at the corner.
+
+**Measured** (worldstream, Lean 4.33.0). All trees: 4,539,074 leaves in 37,658 certificate files, 34.5 CPU-h
+of kernel time (the cost table of `nlsearch.c` had predicted 37.3 CPU-h), no certificate failed. The statement
+of an entry (modules `S` and `I`) takes 3 to 6 s and 3.5 to 4 GB (the import of Mathlib).
+
+## (C3) Linear programs
+
+**Statement** (`Kepler/LP/Sound.lean`, `Claim.lean`). A branch of a graph is a list of faces (pieces) with
+their kinds and the classes of nodes and edges (`Branch`). Its linear program is the set of the rows
+`rowAt br id` for all row names `id`, with the bounds of the variables; `Feasible br`: some real point of the
+box satisfies all rows. `Refutable br`: the branch has a finite tree of branches, by the deductions
+(`propagate`) and the split rules (`applySplit`), every leaf of which is contradictory or not feasible.
+`lp_claim`: `Refutable (init g)` for every graph `g` of the list `Gen.archive`. `Refutable.not_realized` is
+the form in which the analytic part uses it.
+
+| File | Contents |
+|---|---|
+| `Kepler/LP/Basic.lean`, `Data.lean` | branches, variables, rows; the constants and the 120 inequality families of `body.mod` as natural numbers times the common denominator (`Data.lean` is written by `certgen/lpgen.py data`) |
+| `Model.lean` | the rows of a branch: `lpmodel.py` (`build`), with the rows `crossdiag` in every branch |
+| `Branch.lean` | `init`, `propagate`, `applySplit`: `lpbranch.py` |
+| `Check.lean` | the test of a leaf (`farkas`): the rows of the certificate are added up with their multipliers as packed numbers, then the maximum over the box is compared with the right side; the test of a tree (`checkT`); `Checked g` |
+| `Sound.lean` | `farkas_sound` (a branch that passes the test is not feasible), `refutable_of_checked` |
+| `Claim.lean` | `lp_claim` |
+| `RowTest.lean` | a test, not a part of the proof (written by `lpgen.py rowtest`): on 7 branches that have rows of all 156 kinds, every one of the 7,964 rows of `lpmodel.build` equals the row of `rowAt` with its name, and `rowAt` has no other rows |
+| `certgen/lpgen.py` | the certificates of `Certificates/LinearPrograms/certs` as Lean modules: a row is named instead of numbered, a large tree is cut into parts of at most 6 leaves |
+
+**Measured.** 19,482 graphs, 35,606 leaves with 6,150,124 rows, 22,813 theorems in 96 modules: 1.83 CPU-h,
+at most 1 GB a process. The theorems of a module are elaborated one after the other
+(`set_option Elab.async false`); otherwise the memory of the kernel adds up over a module.
+
+**The model in Lean and in Python.** The Lean statement is about the Lean model. That it is the model of
+`lpmodel.py` is tested, not proved (`RowTest.lean`); the certificates were found for the rows of `lpmodel.py`
+and pass for the rows of Lean.
+
+## (C2) Tame graphs
+
+**Statement** (`Kepler/Tame/Claim.lean`, `Refuted.lean`). The generation of plane graphs is that of
+`tamegen.c` (Nipkow, Bauer, Schultz): a partial plane graph (`PG`) has final and nonfinal faces; the first
+shortest nonfinal face is filled at its first vertex with the most faces by a new final face of 3 to `M`
+vertices, in all valid ways (`cand`). `Reach M (seed M) g`: the graph `g` arises from the seed of the series
+`M` by such steps. `Tame g` (`TameDef.lean`): Definition `tame` of the text for a final graph, with the
+constants of the list of Flyspeck. `classification`: a tame final graph that arises from the seed of a series
+`M = 3, 4, 5, 6` is isomorphic (`isoOK`: a bijection of the vertices that maps the faces onto the faces, up
+to rotation, with or without a reflection) to one of the 19,482 graphs of the list. `tame_refuted`: this
+graph of the list is a graph of the linear programs, and it is refuted there ((C2) and (C3) together).
+
+**The search** (`Basic.lean`, `Check.lean`). The kernel repeats the generation from the four seeds, and every
+graph of the tree carries a tag that the kernel checks: a vertex without an admissible completion (`killOK`);
+a set of vertices whose gains reach the target (`boundOK`, and `skipOK` for all candidates of a size); for a
+final graph: fewer than 13 vertices, a dual solution of its weight program (`dualOK`), or an isomorphism onto
+a graph of the list (`isoOK`). `Explored M s`: the tree below `s` is covered in this way.
+
+| File | Contents |
+|---|---|
+| `Kepler/Tame/Basic.lean` | partial plane graphs, the seed, the choice of face and vertex, a candidate |
+| `Archive.lean`, `Data.lean` | written by `certgen/tamegen.py data`: the 19,482 graphs of the list as numbers (in the order and with the faces of `Kepler.LP.Gen.archive`), the tables of gains and of candidates |
+| `Check.lean` | the tests, the walk (`explore`), `Explored`, `explored_of_checkP` (the walk is correct with respect to `Explored`) |
+| `Lemmas.lean`, `Step.lean`, `Count.lean` | the kernel code in terms of lists; what a step does (`cand_spec`); the data of a vertex; the loop of the bound (`setGain_spec`) |
+| `GainTable.lean` | the table of gains is right (`tab_sound`): an evaluation of all entries against all later types of a vertex |
+| `Reach.lean` | well formed graphs; below a graph its final faces persist, a vertex without nonfinal faces keeps its faces, the number of faces at a vertex does not decrease (`reach_facts`) |
+| `Weights.lean`, `TameDef.lean`, `Dual.lean` | weights of faces; `Tame`; a final graph with a dual solution is not tame (`dual_sound`) |
+| `Sound.lean` | `kill_sound`, `bound_core`, `skip_sound`, and `explored_sound`: every tame final graph below an explored graph is isomorphic to a graph of the list |
+| `Seed.lean`, `Claim.lean` | the seeds are well formed; `classification` |
+| `ArchNum.lean`, `Refuted.lean` | the number of a graph given by its faces; `tame_refuted` |
+| `certgen/tamegen.py` | the search with the tags, the dual solutions (exact simplex), the isomorphisms (canonical forms), a replay of every part of a certificate, the modules; `tamedbg.py`: one statement for every tag of a part |
+
+**The search in numbers.** It is the search of `explore/lean_feasibility/tame/tame_ref.py` without the
+normalization of the seed (so no symmetry argument is needed): 29,145, 806,783, 7,355,017 and 1,206,573
+graphs for `M = 3, 4, 5, 6` (9,397,518 in all), 569,957 final graphs: 358,172 isomorphisms onto the list,
+4,230 dual solutions, 207,555 graphs with fewer than 13 vertices; 14.7 million vertices without a completion,
+18.2 million bounds, 8.4 million bounds for a size. The certificates are 183,931 theorems in 1,174 modules
+(429 MB): 19.2 CPU-h of kernel time, at most 1 GB a process (the tree above the units of the series 5:
+2.3 GB). The link to the graphs of the linear programs (`Gen/Link*.lean`, 19,482 evaluations): 0.5 CPU-h.
+
+**What (C2) does not contain.** The completeness of the generation: every tame plane graph is isomorphic to a
+final graph that arises from a seed, for the choice of face and vertex of `Basic.lean` (the first shortest
+nonfinal face, its first vertex with the most faces). The text cites the completeness theorem of the Isabelle
+development of Nipkow, Bauer and Schultz, which is stated for their choice (the vertex of least height); that
+the choice does not matter is part of that theory and not proved here. `Tame` has the conditions of Definition
+`tame` on the numbers of vertices and faces at a vertex and on the weights; the shape of the graph is the
+business of the generation.
+
+## Runs
+
+On the server (`Kepler-Verification/Lean`), 3 December 2026:
+
+1. (C1) `scripts/phase_T.sh`, `phase_I.sh`, `phase_C.sh`: ended 18:40. All certificate files passed. The trees
+   of the entries 107 and 197 first failed to compile (the code generator ran out of its limit on a tree of
+   one megabyte; it is `noncomputable` now) and were rebuilt (`work/build_T4.log`). `work/summary_C1.txt`.
+2. (C3) `scripts/phase_LP.sh`: ended 18:21, `work/build_LP.log`, no failure.
+3. (C2) `scripts/phase_tame.sh`: started 18:45. The kernel rejected two parts of the first run. Every single
+   tag of such a part passes (`certgen/tamedbg.py`); the defect was in the format of the certificate: a tag
+   "the sizes from `n` on are skipped" of a graph was read as a tag of the last graph below it when that graph
+   has no candidate of the size `n`. `tamegen.py` now writes such a skip candidate by candidate (17 places in
+   9.4 million graphs) and replays every part with a mirror of the walk of Lean before it writes it. Restarted
+   at 19:07 for the changed modules (`TAME_KEEP=1`), ended 21:28: no failure (`work/build_tame.log`; first
+   run: `work/build_tame_run1.log`). `scripts/phase_tame_final.sh` then built `Kepler.Tame.Refuted` and wrote
+   `work/summary_C2.txt`. One module (`U5_09_0003`) was being compiled when the first run was stopped and has
+   no line in the logs; it was compiled again separately and the result is identical byte for byte.
+
+Defects that the runs found and that are repaired: `build.py` read only the first 20 kB of the imports of a
+module; the elaborator ran out of its limit when joining the parts of large trees (`Parts.lean` now); the code
+generator on large literals (above); the ambiguous tag of (C2) (above). No certificate of (C1) or (C3) was
+wrong.
+
+## Build
+
+On a machine with the built libraries of Lean4CAP (the server of the runs):
+
+```
+scripts/sync.sh                  # copy this folder to the server (Kepler-Verification/Lean)
+python3 certgen/mkextra.py                               # extra_table.txt, corner_table.txt
+python3 certgen/ineqgen.py probs work                    # the problems of the search
+certgen/search_all.sh work p0 -maxnodes 200000           # the trees (work/certs); or unpack them:
+                                                         #   tar xJf certs/nl_trees.tar.xz -C work
+bash scripts/phase_T.sh; bash scripts/phase_I.sh         # modules, kernel run, statements
+python3 certgen/cornergen.py probs work                  # the statements of the corner cases, then their
+                                                         # trees with nlsearch, then scripts/phase_C.sh
+python3 certgen/lpgen.py data Kepler/LP/Data.lean        # (C3): the data of the model
+bash scripts/phase_LP.sh                                 # (C3): modules from the certificates, kernel run
+python3 certgen/tamegen.py data Kepler/Tame              # (C2): the list as numbers, the tables
+bash scripts/phase_tame.sh                               # (C2): the search, its modules, kernel run
+python3 certgen/tamegen.py all Kepler/Tame/Gen           # (C2): the module that collects the four series
+python3 certgen/tamegen.py link Kepler/Tame/Gen          # (C2), (C3): the graphs of the list are those of (C3)
+bash scripts/phase_tame_final.sh                         # `Kepler.Tame.Refuted`, work/summary_C2.txt
+```
+
+Modules with many kernel theorems are compiled with one thread (`LEAN_NUM_THREADS=1`) and
+`set_option Elab.async false`: the memory of a kernel evaluation is then returned before the next one.
+
+`lakefile.toml` names the two dependencies (Lean4CAP, Mathlib) with their revisions; a build with lake has not
+been run yet.

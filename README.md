@@ -2,8 +2,9 @@
 
 This repository contains a condensed, self-contained proof of the Kepler conjecture, in the
 revised form of Hales's proof developed in the Flyspeck project, together with independent
-computer certificates for its computational part.  A Lean 4 formalization is planned and not yet
-part of the repository.
+computer certificates for its computational part.  The folder [Lean](Lean) is a Lean 4
+formalization in progress: the three computer parts (C1)–(C3) are verified in the Lean kernel; the
+analytic part is not formalized yet (see [Lean/README.md](Lean/README.md)).
 
 ![The twelve balls that touch a ball in the face-centred cubic packing, radially projected to the sphere: a plane graph with 8 triangles and 6 squares.](Visualization/fcc_contact_graph.svg)
 
@@ -64,6 +65,7 @@ taken from the Flyspeck repository (commit `32948714`, MIT licence, see
 | [AnalyticArguments](AnalyticArguments) | The proof (TeX and PDF): all arguments, the precise statements of the computations, and the derivations of the combined statements from the inequality list. |
 | [Certificates](Certificates) | Programs, input data, certificates and results of the three computations (C1)–(C3), one folder each, with READMEs describing formats and reruns. |
 | [Visualization](Visualization) | The figure above and the program that writes it. |
+| [Lean](Lean) | The Lean 4 project: checkers in the Lean kernel for (C1)–(C3), their soundness proofs, and the generators of the kernel certificates. |
 
 ## Reproducing
 

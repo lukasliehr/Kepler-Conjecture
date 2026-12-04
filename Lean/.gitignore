@@ -1,0 +1,9 @@
+# build output and the toolchain packages
+build/
+.lake/
+# generated modules (written on the server by certgen/*.py from the certificates)
+Kepler/Nonlinear/Gen/
+Kepler/LP/Gen/
+Kepler/Tame/Gen/
+Kepler/LP/RowTest.lean
+Kepler/Tame/Dbg.lean
