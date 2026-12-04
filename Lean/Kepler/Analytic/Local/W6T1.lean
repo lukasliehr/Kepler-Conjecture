@@ -3,8 +3,9 @@ import Kepler.Analytic.Local.W6T1A
 /-!
 # Lemma `6T1` for weakly convex hexagons (Section 7)
 
-**`p6T1w_of`**: `P6T1w` (`Local/W6T1Stmt.lean`) from the entries of `6T1`, the slicing of a weakly convex hexagon
-(`hsplit`: `τ = τ(T₁) + τ(T₃) + τ(T₅) + τ(C)` with the dihedral angles, `w6G`) and `det(v 0, v 2, v 4) > 0` (`hC`).
+**`p6T1w_one`**: `τ ≥ 0.712` for a weakly convex hexagon with all edges `2` (`P6T1w`, `Local/W6T1Stmt.lean`), from the
+entries of `6T1`, its slicing (`hs`: `τ = τ(T₁) + τ(T₃) + τ(T₅) + τ(C)` with the dihedral angles, `w6G`) and
+`det(v 0, v 2, v 4) > 0` (`hdC`).
 The proof is that of `p6T1` (`Local/Hex6T1.lean`): the outer simplices are in regimes, flat or not (`w6_outer`);
 each has `τ ≥ -σ₀`, so `σ(C) < 0.712 + 4σ₀ < π` and `𝒜(C) > 0` by Eriksson's formula (`h6_eulerA_pos`); the
 `35` entries `7550003505 a b c` (`h6_sym`) give `τ > 0.712`.
@@ -41,18 +42,15 @@ theorem w6_sep {p q : R3} (hp : 2 ≤ ‖p‖ ∧ ‖p‖ ≤ 2 * h0) (hq : 2 �
   have h2 : 9.0601 ≤ dist p q ^ 2 := by nlinarith
   linarith
 
-/-- **Lemma `6T1` for weakly convex hexagons**, from the slicing and `det(v 0, v 2, v 4) > 0`. -/
-theorem p6T1w_of (h125 : Ineq.Entry0125) (h030 : Ineq.Entry0030) (h185 : Ineq.Entry0185) (h820 : Ineq.Entry0820)
+/-- **Lemma `6T1` for one weakly convex hexagon**, given its slicing and `det(v 0, v 2, v 4) > 0`. -/
+theorem p6T1w_one (h125 : Ineq.Entry0125) (h030 : Ineq.Entry0030) (h185 : Ineq.Entry0185) (h820 : Ineq.Entry0820)
     (h821 : Ineq.Entry0821) (h822 : Ineq.Entry0822) (h224 : Ineq.Entry0224) (h135 : Ineq.Entry0135)
-    (H : H6Ents)
-    (hsplit : ∀ v ∈ PG 6 loP hiP6 3.01, tauD v 6 = w6G (v 1) (v 0) (v 2) + w6G (v 3) (v 2) (v 4) +
-      w6G (v 5) (v 4) (v 0) + w6G (v 0) (v 2) (v 4))
-    (hC : ∀ v ∈ PG 6 loP hiP6 3.01, 0 < det3 (v 0) (v 2) (v 4)) : P6T1w := by
-  intro v hv he
+    (H : H6Ents) {v : ℕ → R3} (hv : v ∈ PG 6 loP hiP6 3.01) (he : ∀ i, dist (v i) (v (i + 1)) = 2)
+    (hs : tauD v 6 = w6G (v 1) (v 0) (v 2) + w6G (v 3) (v 2) (v 4) + w6G (v 5) (v 4) (v 0) + w6G (v 0) (v 2) (v 4))
+    (hdC : 0 < det3 (v 0) (v 2) (v 4)) : 0.712 ≤ tauD v 6 := by
   by_contra hτ
   push Not at hτ
   have v6 : v 6 = v 0 := hv.1 0
-  have hs := hsplit v hv
   -- (c) the three outer simplices
   obtain ⟨⟨r1, h1, c1, t1⟩, g1⟩ := w6_outer h030 h185 h820 h821 h822 h224 h135 h125 hv he 0
   obtain ⟨⟨r3, h3, c3, t3⟩, g3⟩ := w6_outer h030 h185 h820 h821 h822 h224 h135 h125 hv he 2
@@ -73,7 +71,6 @@ theorem p6T1w_of (h125 : Ineq.Entry0125) (h030 : Ineq.Entry0030) (h185 : Ineq.En
     rw [v6, norm_sub_rev (v 0) (v 4), h6RegB_comm r5 (‖v 4‖ ^ 2)]
   rw [v6] at e5
   -- (b) `𝒜(C) > 0`
-  have hdC := hC v hv
   have eC : tauTri (sx (v 0) (v 2) (v 4)) = w6G (v 0) (v 2) (v 4) := w6G_eq hdC.ne'
   have n0 := hv.2.1 0
   have n2 := hv.2.1 2
@@ -135,4 +132,4 @@ theorem p6T1w_of (h125 : Ineq.Entry0125) (h030 : Ineq.Entry0030) (h185 : Ineq.En
 end Kepler
 
 #print axioms Kepler.w6_solA
-#print axioms Kepler.p6T1w_of
+#print axioms Kepler.p6T1w_one
