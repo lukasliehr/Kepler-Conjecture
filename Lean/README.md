@@ -77,12 +77,15 @@ KeplerConjecture`** (Lean verified, three axioms). The two hypotheses are the tw
 | `Kepler/Analytic/Graph/Face.lean` | convexity of a face, the face as the union of its fan, no edge in its interior, its area `Σ∠ − (k−2)π` (`Walk.solid_wcone`) | Lean verified |
 | `Kepler/Analytic/Graph/Cover.lean` | the faces (orbits of darts); disjoint interiors (`fint_disjoint`); they cover `ℝ³` (`cover`); their solid angles add up to `4π` (`sum_solid`); Euler's formula (`euler`) | Lean verified |
 | `Kepler/Analytic/Annulus/Graph.lean` | the plane graph of a packing (`pgraph`, Lemma `planar`: `pgraph_pre`); the weight `τ`; Lemma `target` (`target`) | Lean verified |
+| `Kepler/Analytic/Annulus/Contra.lean` | Lemma `contravening` from Lemma `13-15` (`exists_contravening`); `kepler_of_parts`: `KeplerConjecture` from `Lemma1315`, `NoContravening` and `NegligibleG` | Lean verified |
 | `Kepler/Analytic/Geom/Girard.lean` | `solid K = 3 vol(K ∩ B(0,1))`; the solid angle of the dihedral wedge of a simplex is `2 dihV` (`solid_wedgeA`); **Girard's formula** for a trihedral cone (`solid_triCone`, Lemma `CM` (5)) | Lean verified |
 
-What remains for a proof of `KeplerConjecture`: the hypotheses `MainEstimate` and `NegligibleG`, that is
-Sections 2 and 4 to 9 of the text, and the parts that (C1) to (C3) leave open: the completeness of the
-plane graph generation (for (C2)), the node bounds (`nodelp.py`), the step from each entry of (C1) and each
-row of (C3) to the geometric quantities it is about, and `ox3q1h.py`.
+What remains for a proof of `KeplerConjecture`: by `Kepler.kepler_of_parts` (Lean verified) it follows from three
+statements, `Lemma1315` (Lemma `13-15` of the text), `NoContravening` (there is no contravening packing: Sections 7
+to 9 with the computer parts) and `NegligibleG` (Sections 4 and 5). Still open inside them: Lemma `13-15` (with
+Lemma `disks` and Lemma `poly-area`), Sections 4, 5, 7, 8, 9, and the parts that (C1) to (C3) leave open: the
+completeness of the plane graph generation (for (C2)), the node bounds (`nodelp.py`), the step from each entry of
+(C1) and each row of (C3) to the geometric quantities it is about, and `ox3q1h.py`.
 
 ## (C1) Nonlinear inequalities
 
