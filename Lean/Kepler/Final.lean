@@ -681,6 +681,7 @@ import Kepler.Nonlinear.Gen.CT4
 import Kepler.Analytic.Marchal.ClMain
 import Kepler.Analytic.Local.P5eMain
 import Kepler.Analytic.Local.M78M8
+import Kepler.Analytic.Local.M7Main
 import Kepler.Analytic.Local.Hex6T1
 import Kepler.Nonlinear.Gen.CT2
 import Kepler.Nonlinear.Gen.I0000
@@ -1149,9 +1150,17 @@ theorem kepler_of_open7 (hM7 : Q4M7) (h5s : P5str) (h6s : P6str) : KeplerConject
     P0031.ineq P0097.ineq P0108.ineq P0101.ineq P0040.ineq P0022.ineq P0000.ineq P0010.ineq P0211.ineq P0005.ineq
     P0126.ineq P0140.ineq P0131.ineq P0090.ineq P0134.ineq P0125.ineq hM7 hM8 hT6 h5s h6s)
 
+/-- **The Kepler conjecture from the two remaining claims of Section 7**: the straight vertices at the minimizers
+of `5M2` and of the hexagons (`P5str`, `P6str`); the quadrilateral system `4M7` is `m7_q4M7`. -/
+theorem kepler_of_str (h5s : P5str) (h6s : P6str) : KeplerConjecture :=
+  kepler_of_open7 (m7_q4M7 P0057.ineq P0065.ineq P0087.ineq P0019.ineq P0132.ineq P0134.ineq P0125.ineq
+    P0212.ineq P0034.ineq P0203.ineq P0036.ineq P0037.ineq P0083.ineq P0080.ineq P0081.ineq P0078.ineq P0079.ineq
+    P0030.ineq P0185.ineq P0820.ineq P0821.ineq P0822.ineq) h5s h6s
+
 end Kepler
 
 #print axioms Kepler.kepler_of_open
 #print axioms Kepler.kepler_of_local_cells
 #print axioms Kepler.kepler_of_main_local
 #print axioms Kepler.kepler_of_open7
+#print axioms Kepler.kepler_of_str
