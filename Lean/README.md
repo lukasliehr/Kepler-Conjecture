@@ -76,6 +76,7 @@ KeplerConjecture`** (Lean verified, three axioms). The two hypotheses are the tw
 | `Kepler/Analytic/Graph/Walk.lean` | darts, facial walks (`walk_of_dart`), statement (F) of the proof of Lemma `faces` (`Walk.fan`) | Lean verified |
 | `Kepler/Analytic/Graph/Face.lean` | convexity of a face, the face as the union of its fan, no edge in its interior, its area `Σ∠ − (k−2)π` (`Walk.solid_wcone`) | Lean verified |
 | `Kepler/Analytic/Graph/Cover.lean` | the faces (orbits of darts); disjoint interiors (`fint_disjoint`); they cover `ℝ³` (`cover`); their solid angles add up to `4π` (`sum_solid`); Euler's formula (`euler`) | Lean verified |
+| `Kepler/Analytic/Graph/Orbit.lean` | The rotation at a node is one cycle (`GGraph.rot_one_cycle`) | Lean verified |
 | `Kepler/Analytic/Annulus/Graph.lean` | the plane graph of a packing (`pgraph`, Lemma `planar`: `pgraph_pre`); the weight `τ`; Lemma `target` (`target`) | Lean verified |
 | `Kepler/Analytic/Annulus/Disks.lean` | Lemma `disks` (`disks`), the angle between two points of a packing (`angle_ge_gdisk`) | Lean verified |
 | `Kepler/Analytic/Geom/PolyArea.lean` | volumes in cylindrical coordinates for regions depending on the angle; Lemma `poly-area` (`poly_area`, cone form) | Lean verified |
