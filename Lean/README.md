@@ -68,6 +68,8 @@ KeplerConjecture`** (Lean verified, three axioms). The two hypotheses are the tw
 | `Kepler/Analytic/Constants.lean` | `h₀`, `L`, bounds for `σ₀`, `τ₀ > 0`, `m₂ > 0`, `8 m₁ - 96 m₂ = 4 √2` | Lean verified |
 | `Kepler/Analytic/Main.lean` | `MainEstimate`, `NegligibleG`, Lemma `accounting` (1), `kepler_of_main` | Lean verified |
 | `Kepler/Analytic/Geom/Simplex.lean` | Section 2: coordinates, `Δ = 4 det²`, the identities of Lemma `CM`, the dihedral angle and `dihV_eq_dihatn` | Lean verified (Lemma `CM` (1), (3)); the rest of Section 2 to do |
+| `Kepler/Analytic/Geom/Cyl.lean` | orthonormal frames; cylindrical coordinates preserve volume; polar coordinates; the volume of an angular wedge of the unit ball is `(2/3)·(angle)` | Lean verified |
+| `Kepler/Analytic/Geom/Girard.lean` | `solid K = 3 vol(K ∩ B(0,1))`; the solid angle of the dihedral wedge of a simplex is `2 dihV` (`solid_wedgeA`); **Girard's formula** for a trihedral cone (`solid_triCone`, Lemma `CM` (5)) | Lean verified |
 
 What remains for a proof of `KeplerConjecture`: the hypotheses `MainEstimate` and `NegligibleG`, that is
 Sections 2 and 4 to 9 of the text, and the parts that (C1) to (C3) leave open: the completeness of the

@@ -1,6 +1,6 @@
 import Kepler.Analytic.Reduction
 import Kepler.Analytic.Constants
-import Kepler.Analytic.Geom.Simplex
+import Kepler.Analytic.Geom.Girard
 
 /-!
 # The structure of the proof
@@ -52,3 +52,5 @@ end Kepler
 
 #print axioms Kepler.kepler_of_main
 #print axioms Kepler.dihV_eq_dihatn
+#print axioms Kepler.solid_triCone
+#print axioms Kepler.solid_wedgeA
