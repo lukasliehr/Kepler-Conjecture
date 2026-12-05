@@ -22,23 +22,19 @@ namespace KeplerConjecture
 /-- Three-dimensional Euclidean space. -/
 abbrev R3 : Type := EuclideanSpace ℝ (Fin 3)
 
-/-- A packing of congruent balls of radius `R`, given by the set `V` of their centres: distinct centres have
-distance at least `2R`, so the open balls `B(v, R)`, `v ∈ V`, are disjoint. -/
+/-- A packing of congruent balls of radius `R` given by the set `V` of their centers. -/
 def IsBallPacking (R : ℝ) (V : Set R3) : Prop :=
   ∀ u ∈ V, ∀ v ∈ V, u ≠ v → 2 * R ≤ dist u v
 
-/-- The density of the packing in the ball `B(x, r)`: the fraction of the volume of `B(x, r)` that the balls
-`B(v, R)`, `v ∈ V`, cover. Here `volume` is the Lebesgue measure and `ball x r` is the open ball. -/
+/-- The density of the packing in the ball `B(x, r)` -/
 def ballDensity (R : ℝ) (V : Set R3) (x : R3) (r : ℝ) : ℝ :=
   (volume (ball x r ∩ ⋃ v ∈ V, ball v R)).toReal / (volume (ball x r)).toReal
 
-/-- The density of the packing: the upper limit of its density in `B(x, r)` as `r → ∞`. The values of
-`ballDensity` lie in `[0, 1]`, so `limsup` is the usual upper limit. -/
+/-- The density of the packing: the upper limit of its density in `B(x, r)` as `r → ∞`. -/
 def packingDensity (R : ℝ) (V : Set R3) (x : R3) : ℝ :=
   limsup (ballDensity R V x) atTop
 
-/-- The face-centred cubic packing of balls of radius `R`: the centres `R √2 (a, b, c)` with `a, b, c ∈ ℤ` and
-`a + b + c` even. Here `!₂[x, y, z]` is the point of `R3` with coordinates `(x, y, z)`. -/
+/-- The face-centred cubic packing of balls of radius `R`. -/
 def fcc (R : ℝ) : Set R3 :=
   {p | ∃ a b c : ℤ, Even (a + b + c) ∧ p = (R * √2) • !₂[(a : ℝ), b, c]}
 
@@ -50,8 +46,7 @@ theorem kepler_conjecture :
       packingDensity R V x ≤ packingDensity R (fcc R) x) := by
   sorry
 
-/-- **Theorem 2** (Hales, *Dense Sphere Packings: A Blueprint for Formal Proofs*, Cambridge University Press
-(2012)). -/
+/-- **Theorem 2.**-/
 theorem kepler_conjecture_quantitative :
     ∀ V : Set R3, IsBallPacking 1 V →
       ∃ c : ℝ, ∀ r : ℝ, 1 ≤ r → ballDensity 1 V 0 r ≤ π / √18 + c / r := by
