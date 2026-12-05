@@ -19,9 +19,10 @@ This module contains the definitions and the statement only, so that it can be r
   `a + b + c` even (`fcc`).
 
 `KeplerConjectureHales` states: the face-centred cubic packing is a packing, its density in `B(x, r)` tends to
-`π / √18`, and no packing has a larger density, for every radius `R` and every centre `x`. It is proved as
-`Kepler.kepler_conjecture` in `Kepler/Main.lean`, from the quantitative form `Kepler.KeplerConjecture` of
-`Kepler/Statement.lean`.
+`π / √18`, and no packing has a larger density, for every radius `R` and every centre `x`. It follows from the
+quantitative form `Kepler.KeplerConjecture` of `Kepler/Statement.lean` by `Kepler.hales_of_kepler`
+(`Kepler/Analytic/Hales/Density.lean`). The two forms are Theorems 1 and 2 of `Showcase.lean`, proved in
+`Showcase_WithProofs.lean`.
 -/
 
 namespace Kepler

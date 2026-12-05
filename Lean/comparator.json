@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Showcase",
+  "solution_module": "Showcase_WithProofs",
+  "theorem_names": [
+    "KeplerConjecture.kepler_conjecture",
+    "KeplerConjecture.kepler_conjecture_quantitative"
+  ],
+  "definition_names": [
+    "KeplerConjecture.R3",
+    "KeplerConjecture.IsBallPacking",
+    "KeplerConjecture.ballDensity",
+    "KeplerConjecture.packingDensity",
+    "KeplerConjecture.fcc"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

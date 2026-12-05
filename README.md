@@ -1,74 +1,84 @@
 # The Kepler conjecture
 
-This repository contains a condensed, self-contained proof of the Kepler conjecture, in the
-revised form of Hales's proof developed in the Flyspeck project, together with independent
-computer certificates for its computational part.  The folder [Lean](Lean) is a Lean 4
-formalization of the whole proof: the Kepler conjecture, in the form stated by Hales, is checked by the
-Lean kernel down to the three standard axioms (details in [STATUS.md](STATUS.md)).
+This repository contains a formalization in Lean 4 of Hales's proof of the Kepler conjecture developed in the
+Flyspeck project, together with independent computer certificates for its computational part, computed with
+programs written in C and Python.
 
 ![The twelve balls that touch a ball in the face-centred cubic packing, radially projected to the sphere: a plane graph with 8 triangles and 6 squares.](Visualization/fcc_contact_graph.svg)
 
 ## The theorem
 
-Hales, *A proof of the Kepler conjecture*, Ann. of Math. 162 (2005), Theorem 1.1:
+**Theorem 1** (Hales, *A proof of the Kepler conjecture*, Ann. of Math. 162 (2005)). No packing of congruent balls
+in Euclidean three space has density greater than that of the face-centered cubic packing.  This density is
+$\pi/\sqrt{18}\approx 0.74$.
 
-> **The Kepler conjecture.** No packing of congruent balls in Euclidean three space has density greater
-> than that of the face-centered cubic packing.  This density is $\pi/\sqrt{18}\approx 0.74$.
+**Theorem 2** (Hales, *Dense Sphere Packings: A Blueprint for Formal Proofs*, Cambridge University Press (2012)).
+For every packing of unit balls in Euclidean three space there is a constant $c$ such that for all $r\ge1$ the
+balls cover at most the fraction $\pi/\sqrt{18}+c/r$ of the ball of radius $r$ about the origin.
 
-Precisely: a packing of congruent balls of radius $R>0$ is given by the set $V\subset\mathbb{R}^3$ of their
-centres, with $\lvert u-v\rvert\ge 2R$ for all distinct $u,v\in V$.  Its density in the ball $B(x,r)$ is the
-fraction $\delta_R(V,x,r)$ of $B(x,r)$ covered by the balls $B(v,R)$, $v\in V$, and the density of the packing
-is the upper limit $\limsup_{r\to\infty}\delta_R(V,x,r)$.  The face-centred cubic packing has the centres
-$R\sqrt2\,\{(a,b,c)\in\mathbb{Z}^3 : a+b+c\text{ even}\}$, and its density in $B(x,r)$ tends to $\pi/\sqrt{18}$.
-The theorem says that every packing has density at most $\pi/\sqrt{18}$, for every radius $R$ and every centre $x$.
+<table><tr><td>
 
-## The Lean theorem
+**Dependencies:** The proofs of Theorems 1 and 2 in
+[Lean/Showcase_WithProofs.lean](Lean/Showcase_WithProofs.lean) compile and depend only on `propext`,
+`Classical.choice` and `Quot.sound`.
 
-This statement is Lean verified: `Kepler.kepler_conjecture` ([Lean/Kepler/Main.lean](Lean/Kepler/Main.lean))
-is checked by the Lean kernel and depends only on the three standard axioms (`#print axioms
-Kepler.kepler_conjecture` gives `[propext, Classical.choice, Quot.sound]`).  The statement, from
-[Lean/Kepler/StatementHales.lean](Lean/Kepler/StatementHales.lean), with `R3 = EuclideanSpace ℝ (Fin 3)` and
-`volume` the Lebesgue measure:
+</td></tr></table>
+
+## The Lean theorems
+
+`kepler_conjecture` and `kepler_conjecture_quantitative` are the Lean formulations of Theorems 1 and 2.  The
+following declarations are from [Lean/Showcase.lean](Lean/Showcase.lean), which contains all definitions that the
+statements use and imports only Mathlib.
 
 ```lean
-/-- A packing of congruent balls of radius `R`, given by the set `V` of their centres: any two centres have
-distance at least `2R`, that is, the open balls `B(v, R)`, `v ∈ V`, are disjoint. -/
+/-- Three-dimensional Euclidean space. -/
+abbrev R3 : Type := EuclideanSpace ℝ (Fin 3)
+
+/-- A packing of congruent balls of radius `R`, given by the set `V` of their centres: distinct centres have
+distance at least `2R`, so the open balls `B(v, R)`, `v ∈ V`, are disjoint. -/
 def IsBallPacking (R : ℝ) (V : Set R3) : Prop :=
   ∀ u ∈ V, ∀ v ∈ V, u ≠ v → 2 * R ≤ dist u v
 
-/-- The density of the packing in the ball `B(x, r)`. -/
-noncomputable def ballDensity (R : ℝ) (V : Set R3) (x : R3) (r : ℝ) : ℝ :=
+/-- The density of the packing in the ball `B(x, r)`: the fraction of the volume of `B(x, r)` that the balls
+`B(v, R)`, `v ∈ V`, cover. Here `volume` is the Lebesgue measure and `ball x r` is the open ball. -/
+def ballDensity (R : ℝ) (V : Set R3) (x : R3) (r : ℝ) : ℝ :=
   (volume (ball x r ∩ ⋃ v ∈ V, ball v R)).toReal / (volume (ball x r)).toReal
 
-/-- The density of the packing: the upper limit of its density in `B(x, r)` as `r → ∞`. -/
-noncomputable def packingDensity (R : ℝ) (V : Set R3) (x : R3) : ℝ :=
+/-- The density of the packing: the upper limit of its density in `B(x, r)` as `r → ∞`. The values of
+`ballDensity` lie in `[0, 1]`, so `limsup` is the usual upper limit. -/
+def packingDensity (R : ℝ) (V : Set R3) (x : R3) : ℝ :=
   limsup (ballDensity R V x) atTop
 
-/-- The face-centred cubic packing: the centres `R √2 (a, b, c)` with `a, b, c ∈ ℤ` and `a + b + c` even. -/
+/-- The face-centred cubic packing of balls of radius `R`: the centres `R √2 (a, b, c)` with `a, b, c ∈ ℤ` and
+`a + b + c` even. Here `!₂[x, y, z]` is the point of `R3` with coordinates `(x, y, z)`. -/
 def fcc (R : ℝ) : Set R3 :=
-  {p | ∃ a b c : ℤ, Even (a + b + c) ∧ p = (R * Real.sqrt 2) • WithLp.toLp 2 ![(a : ℝ), b, c]}
+  {p | ∃ a b c : ℤ, Even (a + b + c) ∧ p = (R * √2) • !₂[(a : ℝ), b, c]}
 
-/-- **The Kepler conjecture** as stated by Hales. -/
-def KeplerConjectureHales : Prop :=
-  (∀ R : ℝ, 0 < R → IsBallPacking R (fcc R)) ∧
-  (∀ R : ℝ, 0 < R → ∀ x : R3, Tendsto (ballDensity R (fcc R) x) atTop (𝓝 (Real.pi / Real.sqrt 18))) ∧
-  (∀ R : ℝ, 0 < R → ∀ V : Set R3, IsBallPacking R V → ∀ x : R3,
-    packingDensity R V x ≤ packingDensity R (fcc R) x)
+/-- **Theorem 1** (Hales, *A proof of the Kepler conjecture*, Ann. of Math. 162 (2005)). -/
+theorem kepler_conjecture :
+    (∀ R : ℝ, 0 < R → IsBallPacking R (fcc R)) ∧
+    (∀ R : ℝ, 0 < R → ∀ x : R3, Tendsto (ballDensity R (fcc R) x) atTop (𝓝 (π / √18))) ∧
+    (∀ R : ℝ, 0 < R → ∀ V : Set R3, IsBallPacking R V → ∀ x : R3,
+      packingDensity R V x ≤ packingDensity R (fcc R) x)
 
-theorem Kepler.kepler_conjecture : KeplerConjectureHales
+/-- **Theorem 2** (Hales, *Dense Sphere Packings: A Blueprint for Formal Proofs*, Cambridge University Press
+(2012)). -/
+theorem kepler_conjecture_quantitative :
+    ∀ V : Set R3, IsBallPacking 1 V →
+      ∃ c : ℝ, ∀ r : ℝ, 1 ≤ r → ballDensity 1 V 0 r ≤ π / √18 + c / r
 ```
 
-The three parts say: the face-centred cubic arrangement is a packing; its density in `B(x, r)` tends to
-`π / √18`; and no packing of congruent balls has a larger density, for every radius `R` and every centre `x`.
-The values of `ballDensity` lie in `[0, 1]`, so `limsup` is the usual upper limit.
+Theorem 2 is the form in which the text proves the Kepler conjecture (Theorem 1.1 of the text).  It is the
+stronger statement: Theorem 1 follows from it by scaling and by counting the points of the face-centred cubic
+lattice in a ball (Corollary 1.2 of the text).
 
-The text proves the theorem in the quantitative form of Hales and the Flyspeck project (Theorem 1.1 of the
-text): for unit balls and $x=0$ there is a constant $c=c(V)$ such that
-$\delta_1(V,0,r)\le\pi/\sqrt{18}+c/r$ for all $r\ge1$.  This form is Lean verified as well,
-`Kepler.kepler : KeplerConjecture` ([Lean/Kepler/Statement.lean](Lean/Kepler/Statement.lean),
-[Lean/Kepler/Final.lean](Lean/Kepler/Final.lean)).  Hales's statement follows from it by scaling and by
-counting the points of the face-centred cubic lattice in a ball (`Kepler.hales_of_kepler`, Corollary 1.2 of the
-text).
+- [Lean/Showcase.lean](Lean/Showcase.lean): the definitions and the statements of Theorems 1 and 2, with `sorry`
+  in place of the proofs.  Mathlib is its only import.
+- [Lean/Showcase_WithProofs.lean](Lean/Showcase_WithProofs.lean): the same definitions and the same statements
+  with the complete proofs, followed by a test of their axioms.  Lean checks there that the statements are, by
+  definition, those of the proof, `Kepler.KeplerConjectureHales` and `Kepler.KeplerConjecture`.
+- [Lean/comparator.json](Lean/comparator.json): Comparator configuration for the two theorems and their
+  definitions in the two showcase files.
 
 What is verified, part by part, and what has to be trusted: [STATUS.md](STATUS.md).
 
@@ -115,7 +125,7 @@ taken from the Flyspeck repository (commit `32948714`, MIT licence, see
 | [Certificates](Certificates) | Programs, input data, certificates and results of the three computations (C1)–(C3), one folder each, with READMEs describing formats and reruns. |
 | [Visualization](Visualization) | The figure above and the program that writes it. |
 | [STATUS.md](STATUS.md) | What the Lean formalization verifies, part by part of the proof. |
-| [Lean](Lean) | The Lean 4 project: the formalization of the whole proof (`Kepler.kepler`), the checkers in the Lean kernel for (C1)–(C3) with their soundness proofs, and the generators of the kernel certificates. |
+| [Lean](Lean) | The Lean 4 project: the showcase files with Theorems 1 and 2, the formalization of the whole proof, the checkers in the Lean kernel for (C1)–(C3) with their soundness proofs, and the generators of the kernel certificates. |
 
 ## Reproducing
 

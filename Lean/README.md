@@ -12,15 +12,18 @@ text, and the three computer parts, which are checked by evaluation in the Lean 
 
 ## State (5 December 2026)
 
-**Lean verified: the Kepler conjecture**, in the form stated by Hales (Ann. of Math. 2005, Theorem 1.1):
-`Kepler.kepler_conjecture : KeplerConjectureHales` (`Kepler/Main.lean`; statement `Kepler/StatementHales.lean`), and in
-the quantitative form of the text: `Kepler.kepler : KeplerConjecture` (`Kepler/Final.lean`; statement
-`Kepler/Statement.lean`). Both depend only on `propext`, `Classical.choice`, `Quot.sound`. The analytic part is described
+**Lean verified: the Kepler conjecture**, Theorems 1 and 2 of `Showcase.lean` (the statements with all their
+definitions, on the basis of Mathlib), proved in `Showcase_WithProofs.lean`: Theorem 1
+`KeplerConjecture.kepler_conjecture`, the form stated by Hales (Ann. of Math. 2005, Theorem 1.1), and Theorem 2
+`KeplerConjecture.kepler_conjecture_quantitative`, the quantitative form of the text. In the proof they are
+`Kepler.KeplerConjectureHales` (statement `Kepler/StatementHales.lean`, proved by `Kepler.hales_of_kepler`) and
+`Kepler.kepler : KeplerConjecture` (`Kepler/Final.lean`; statement `Kepler/Statement.lean`). Both depend only on
+`propext`, `Classical.choice`, `Quot.sound`. The analytic part is described
 in section "The analytic part", the computer parts in the table below and in their sections.
 
 | Part | State |
 |---|---|
-| Statement | `Kepler/StatementHales.lean`: `Kepler.KeplerConjectureHales`, Hales's statement (packings of congruent balls of any radius, upper density, the face-centred cubic packing and its density `π / √18`). **Proved**: `Kepler.kepler_conjecture` (`Kepler/Main.lean`). `Kepler/Statement.lean`: `Kepler.KeplerConjecture`, the quantitative form (Theorem 1.1 of the text). **Proved**: `Kepler.kepler` (`Kepler/Final.lean`). |
+| Statement | `Showcase.lean`: Theorems 1 and 2 with their definitions, importing only Mathlib; `Showcase_WithProofs.lean`: the same with the proofs and a test of the axioms (`#guard_msgs`), and `comparator.json` for Comparator. In the proof: `Kepler/StatementHales.lean`: `Kepler.KeplerConjectureHales`, Hales's statement (packings of congruent balls of any radius, upper density, the face-centred cubic packing and its density `π / √18`). **Proved**: `Kepler.hales_of_kepler Kepler.kepler`, Theorem 1 `KeplerConjecture.kepler_conjecture`. `Kepler/Statement.lean`: `Kepler.KeplerConjecture`, the quantitative form (Theorem 1.1 of the text). **Proved**: `Kepler.kepler` (`Kepler/Final.lean`), Theorem 2 `KeplerConjecture.kepler_conjecture_quantitative`. |
 | (C1) nonlinear inequalities | **Lean verified**: for each of the 823 statements `Kepler.Ineq.Entry<index>` (the 807 entries of the prepared list and 16 further statements) and for the 5 corner cases `Kepler.Ineq.Corner<c>` a theorem `ineq` (modules `Kepler/Nonlinear/Gen/I<index>`, `CT<c>` on the server), each with the axioms `propext`, `Classical.choice`, `Quot.sound` only. Record: `work/summary_C1.txt` on the server (828 statements, no failure; 37,658 certificate files, 34.5 CPU-h of kernel time). |
 | (C2) tame graphs | **Lean verified, for the graphs of the generation**: `Kepler.Tame.classification` (`Kepler/Tame/Claim.lean`): a tame final graph that arises from the seed of a series `M = 3, 4, 5, 6` by the steps of the generation is isomorphic to one of the 19,482 graphs of the list. Axioms: the three standard ones. Record: `work/summary_C2.txt` on the server (9.4 million graphs of the search, 1,174 modules, no failure, 19.2 CPU-h of kernel time). The completeness of the generation (every tame plane graph arises in it), which the text cites, is Lean verified separately (`Kepler.Complete.PMap.completeness`, section "The analytic part"). |
 | (C3) linear programs | **Lean verified**: `Kepler.LP.lp_claim` (`Kepler/LP/Claim.lean`): every one of the 19,482 graphs of the list is refuted (Computation `comp:lp` of the text). Axioms: the three standard ones. 35,606 infeasible linear programs, 1.8 CPU-h of kernel time. |
@@ -128,7 +131,7 @@ another row, and `Kepler/Final.lean` puts them together.
 | `Kepler/Analytic/Local/{Outer5T,T5Entries,T5Table,T5Comb,T5Angle,T5Main}.lean` | Lemma `5T1` (`p5T1 : P5T1`, a pentagon with all edges 2 and all diagonals ≥ 3.01 has τ ≥ 0.616) from 22 entries of (C1): Ptolemy's inequality gives a vertex with both diagonals ≤ 3.237, slicing into two outer simplices and a middle one, τ > τ_d for outer simplices (`outer_taud_lt`), the minimum of τ_d over the apex norm (`taud_min`), one outer simplex has Δ ≥ 20 (`t5_angle`), the table of the text (`t5_comb`) | Lean verified |
 | `Kepler/Analytic/Local/Statement.lean` | The statement of Theorem `main-local` (`MainLocal`) | statement only |
 | `Kepler/Analytic/Annulus/Contra.lean` | Lemma `contravening` from Lemma `13-15` (`exists_contravening`); `kepler_of_parts`: `KeplerConjecture` from `Lemma1315`, `NoContravening` and `NegligibleG` | Lean verified |
-| `Kepler/Analytic/Hales/{Scale,Fcc,Density}.lean`, `Kepler/Main.lean` | Hales's statement (Corollary 1.2 of the text): scaling and translation (`ballDensity_scale`, `packingDensity_le_of_kepler`); the face-centred cubic packing is a packing (`fcc_isBallPacking`); the box `[0, √2) × [0, √2) × [0, 2√2)` tiles space under `fcc 1` (`fcc_cover`, `fcc_cell_unique`), so `vol B(y, ρ - 4) ≤ 4√2 N(y, ρ) ≤ vol B(y, ρ + 4)`; the density of `fcc R` tends to `π / √18` (`fcc_tendsto`); `hales_of_kepler : KeplerConjecture → KeplerConjectureHales`; **`kepler_conjecture : KeplerConjectureHales`** | **Lean verified** |
+| `Kepler/Analytic/Hales/{Scale,Fcc,Density}.lean`, `Showcase_WithProofs.lean` | Hales's statement (Corollary 1.2 of the text): scaling and translation (`ballDensity_scale`, `packingDensity_le_of_kepler`); the face-centred cubic packing is a packing (`fcc_isBallPacking`); the box `[0, √2) × [0, √2) × [0, 2√2)` tiles space under `fcc 1` (`fcc_cover`, `fcc_cell_unique`), so `vol B(y, ρ - 4) ≤ 4√2 N(y, ρ) ≤ vol B(y, ρ + 4)`; the density of `fcc R` tends to `π / √18` (`fcc_tendsto`); `hales_of_kepler : KeplerConjecture → KeplerConjectureHales`; Theorems 1 and 2 of the showcase, **`KeplerConjecture.kepler_conjecture`** and **`KeplerConjecture.kepler_conjecture_quantitative`** | **Lean verified** |
 | `Kepler/Analytic/Geom/Girard.lean` | `solid K = 3 vol(K ∩ B(0,1))`; the solid angle of the dihedral wedge of a simplex is `2 dihV` (`solid_wedgeA`); **Girard's formula** for a trihedral cone (`solid_triCone`, Lemma `CM` (5)) | Lean verified |
 
 Nothing remains for `KeplerConjecture`. `Kepler.kepler` (`Kepler/Final.lean`) proves it by `Kepler.kepler_of_parts`
@@ -298,7 +301,7 @@ python3 certgen/tamegen.py all Kepler/Tame/Gen           # (C2): the module that
 python3 certgen/tamegen.py link Kepler/Tame/Gen          # (C2), (C3): the graphs of the list are those of (C3)
 bash scripts/phase_tame_final.sh                         # `Kepler.Tame.Refuted`, work/summary_C2.txt
 python3 certgen/tamegen.py linkok Kepler/Tame/Gen        # the list graphs pass `listOK` (Tame/Gen/LinkOK*.lean)
-python3 scripts/build.py Kepler.Main                     # the analytic part, `Kepler.kepler` and `Kepler.kepler_conjecture`
+python3 scripts/build.py Showcase Showcase_WithProofs    # the analytic part, `Kepler.kepler`, Theorems 1 and 2
 ```
 
 Modules with many kernel theorems are compiled with one thread (`LEAN_NUM_THREADS=1`) and

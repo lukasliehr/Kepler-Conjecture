@@ -1,7 +1,7 @@
 # Lean verification status
 
 This file records what the Lean 4 formalization in [Lean](Lean) verifies, part by part of the proof in
-[AnalyticArguments/kepler.pdf](AnalyticArguments/kepler.pdf).  The theorem itself is stated in the
+[AnalyticArguments/kepler.pdf](AnalyticArguments/kepler.pdf).  The theorems themselves are stated in the
 [README](README.md).
 
 *Lean verified* means: proved in Lean (Mathlib) and checked by the Lean kernel down to the three standard axioms
@@ -9,39 +9,44 @@ This file records what the Lean 4 formalization in [Lean](Lean) verifies, part b
 evaluated by the kernel itself (`decide +kernel`).  Details, file lists and measurements:
 [Lean/README.md](Lean/README.md).
 
-**The Kepler conjecture is Lean verified, in the form stated by Hales.**
+**The Kepler conjecture is Lean verified: Theorems 1 and 2 of the [README](README.md),
+`KeplerConjecture.kepler_conjecture` and `KeplerConjecture.kepler_conjecture_quantitative`.**
 
-```lean
-theorem Kepler.kepler_conjecture : KeplerConjectureHales  -- Lean/Kepler/Main.lean
-theorem Kepler.kepler : KeplerConjecture                  -- Lean/Kepler/Final.lean
-```
+* The statements, with all their definitions on the basis of Mathlib, are in
+  [Lean/Showcase.lean](Lean/Showcase.lean); the same definitions and statements with the proofs are in
+  [Lean/Showcase_WithProofs.lean](Lean/Showcase_WithProofs.lean).
+* Theorem 1 is Theorem 1.1 of Hales's Annals paper: for every radius `R > 0` the face-centred cubic arrangement
+  `fcc R` is a packing of balls of radius `R`, its density in `B(x, r)` tends to `π / √18`, and every packing of balls
+  of radius `R` has density (upper limit of the density in `B(x, r)`) at most that of `fcc R`, for every centre `x`.
+* Theorem 2 is the quantitative form, Theorem 1.1 of the text: for every packing `V` of unit balls there is a
+  constant `c` with `ballDensity 1 V 0 r ≤ π / √18 + c / r` for all `r ≥ 1`.
+* In the proof (folder [Lean/Kepler](Lean/Kepler)) the two statements are `Kepler.KeplerConjectureHales`
+  ([Lean/Kepler/StatementHales.lean](Lean/Kepler/StatementHales.lean)) and `Kepler.KeplerConjecture`
+  ([Lean/Kepler/Statement.lean](Lean/Kepler/Statement.lean)); [Lean/Showcase_WithProofs.lean](Lean/Showcase_WithProofs.lean)
+  checks that they are the statements of the showcase by definition.  Theorem 2 is `Kepler.kepler : KeplerConjecture`
+  ([Lean/Kepler/Final.lean](Lean/Kepler/Final.lean)), and `Kepler.hales_of_kepler : KeplerConjecture →
+  KeplerConjectureHales` (`Lean/Kepler/Analytic/Hales/`, Corollary 1.2 of the text) gives Theorem 1: scaling and
+  translation, the packing property of `fcc R`, and its density, from the translates of the box
+  `[0, √2) × [0, √2) × [0, 2√2)` (volume `4√2`) by the lattice points, which tile space.
 
-* `KeplerConjectureHales` ([Lean/Kepler/StatementHales.lean](Lean/Kepler/StatementHales.lean)) is Theorem 1.1 of
-  Hales's Annals paper: for every radius `R > 0` the face-centred cubic arrangement `fcc R` is a packing of balls of
-  radius `R`, its density in `B(x, r)` tends to `π / √18`, and every packing of balls of radius `R` has density
-  (upper limit of the density in `B(x, r)`) at most that of `fcc R`, for every centre `x`.
-* `KeplerConjecture` ([Lean/Kepler/Statement.lean](Lean/Kepler/Statement.lean)) is the quantitative form, Theorem
-  1.1 of the text: for every packing `V` of unit balls there is a constant `c` with `density V r ≤ π / √18 + c / r`
-  for all `r ≥ 1`.
-* `Kepler.hales_of_kepler : KeplerConjecture → KeplerConjectureHales` (`Lean/Kepler/Analytic/Hales/`, Corollary 1.2
-  of the text): scaling and translation, the packing property of `fcc R`, and its density, from the translates of
-  the box `[0, √2) × [0, √2) × [0, 2√2)` (volume `4√2`) by the lattice points, which tile space.
+Both theorems depend only on `propext`, `Classical.choice`, `Quot.sound` (`#print axioms`, tested by `#guard_msgs`
+in [Lean/Showcase_WithProofs.lean](Lean/Showcase_WithProofs.lean)).  They are built on the server of the runs in
+`Kepler-Verification/Lean`, the copy with the generated certificate modules of (C1), (C2), (C3) (`scripts/sync.sh`,
+then `python3 scripts/build.py Showcase Showcase_WithProofs`); the definitions and statements of the two showcase
+files elaborate to the same terms (compared with `set_option pp.all true`).  Where the formalization had to go
+beyond the text, this is recorded in the table below and in [Lean/README.md](Lean/README.md), and the arguments
+have been added to the text: the straight vertices at the minimizers of Section 7, the closed-set use of 4M6 and the
+two long edges of 4M7, `D₀ > 0` in Lemma `6T1`, the configurations C₅,₃ and C₆,₃ of the cluster inequality, the
+completeness of the plane-graph generation for any choice of face and vertex, and Hales's formulation (Corollary
+1.2).
 
-Both theorems depend only on `propext`, `Classical.choice`, `Quot.sound` (`#print axioms`).  They are built on the
-server of the runs in `Kepler-Verification/Lean`, the copy with the generated certificate modules of (C1), (C2), (C3)
-(`scripts/sync.sh`, then `python3 scripts/build.py Kepler.Main`).  Where the formalization had to go beyond the
-text, this is recorded in the table below and in [Lean/README.md](Lean/README.md), and the arguments have been added to the
-text: the straight vertices at the minimizers of Section 7, the closed-set use of 4M6 and the two long edges of 4M7,
-`D₀ > 0` in Lemma `6T1`, the configurations C₅,₃ and C₆,₃ of the cluster inequality, the completeness of the
-plane-graph generation for any choice of face and vertex, and Hales's formulation (Corollary 1.2).
-
-What has to be trusted is the Lean kernel and the statement: the definitions `IsBallPacking`, `ballDensity`,
-`packingDensity`, `fcc` and `KeplerConjectureHales` of [Lean/Kepler/StatementHales.lean](Lean/Kepler/StatementHales.lean)
-(and `R3` of [Lean/Kepler/Statement.lean](Lean/Kepler/Statement.lean)), on Mathlib's Euclidean space, Lebesgue
-measure, balls and `limsup`.  The C and Python checkers of [Certificates](Certificates) are not used, since the kernel
-evaluates the certificates itself.  For comparison: the formal statement of Flyspeck (HOL Light, 2014) counts centres,
-$\lvert V\cap B(0,r)\rvert\le\pi r^3/\sqrt{18}+c\,r^2$ for unit balls; it is equivalent to `KeplerConjecture`, since
-the balls near the sphere of radius $r$ change both sides by $O(r^2)$.
+What has to be trusted is the Lean kernel and the statements: the definitions `R3`, `IsBallPacking`, `ballDensity`,
+`packingDensity`, `fcc` and the statements of Theorems 1 and 2 in [Lean/Showcase.lean](Lean/Showcase.lean), on
+Mathlib's Euclidean space, Lebesgue measure, balls and `limsup`.  The C and Python checkers of
+[Certificates](Certificates) are not used, since the kernel evaluates the certificates itself.  For comparison: the
+formal statement of Flyspeck (HOL Light, 2014) counts centres, $\lvert V\cap B(0,r)\rvert\le\pi r^3/\sqrt{18}+c\,r^2$
+for unit balls; it is equivalent to Theorem 2, since the balls near the sphere of radius $r$ change both sides by
+$O(r^2)$.
 
 | Part of the proof | Lean status |
 | --- | --- |
