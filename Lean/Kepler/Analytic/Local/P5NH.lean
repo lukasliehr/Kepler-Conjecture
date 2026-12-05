@@ -1,4 +1,5 @@
 import Kepler.Analytic.Local.P5NE
+import Kepler.Analytic.Local.P5G01
 
 /-!
 # `P5TwoR2` (Section 7, two non-adjacent straight vertices)
@@ -8,11 +9,12 @@ Let `v` be a minimizer in the normal form `P5TN` (`v 0 = α v 4 + β v 1`, `v 2 
 distinguished edge (the edge `n` with `(n + m) % 5 = 0`):
 
 * `v 3 v 4` (`p5n_case2`): `P5NGeoD02` gives `|v 0 - v 2| ≤ |v 3 - v 4| ≤ 3.01`, a contradiction;
-* `v 0 v 1` (`p5n_case0`) and `v 2 v 3` (`p5n_case3`): `P5NGeo01`, `P5NGeo23`;
+* `v 0 v 1` (`p5n_case0`) and `v 2 v 3` (`p5n_case3`): `P5NGeo01'` (`Local/P5G01.lean`, with `|v 0| = 2` or `|v 0 - v 1| = 2` from
+  `p5n_Sbig0`), `P5NGeo23`;
 * `v 1 v 2`, `v 4 v 0`: the reflection about `v 1` (`p5nRf`) reduces them to `v 0 v 1`, `v 2 v 3`.
 
 So such a minimizer does not exist: **`p5n_R2`**: `P5TwoR2` from entry `4828966562` and the three geometric facts
-`P5NGeoD02`, `P5NGeo01`, `P5NGeo23` (`Local/P5NGeo.lean`).
+`P5NGeoD02`, `P5NGeo01'`, `P5NGeo23` (`Local/P5NGeo.lean`, `Local/P5G01.lean`).
 -/
 
 namespace Kepler
@@ -42,7 +44,7 @@ theorem p5n_case2 (h087 : Ineq.Entry0087) (GD : P5NGeoD02) {α β γ δ : ℝ} (
   linarith
 
 /-- **The distinguished edge `v 0 v 1`.** -/
-theorem p5n_case0 (h087 : Ineq.Entry0087) (G01 : P5NGeo01) {α β γ δ : ℝ} (h : P5TN m v α β γ δ)
+theorem p5n_case0 (h087 : Ineq.Entry0087) (G01 : P5NGeo01') {α β γ δ : ℝ} (h : P5TN m v α β γ δ)
     (hmin : ∀ w ∈ PG 5 loP (hiS m) 3.01, tauD v 5 ≤ tauD w 5)
     (g02 : 3.01 < dist (v 0) (v 2)) (g03 : 3.01 < dist (v 0) (v 3)) (g24 : 3.01 < dist (v 2) (v 4))
     (hm : m % 5 = 0) : False := by
@@ -53,7 +55,12 @@ theorem p5n_case0 (h087 : Ineq.Entry0087) (G01 : P5NGeo01) {α β γ δ : ℝ} (
   have e34 := p5n_E34 h087 h hmin g03 s3
   have e23 := p5n_E23s h087 h hmin g02 g03 g24 s1
   have e40 := p5n_E40l h087 h hmin g02 g03 g24 s4 e34
-  exact G01 m v α β γ δ h e12 e23 e34 e40 g02 g03 g24
+  -- `|v 0| = 2`, or `|v 0| > 2` and then both edges at `v 0` are `2` (`p5n_Sbig0`)
+  have hd : ‖v 0‖ = 2 ∨ dist (v 0) (v 1) = 2 := by
+    rcases (h.mem.2.1 0).1.lt_or_eq with hN | hN
+    · exact Or.inr (p5n_Sbig0 h hmin g02 g03 hN).2
+    · exact Or.inl hN.symm
+  exact G01 m v α β γ δ h hd e12 e23 e34 e40 g02 g03 g24
 
 /-- **The distinguished edge `v 2 v 3`.** -/
 theorem p5n_case3 (h087 : Ineq.Entry0087) (G23 : P5NGeo23) {α β γ δ : ℝ} (h : P5TN m v α β γ δ)
@@ -72,7 +79,7 @@ theorem p5n_case3 (h087 : Ineq.Entry0087) (G23 : P5NGeo23) {α β γ δ : ℝ} (
 end
 
 /-- **`P5TwoR2`**: a minimizer in the non-adjacent normal form with all diagonals `> 3.01` does not exist. -/
-theorem p5n_R2 (h087 : Ineq.Entry0087) (GD : P5NGeoD02) (G01 : P5NGeo01) (G23 : P5NGeo23) : P5TwoR2 := by
+theorem p5n_R2 (h087 : Ineq.Entry0087) (GD : P5NGeoD02) (G01 : P5NGeo01') (G23 : P5NGeo23) : P5TwoR2 := by
   intro m v α β γ δ h hmin g02 g03 g24
   exfalso
   have hT := p5n_refl_TN h

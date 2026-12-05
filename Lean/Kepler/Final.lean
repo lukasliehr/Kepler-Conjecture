@@ -687,6 +687,8 @@ import Kepler.Analytic.Local.P5R1B
 import Kepler.Analytic.Local.P6StrS3
 import Kepler.Analytic.Local.P6StrR4
 import Kepler.Analytic.Local.P5NH
+import Kepler.Analytic.Local.P5IGeo
+import Kepler.Analytic.Local.P5G23
 import Kepler.Analytic.Local.W6T1M
 import Kepler.Analytic.Local.Hex6T1
 import Kepler.Nonlinear.Gen.CT2
@@ -1211,8 +1213,12 @@ theorem kepler_of_R2 (hR2 : P5TwoR2) : KeplerConjecture := by
 
 /-- **The Kepler conjecture from three facts of plane geometry** about a pentagon with two non-adjacent straight
 vertices and edges `2` (`Local/P5NGeo.lean`): `P5TwoR2` is `p5n_R2` from them. -/
-theorem kepler_of_geo (GD : P5NGeoD02) (G01 : P5NGeo01) (G23 : P5NGeo23) : KeplerConjecture :=
+theorem kepler_of_geo (GD : P5NGeoD02) (G01 : P5NGeo01') (G23 : P5NGeo23) : KeplerConjecture :=
   kepler_of_R2 (p5n_R2 P0087.ineq GD G01 G23)
+
+/-- **The Kepler conjecture.** The three facts of plane geometry are proved: `p5i_geoD02` (`Local/P5IGeo.lean`),
+`p5g_01'` (`Local/P5G01.lean`) and `p5g_23` (`Local/P5G23.lean`). -/
+theorem kepler : KeplerConjecture := kepler_of_geo p5i_geoD02 p5g_01' p5g_23
 
 end Kepler
 
@@ -1224,3 +1230,4 @@ end Kepler
 #print axioms Kepler.kepler_of_last2
 #print axioms Kepler.kepler_of_R2
 #print axioms Kepler.kepler_of_geo
+#print axioms Kepler.kepler
