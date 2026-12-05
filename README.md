@@ -4,7 +4,7 @@ This repository contains a formalization in Lean 4 of Hales's proof of the Keple
 Flyspeck project, together with independent computer certificates for its computational part, computed with
 programs written in C and Python.
 
-![The twelve balls that touch a ball in the face-centred cubic packing, radially projected to the sphere: a plane graph with 8 triangles and 6 squares.](Visualization/fcc_contact_graph.svg)
+![A pyramid of 55 balls of the face-centred cubic packing, rotating about its vertical axis: five square layers of 25, 16, 9, 4 and 1 balls, every ball of an upper layer resting in the hollow between four balls of the layer below.](Visualization/fcc-pyramid.svg)
 
 ## The theorem
 
@@ -123,7 +123,7 @@ taken from the Flyspeck repository (commit `32948714`, MIT licence, see
 | --- | --- |
 | [AnalyticArguments](AnalyticArguments) | The proof (TeX and PDF): all arguments, the precise statements of the computations, and the derivations of the combined statements from the inequality list. |
 | [Certificates](Certificates) | Programs, input data, certificates and results of the three computations (C1)–(C3), one folder each, with READMEs describing formats and reruns. |
-| [Visualization](Visualization) | The figure above and the program that writes it. |
+| [Visualization](Visualization) | The animation above, an SVG file of 54 kB, and the program that writes it. |
 | [STATUS.md](STATUS.md) | What the Lean formalization verifies, part by part of the proof. |
 | [Lean](Lean) | The Lean 4 project: the showcase files with Theorems 1 and 2, the formalization of the whole proof, the checkers in the Lean kernel for (C1)–(C3) with their soundness proofs, and the generators of the kernel certificates. |
 
