@@ -1,7 +1,7 @@
-import CAP.TaylorModel.Two
+import CAP.TaylorModel.Pattern
 
 /-!
-# (C1) Nonlinear inequalities: kernel code (`Init` and the kernel code of Lean4CAP only)
+# (C1) Nonlinear inequalities: kernel code (`Init` and the kernel code of `CAP` only)
 
 **Statement.** A function `f` of six real variables is given by a program: a finite sequence of constants,
 sums, differences, products, quotients, square roots and arc tangents that starts from the variables. The

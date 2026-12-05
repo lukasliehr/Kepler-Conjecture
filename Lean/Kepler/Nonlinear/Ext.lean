@@ -7,7 +7,7 @@ Thirteen entries of the list use the sine, the cosine or the function `matan` (`
 are lists of extended instructions (`XInstr`): an instruction of `Kernel.lean`, or one of the three operations of
 this file. `Kernel.lean` is not changed.
 
-* `opSin`, `opCos`: the series of Lean4CAP (`sinTM`, `cosTM`) with ten terms, for arguments of modulus at most
+* `opSin`, `opCos`: the series `sinTM`, `cosTM` (`CAP/TaylorModel/Trig.lean`) with ten terms, for arguments of modulus at most
   about `1` (the test of the library decides).
 * `opMatan`: if the argument `u` lies in `[-1/8, 1/8]` on the box, the partial sum with fourteen terms of
   `Σ (-u)^i / (2 i + 1)` by Horner's rule on models (`maG`), with the bound `1 / (8^13 · 7 · 29)` of the rest;
@@ -47,10 +47,10 @@ def opSinImpl (c : Ctx) (x : TM) : TM := refresh c (mul c x (altSeriesImpl c 2 3
 /-- The implementation of `opCos` for compiled code. -/
 def opCosImpl (c : Ctx) (x : TM) : TM := refresh c (altSeriesImpl c 1 2 9 (mul c x x))
 
-/-- The sine of a model: the series of Lean4CAP with ten terms. -/
+/-- The sine of a model: the series `sinTM` with ten terms. -/
 @[implemented_by opSinImpl] def opSin (c : Ctx) (x : TM) : TM := refresh c (sinTM c 9 x)
 
-/-- The cosine of a model: the series of Lean4CAP with ten terms. -/
+/-- The cosine of a model: the series `cosTM` with ten terms. -/
 @[implemented_by opCosImpl] def opCos (c : Ctx) (x : TM) : TM := refresh c (cosTM c 9 x)
 
 /-! ## The function `matan` -/

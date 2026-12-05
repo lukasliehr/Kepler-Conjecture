@@ -3,14 +3,14 @@ import CAP.TaylorModel.PatSem
 /-!
 # Taylor models for a pattern of kept slots whose products may leave the pattern
 
-This file and `GPatSound.lean` are `CAP/TaylorModel/Pat.lean`, `PatSound.lean` and parts of `PatSem.lean` of
-Lean4CAP with one change. There a pattern `Pat` requires that the monomials of two kept slots `i`, `j` multiply
-to the monomial of the slot `i + j`, for every pair. The models in six variables of order two
+This file and `GPatSound.lean` treat the patterns of kept slots of models in several variables. A pattern
+usually requires that the monomials of two kept slots `i`, `j` multiply to the monomial of the slot `i + j`, for
+every pair. The models in six variables of order two
 (`Kepler/Nonlinear/Kernel.lean`) keep 28 slots of 209, and two different products of degree three or four may
 fall into the same slot, which is not kept. `GPat` requires the product rule only where the slot `i + j` is
 kept. The proof of the product (`GPat.mul_sound`) then bounds the products that leave the pattern by the mass of
-the bounds in the slots that are not kept, which is what the kernel code adds to the error; all other proofs
-are unchanged. The declarations extend the namespace of the library.
+the bounds in the slots that are not kept, which is what the kernel code adds to the error. The declarations extend the namespace
+`CAP.TaylorModel`.
 
 `GPat X` collects the data of the models of a context `mkCtxP` on a set `D` of points of `X`: the parameters of
 the context, the kept slots `kp`, and the values `mon x k` of the monomials of the slots at a point. The

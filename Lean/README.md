@@ -1,11 +1,13 @@
 # Lean verification of the Kepler conjecture
 
 This folder is the Lean project (`Kepler`) that verifies the proof of this repository: the analytic part of the
-text, and the three computer parts, which are checked by evaluation in the Lean kernel with checkers built on
-[Lean4CAP](https://github.com/lukasliehr/Lean4CAP) that are proved sound.
+text, and the three computer parts, which are checked by evaluation in the Lean kernel with checkers that are
+proved sound. The project depends on Mathlib only; `CAP/` contains the interval arithmetic and the Taylor models
+with their soundness proofs, as far as the checkers of (C1) use them.
 
 *Lean verified* means: checked by the Lean kernel down to the axioms `propext`, `Classical.choice` and
-`Quot.sound`, without `native_decide` and without `sorry` (the standard of Lean4CAP).
+`Quot.sound`, without `native_decide` and without `sorry`; large computations are evaluated by the kernel itself
+(`decide +kernel`).
 
 **Scope:** the computer-assisted part, (C1) to (C3) (decision of 3 December 2026), then the whole proof (4 December
 2026).
@@ -147,10 +149,11 @@ the leaf in Taylor-model arithmetic of order two in six variables and tests that
 
 | File | Contents |
 |---|---|
+| `CAP/Core`, `CAP/Interval`, `CAP/TaylorModel` | packed natural numbers, the series of the cosine and of `sin x / x`, and packed Taylor models with their soundness for every semantics (`Sem`): the parts of an interval and Taylor-model library that the checker uses (24 files) |
 | `Kepler/Nonlinear/Kernel.lean` | kernel code: the operations on models, the test of a leaf, boxes, trees, constants, programs |
-| `Kepler/Nonlinear/Ext.lean`, `ExtSound.lean`, `MatanReal.lean` | sine, cosine (the series of Lean4CAP) and `matan` (its series on `[-1/8, 1/8]`, and `atan √u / √u`), extended programs, their soundness |
+| `Kepler/Nonlinear/Ext.lean`, `ExtSound.lean`, `MatanReal.lean` | sine, cosine (the series `sinTM`, `cosTM` of `CAP/TaylorModel/Trig.lean`) and `matan` (its series on `[-1/8, 1/8]`, and `atan √u / √u`), extended programs, their soundness |
 | `Kepler/Nonlinear/KernelRfl.lean`, `Tree.lean`, `Parts.lean` | equality by reduction in the kernel; the test of a tree from the tests of its parts (`check_split` for small trees, `check_of_leaves` for large ones: the kernel computes the boxes of the parts) |
-| `GPat.lean`, `GPatSound.lean`, `GPatSem.lean`, `Six.lean` | the models of the pattern of kept slots, as a semantics of Lean4CAP |
+| `GPat.lean`, `GPatSound.lean`, `GPatSem.lean`, `Six.lean` | the models of the pattern of kept slots, as a semantics (`CAP/TaylorModel/Sem.lean`) |
 | `OpSound.lean`, `AtanReal.lean`, `AtanConst.lean`, `AtanSound.lean`, `ProgSound.lean`, `Entry.lean` | soundness of the operations, of programs, and the theorem of an entry (`entry_sound`) |
 | `Expr.lean`, `Validate.lean` | expressions in the functions of the list (`RExpr`); `validate`: a program computes an expression (tested in the kernel), `validate_sound` |
 | `Link.lean` | from the theorem of the checker to the statement of an entry: the named number, the box (`domOK`), the bodies (`entry_statement`) |
@@ -162,7 +165,7 @@ the leaf in Taylor-model arithmetic of order two in six variables and tests that
 | `certgen/cornergen.py`, `mkextra.py` | the corner cases (modules `CD`, `K`, `CT`); the further statements (`extra_table.txt`, `corner_table.txt`) |
 | `certgen/nlsearch.c` | the search for the trees (floating point, not a checker) |
 | `certgen/validate.py`, `selftest.py` | numerical tests of the generator (not proofs) |
-| `scripts/build.py`, `sync.sh`, `summary.py`, `phase_T.sh`, `phase_I.sh`, `phase_C.sh` | compilation on the server without lake, with a guard for its memory; the phases of the run |
+| `scripts/build.py`, `sync.sh`, `summary.py`, `phase_T.sh`, `phase_I.sh`, `phase_C.sh`, `rerun.sh` | compilation without lake, with a guard for the memory; the phases of the run; the whole run on one machine |
 
 **How an entry is proved.** (1) `S<index>.sound`: at every point of the box of the checker the value
 `progVal` of some program is negative. (2) `I<index>.vals`: every program computes the body of the list
@@ -282,17 +285,24 @@ wrong.
 
 ## Build
 
-On a machine with the built libraries of Lean4CAP (the server of the runs):
+On a machine with the toolchain of `lean-toolchain` (elan), Python 3 and xz, from a checkout of the repository:
 
 ```
-scripts/sync.sh                  # copy this folder to the server (Kepler-Verification/Lean)
+cd Lean
+lake exe cache get               # the compiled files of Mathlib, at the revision of lake-manifest.json
+bash scripts/rerun.sh            # everything below, with JOBS compilations at a time (default: all processors)
+```
+
+`scripts/rerun.sh` runs these steps (`scripts/build.py` compiles without lake and writes into `build/`):
+
+```
 python3 certgen/mkextra.py                               # extra_table.txt, corner_table.txt
-python3 certgen/ineqgen.py probs work                    # the problems of the search
-certgen/search_all.sh work p0 -maxnodes 200000           # the trees (work/certs); or unpack them:
-                                                         #   tar xJf certs/nl_trees.tar.xz -C work
-bash scripts/phase_T.sh; bash scripts/phase_I.sh         # modules, kernel run, statements
-python3 certgen/cornergen.py probs work                  # the statements of the corner cases, then their
-                                                         # trees with nlsearch, then scripts/phase_C.sh
+python3 certgen/ineqgen.py probs work                    # (C1): the problems of the search
+tar xJf certs/nl_trees.tar.xz -C work                    # (C1): the trees (or certgen/search_all.sh work p0
+                                                         #   -maxnodes 200000, the search with nlsearch.c)
+bash scripts/phase_T.sh; bash scripts/phase_I.sh         # (C1): modules, kernel run, statements
+python3 certgen/cornergen.py probs work                  # (C1): the statements of the corner cases
+bash scripts/phase_C.sh                                  # (C1): the corner cases
 python3 certgen/lpgen.py data Kepler/LP/Data.lean        # (C3): the data of the model
 bash scripts/phase_LP.sh                                 # (C3): modules from the certificates, kernel run
 python3 certgen/tamegen.py data Kepler/Tame              # (C2): the list as numbers, the tables
@@ -304,8 +314,10 @@ python3 certgen/tamegen.py linkok Kepler/Tame/Gen        # the list graphs pass 
 python3 scripts/build.py Showcase Showcase_WithProofs    # the analytic part, `Kepler.kepler`, Theorems 1 and 2
 ```
 
+On the server of the runs the phases ran under `../run16` (a set of 16 processors and a cap on the memory, which
+the scripts use unless `KEPLER_RUN` is set) with the numbers of jobs written in them.
+
 Modules with many kernel theorems are compiled with one thread (`LEAN_NUM_THREADS=1`) and
 `set_option Elab.async false`: the memory of a kernel evaluation is then returned before the next one.
 
-`lakefile.toml` names the two dependencies (Lean4CAP, Mathlib) with their revisions; a build with lake has not
-been run yet.
+`lakefile.toml` and `lake-manifest.json` fix the revision of Mathlib, the only dependency.

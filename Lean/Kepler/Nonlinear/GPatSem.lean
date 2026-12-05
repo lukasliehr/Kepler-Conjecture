@@ -5,10 +5,9 @@ import Kepler.Nonlinear.Kernel
 # The models of a pattern are a semantics; the model of a variable
 
 * `GPat.sem`: the models of a `GPat` are a semantics (`CAP.TaylorModel.Sem`), so the composite operations of
-  `CAP/TaylorModel/Sem.lean` hold for them (as `Pat.sem` in Lean4CAP).
+  `CAP/TaylorModel/Sem.lean` hold for them.
 * `varT_sound`: the model `varT` of a variable on an interval `[lo, hi]` (units), for a kept slot: it encloses
-  `x ↦ (lo + hi) / 2 + (hi - lo) / 2 · u`, where `u` is the monomial of the slot at `x` (the proof of
-  `Pat.varTM_sound` in Lean4CAP).
+  `x ↦ (lo + hi) / 2 + (hi - lo) / 2 · u`, where `u` is the monomial of the slot at `x`.
 -/
 
 namespace CAP.TaylorModel

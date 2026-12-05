@@ -112,7 +112,9 @@ for b in boxes:
 os.makedirs(os.path.join(work, 'diag'), exist_ok=True)
 fn = os.path.join(work, 'diag', 'V%04d.lean' % index)
 open(fn, 'w').write(src)
-env = dict(os.environ, LEAN_PATH=os.path.abspath('build') + ':' + os.path.expanduser('~/Lean4CAP/.lake/build/lib/lean'))
+sys.path.insert(0, os.path.join(HERE, '..', 'scripts'))
+import build
+env = dict(os.environ, LEAN_PATH=build.lean_path())
 out = subprocess.run(['lean', fn], capture_output=True, text=True, env=env).stdout
 res = re.findall(r'\((\d+),\s*(\d+),\s*(true|false)\)', out)
 assert len(res) == len(boxes) * len(progs), out[:2000]

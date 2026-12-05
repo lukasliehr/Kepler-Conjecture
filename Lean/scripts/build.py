@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """build.py [-j N] [-k] [--reserve GB] [--prefix P] [MODULE ...] -- compile modules of this project with `lean -o`, without lake.
 
-The script is for a machine where the libraries of Lean4CAP and Mathlib are already built and must not be
-written to (the server of the runs): it reads them through LEAN_PATH and writes only into `build/`.
+Mathlib is read through LEAN_PATH from a Lake project in which it is built (this folder after
+`lake exe cache get`, or the folder MATHLIB_ROOT); the script writes only into `build/`.
 A module is recompiled if its `.olean` is older than its source or than the `.olean` of an import from this
-project.  Without arguments all modules below `Kepler/` are built; with arguments, these modules and their
-imports.  `-k` continues after an error.  The time, the CPU time and the peak memory of every compilation are
+project.  Without arguments all modules below `CAP/` and `Kepler/` are built; with arguments, these modules and
+their imports.  `-k` continues after an error.  The time, the CPU time and the peak memory of every compilation are
 appended to `build/times.txt`.  `--prefix P` builds all modules whose name starts with P.
 
 Memory (the machine of the runs is shared): a compilation starts only while the available memory of the machine
@@ -14,19 +14,19 @@ exceeds `--reserve` GB (default 10) plus `--jobmem` GB (default 1.5), and at mos
 the available memory falls below half of the reserve, the compilation that started last is stopped and queued
 again.
 
-Environment: CAP_ROOT (default ~/Lean4CAP), LEAN (default: lean).
+Environment: MATHLIB_ROOT (default: this folder), LEAN (default: lean).
 """
 import os, re, subprocess, sys, time, resource
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CAP = os.environ.get('CAP_ROOT', os.path.expanduser('~/Lean4CAP'))
+MATHLIB_ROOT = os.environ.get('MATHLIB_ROOT', ROOT)
 LEAN = os.environ.get('LEAN', 'lean')
 BUILD = os.path.join(ROOT, 'build')
 
 def lean_path():
-    dirs = [BUILD, os.path.join(CAP, '.lake/build/lib/lean')]
-    pk = os.path.join(CAP, '.lake/packages')
+    dirs = [BUILD]
+    pk = os.path.join(MATHLIB_ROOT, '.lake/packages')
     if os.path.isdir(pk):
         for p in sorted(os.listdir(pk)):
             d = os.path.join(pk, p, '.lake/build/lib/lean')
@@ -52,10 +52,11 @@ def imports(mod):
 
 def all_modules():
     out = []
-    for d, _, fs in os.walk(os.path.join(ROOT, 'Kepler')):
-        for f in fs:
-            if f.endswith('.lean'):
-                out.append(os.path.relpath(os.path.join(d, f), ROOT)[:-5].replace('/', '.'))
+    for top in ('CAP', 'Kepler'):
+        for d, _, fs in os.walk(os.path.join(ROOT, top)):
+            for f in fs:
+                if f.endswith('.lean'):
+                    out.append(os.path.relpath(os.path.join(d, f), ROOT)[:-5].replace('/', '.'))
     if os.path.exists(os.path.join(ROOT, 'Kepler.lean')): out.append('Kepler')
     return sorted(out)
 

@@ -141,7 +141,7 @@ static void tm_atan(TM *r, const TM *u) {
 }
 
 /* ---------- sines, cosines, matan: Kepler/Nonlinear/Ext.lean ---------- */
-/* the series of Lean4CAP at Z = x^2: 1 - (Z / k_0) (1 - (Z / k_1) (...)), k_j = (2 j + al) (2 j + be), n factors */
+/* the series altSeries of CAP/TaylorModel/Trig.lean at Z = x^2: 1 - (Z / k_0) (1 - (Z / k_1) (...)), k_j = (2 j + al) (2 j + be), n factors */
 static void tm_alt(TM *r, int al, int be, int n, const TM *Z) {
   if (!Z->ok) { r->ok = 0; return; }
   TM H; tm_const(&H, 1.0, 0);

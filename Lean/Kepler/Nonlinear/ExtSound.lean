@@ -5,7 +5,7 @@ import Kepler.Nonlinear.MatanReal
 /-!
 # (C1) Nonlinear inequalities: soundness of the extended programs
 
-* `opSin_sound`, `opCos_sound`: the series of Lean4CAP, for every semantics;
+* `opSin_sound`, `opCos_sound`: the series `sinTM`, `cosTM`, for every semantics;
 * `opSqrt_pos`: a square root with a valid model has a positive argument on the points;
 * `maG_sound`, `opMatan_sound`: Horner's rule for the series of `matan` with the bound `matan_series_bound`, and
   `atan (√u) / √u` for a positive argument;

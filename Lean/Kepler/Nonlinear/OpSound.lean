@@ -6,7 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 /-!
 # (C1) Nonlinear inequalities: soundness of the operations on models
 
-For every semantics `M : Sem X` of Lean4CAP (a context, a set of points and an enclosure of functions by
+For every semantics `M : Sem X` of `CAP/TaylorModel/Sem.lean` (a context, a set of points and an enclosure of functions by
 models) the operations of `Kernel.lean` are sound: if the result is valid (its flag is true), it encloses the
 function. `Valid M T f` states this for a model `T` and a function `f`.
 
