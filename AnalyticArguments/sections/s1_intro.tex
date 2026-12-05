@@ -20,6 +20,38 @@ In particular $\limsup_{r\to\infty}\delta(V,r)\le\pi/\sqrt{18}$, the density of 
 face-centred cubic packing $\{(a,b,c)\in\sqrt2\,\Z^3: a+b+c\in 2\sqrt2\,\Z\}$.
 \end{theorem}
 
+Hales states the theorem as follows~\cite[Theorem~1.1]{Hales05}: \emph{no packing of congruent balls in
+Euclidean three space has density greater than that of the face-centered cubic packing; this density is
+$\pi/\sqrt{18}\approx0.74$.}  Theorem~\ref{thm:kepler} is a quantitative form of it.
+
+\begin{corollary}[Hales's formulation]\label{cor:hales}
+Let $R>0$.  Call $V\subset\R^3$ an \emph{$R$-packing} if $\abs{\u-\v}\ge2R$ for all distinct
+$\u,\v\in V$, and put
+$\delta_R(V,\x,r)=\vol\bigl(B(\x,r)\cap\bigcup_{\v\in V}B(\v,R)\bigr)/\vol B(\x,r)$.  Let
+$\Lambda_R=R\sqrt2\,\{(a,b,c)\in\Z^3:a+b+c\in2\Z\}$, the face-centred cubic packing.  Then
+$\Lambda_R$ is an $R$-packing, $\delta_R(\Lambda_R,\x,r)\to\pi/\sqrt{18}$ as $r\to\infty$, and
+$\limsup_{r\to\infty}\delta_R(V,\x,r)\le\pi/\sqrt{18}$ for every $R$-packing $V$ and every
+$\x\in\R^3$.
+\end{corollary}
+
+\begin{proof}
+The map $T(\p)=(\p-\x)/R$ takes an $R$-packing $V$ to a packing $T(V)$, and
+$\delta_R(V,\x,r)=\delta(T(V),r/R)$, since both volumes scale by $R^{-3}$.  So
+Theorem~\ref{thm:kepler} gives $\delta_R(V,\x,r)\le\pi/\sqrt{18}+cR/r$ for $r\ge R$, hence the bound
+for the upper limit.  Two distinct points of $\Lambda_R$ differ by $R\sqrt2\,\mathbf n$ with
+$\mathbf n\in\Z^3\setminus\{\0\}$ and $n_1+n_2+n_3$ even, so $\abs{\mathbf n}^2\ge2$ and their distance
+is $\ge2R$.  For the density of $\Lambda_R$ we may take $R=1$ (scaling by $1/R$ maps $\Lambda_R$ onto
+$\Lambda_1$ and $\x$ onto $\x/R$).  Let $P=[0,\sqrt2)\times[0,\sqrt2)\times[0,2\sqrt2)$, a box of volume $4\sqrt2$
+contained in $B(\0,4)$.  Every $\p\in\R^3$ lies in exactly one translate $\ell+P$, $\ell\in\Lambda_1$:
+writing $\ell=\sqrt2(a,b,c)$, we need $a=\lfloor p_1/\sqrt2\rfloor$, $b=\lfloor p_2/\sqrt2\rfloor$,
+$c\le p_3/\sqrt2<c+2$ and $a+b+c\in2\Z$, which determines $c$.  Hence
+$N(\q,r)=\card(\Lambda_1\cap B(\q,r))$ satisfies $\vol B(\q,r-4)\le4\sqrt2\,N(\q,r)\le\vol B(\q,r+4)$.
+The balls $B(\p,1)$, $\p\in\Lambda_1$, are disjoint, so the covered volume of $B(\x,r)$ lies between
+$\frac{4\pi}3N(\x,r-1)$ and $\frac{4\pi}3N(\x,r+1)$.  Dividing by $\vol B(\x,r)=\frac{4\pi}3r^3$, the
+density lies between $K(1-5/r)^3$ and $K(1+5/r)^3$ for $r\ge5$, where
+$K=\frac{4\pi/3}{4\sqrt2}=\frac{\pi}{\sqrt{18}}$.
+\end{proof}
+
 The proof given here is the proof of Hales~\cite{Hales05}, in the revised form of the
 Flyspeck project~\cite{Revision,DSP,Flyspeck} which uses the cell decomposition of
 Marchal~\cite{Marchal}.  The formal proof~\cite{Flyspeck} checked every step in HOL Light and
