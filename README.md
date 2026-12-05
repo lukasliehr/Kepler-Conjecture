@@ -6,7 +6,7 @@ programs written in C and Python.
 
 ![A pyramid of 55 balls of the face-centred cubic packing, rotating about its vertical axis: five square layers of 25, 16, 9, 4 and 1 balls, every ball of an upper layer resting in the hollow between four balls of the layer below.](Visualization/fcc-pyramid.svg)
 
-## The theorem
+## The theorems
 
 **Theorem 1** (Hales, *A proof of the Kepler conjecture*, Ann. of Math. 162 (2005)). No packing of congruent balls
 in Euclidean three space has density greater than that of the face-centered cubic packing.  This density is
@@ -16,17 +16,9 @@ $\pi/\sqrt{18}\approx 0.74$.
 For every packing of unit balls in Euclidean three space there is a constant $c$ such that for all $r\ge1$ the
 balls cover at most the fraction $\pi/\sqrt{18}+c/r$ of the ball of radius $r$ about the origin.
 
-<table><tr><td>
-
-**Dependencies:** The proofs of Theorems 1 and 2 in
-[Lean/Showcase_WithProofs.lean](Lean/Showcase_WithProofs.lean) compile and depend only on `propext`,
-`Classical.choice` and `Quot.sound`.
-
-</td></tr></table>
-
 ## The Lean theorems
 
-`kepler_conjecture` and `kepler_conjecture_quantitative` are the Lean formulations of Theorems 1 and 2.  The
+The theorems `kepler_conjecture` and `kepler_conjecture_quantitative` below are the Lean formulations of Theorems 1 and 2.  The
 following declarations are from [Lean/Showcase.lean](Lean/Showcase.lean), which contains all definitions that the
 statements use and imports only Mathlib.
 
@@ -72,6 +64,13 @@ Theorem 2 is the form in which the text proves the Kepler conjecture (Theorem 1.
 stronger statement: Theorem 1 follows from it by scaling and by counting the points of the face-centred cubic
 lattice in a ball (Corollary 1.2 of the text).
 
+<table><tr><td>
+
+**Dependencies:** The proofs of Theorems 1 and 2 compile and depend only on `propext`,
+`Classical.choice` and `Quot.sound`, i.e., the three standard axioms.
+
+</td></tr></table>
+
 - [Lean/Showcase.lean](Lean/Showcase.lean): the definitions and the statements of Theorems 1 and 2, with `sorry`
   in place of the proofs.  Mathlib is its only import.
 - [Lean/Showcase_WithProofs.lean](Lean/Showcase_WithProofs.lean): the same definitions and the same statements
@@ -80,13 +79,10 @@ lattice in a ball (Corollary 1.2 of the text).
 - [Lean/comparator.json](Lean/comparator.json): Comparator configuration for the two theorems and their
   definitions in the two showcase files.
 
-What is verified, part by part, and what has to be trusted: [STATUS.md](STATUS.md).
-
 ## The proof
 
-The proof is in [AnalyticArguments/kepler.pdf](AnalyticArguments/kepler.pdf) (50 pages,
-source [AnalyticArguments/kepler.tex](AnalyticArguments/kepler.tex)).  It follows Hales's proof
-in the form of *Dense Sphere Packings* and the Flyspeck project, with Marchal's cell
+The proof of the Kepler conjecture is outlined in [AnalyticArguments/kepler.pdf](AnalyticArguments/kepler.pdf) and it follows Hales's proof
+in the form of the Flyspeck project, with Marchal's cell
 decomposition:
 
 1. **Reduction to finitely many balls** (Sections 3–5).  Space is cut into Marchal cells; cell and
@@ -101,8 +97,7 @@ decomposition:
    and for each of them a tree of linear programs is infeasible.
 
 Every step is proved in the text except three explicit computations, (C1)–(C3), which are
-established by the certificates of this repository.  Statements that combine several entries of
-the inequality list are derived from the entries in the text (Sections 5, 8 and 9).
+established by the certificates of this repository.
 
 ## The certificates
 
@@ -112,7 +107,7 @@ the inequality list are derived from the entries in the text (Sections 5, 8 and 
 | (C2) [Tame graphs](Certificates/TameGraphs) | every tame plane graph is one of 19,482 explicit graphs; the node bounds of the tameness definition | 19,482 canonical codes | `tamegen`, `archcanon`, `archcheck` (C); `nodelp.py` (exact) |
 | (C3) [Linear programs](Certificates/LinearPrograms) | for each of the 19,482 graphs, every branch of a case tree has an infeasible linear program | 35,606 LPs, 10,221 splits, 23 MB | `lpcheck.py` (exact rational Farkas certificates); `lpfamcheck.py` |
 
-All programs were written for this project; the checkers share no code with Flyspeck.  The input
+All programs were written for this project and the checkers share no code with Flyspeck.  The input
 data — the inequality list, the archive of tame graphs and the linear programming model — are
 taken from the Flyspeck repository (commit `32948714`, MIT licence, see
 [Certificates/FLYSPECK_LICENSE.txt](Certificates/FLYSPECK_LICENSE.txt)).
@@ -127,11 +122,10 @@ taken from the Flyspeck repository (commit `32948714`, MIT licence, see
 | [STATUS.md](STATUS.md) | What the Lean formalization verifies, part by part of the proof. |
 | [Lean](Lean) | The Lean 4 project: the showcase files with Theorems 1 and 2, the formalization of the whole proof, the checkers in the Lean kernel for (C1)–(C3) with their soundness proofs, and the generators of the kernel certificates. |
 
-## Reproducing
+## Reproducing the certificates
 
-The text compiles with `pdflatex` (run twice in `AnalyticArguments/`).  The certificates were
-produced and checked on a Linux server with at most 16 cores and 30 GB of memory; each folder's
+The certificates were produced and checked on a Linux server with at most 16 cores and 30 GB available RAM. Each folder's
 README gives the commands.  Checking alone takes about 53 CPU hours for (C1) (about 6 hours on
 16 cores), about 1.5 hours on 16 cores for the generation in (C2), and a few hours for (C3).
-The C programs need only a C compiler and `libm`; the Python checkers need Python 3 and its
+The C programs need only a C compiler and `libm`. The Python checkers need Python 3 and its
 standard library.
