@@ -1,41 +1,44 @@
 # Lean verification of the Kepler conjecture
 
-This folder is the Lean project (`Kepler`) that verifies the proof of this repository. It follows the route
-of `notes/LEAN_FEASIBILITY.md`: the three computer parts are checked by evaluation in the Lean kernel with
-checkers built on [Lean4CAP](https://github.com/lukasliehr/Lean4CAP), and the checkers are proved sound.
+This folder is the Lean project (`Kepler`) that verifies the proof of this repository: the analytic part of the
+text, and the three computer parts, which are checked by evaluation in the Lean kernel with checkers built on
+[Lean4CAP](https://github.com/lukasliehr/Lean4CAP) that are proved sound.
 
 *Lean verified* means: checked by the Lean kernel down to the axioms `propext`, `Classical.choice` and
 `Quot.sound`, without `native_decide` and without `sorry` (the standard of Lean4CAP).
 
-**Scope (decision of 3 December 2026):** the computer-assisted part, (C1) to (C3). The analytic part of the
-text is not formalized here so far.
+**Scope:** the computer-assisted part, (C1) to (C3) (decision of 3 December 2026), then the whole proof (4 December
+2026).
 
-## State (3 December 2026, 21:30 server time)
+## State (5 December 2026)
 
-**Not Lean verified: the Kepler conjecture.** The three computer parts (C1), (C2), (C3) are Lean verified in the
-sense below. The analytic part is in progress (section "The analytic part"); one statement that the text
-cites, the completeness of the generation of plane graphs, is outside (C2) and still to be proved.
+**Lean verified: the Kepler conjecture.** `Kepler.kepler : KeplerConjecture` (`Kepler/Final.lean`) depends only on
+`propext`, `Classical.choice`, `Quot.sound`. The statement is `Kepler/Statement.lean`. The analytic part is described
+in section "The analytic part", the computer parts in the table below and in their sections.
 
 | Part | State |
 |---|---|
-| Statement | `Kepler/Statement.lean`: `Kepler.KeplerConjecture`, Theorem 1.1 of the text. It compiles; it is not proved. |
+| Statement | `Kepler/Statement.lean`: `Kepler.KeplerConjecture`, Theorem 1.1 of the text. **Proved**: `Kepler.kepler` (`Kepler/Final.lean`). |
 | (C1) nonlinear inequalities | **Lean verified**: for each of the 823 statements `Kepler.Ineq.Entry<index>` (the 807 entries of the prepared list and 16 further statements) and for the 5 corner cases `Kepler.Ineq.Corner<c>` a theorem `ineq` (modules `Kepler/Nonlinear/Gen/I<index>`, `CT<c>` on the server), each with the axioms `propext`, `Classical.choice`, `Quot.sound` only. Record: `work/summary_C1.txt` on the server (828 statements, no failure; 37,658 certificate files, 34.5 CPU-h of kernel time). |
-| (C2) tame graphs | **Lean verified, for the graphs of the generation**: `Kepler.Tame.classification` (`Kepler/Tame/Claim.lean`): a tame final graph that arises from the seed of a series `M = 3, 4, 5, 6` by the steps of the generation is isomorphic to one of the 19,482 graphs of the list. Axioms: the three standard ones. Record: `work/summary_C2.txt` on the server (9.4 million graphs of the search, 1,174 modules, no failure, 19.2 CPU-h of kernel time). **Not contained:** that every tame plane graph arises in the generation (cited by the text). |
+| (C2) tame graphs | **Lean verified, for the graphs of the generation**: `Kepler.Tame.classification` (`Kepler/Tame/Claim.lean`): a tame final graph that arises from the seed of a series `M = 3, 4, 5, 6` by the steps of the generation is isomorphic to one of the 19,482 graphs of the list. Axioms: the three standard ones. Record: `work/summary_C2.txt` on the server (9.4 million graphs of the search, 1,174 modules, no failure, 19.2 CPU-h of kernel time). The completeness of the generation (every tame plane graph arises in it), which the text cites, is Lean verified separately (`Kepler.Complete.PMap.completeness`, section "The analytic part"). |
 | (C3) linear programs | **Lean verified**: `Kepler.LP.lp_claim` (`Kepler/LP/Claim.lean`): every one of the 19,482 graphs of the list is refuted (Computation `comp:lp` of the text). Axioms: the three standard ones. 35,606 infeasible linear programs, 1.8 CPU-h of kernel time. |
 | (C2) and (C3) | **Lean verified**: `Kepler.Tame.tame_refuted` (`Kepler/Tame/Refuted.lean`): a tame final graph of the generation is isomorphic to a graph whose linear programs are refuted. Axioms: the three standard ones. |
-| Analytic part | Not in scope so far. |
+| Analytic part | **Lean verified** (section "The analytic part"; final assembly `Kepler/Final.lean`). |
 
 Kernel time of the three parts: 55.5 CPU-h. The modules were compiled with `scripts/build.py` (one `lean` process
-a module); a build with lake has not been run. Nothing of `Lean/` is committed.
+a module); a build with lake has not been run. The generated modules (`Kepler/Nonlinear/Gen`, `Kepler/LP/Gen`,
+`Kepler/Tame/Gen`, about 3.6 million lines) are not committed: `certgen/*.py` writes them on the server (section
+"Build").
 
-Not part of (C1) in Lean: the bookkeeping of `prepcheck.py` (the 23,237 cases of Flyspeck's list cover the
-entries; the Lean statements are about the entries themselves, so this step is not needed) and the program
-`ox3q1h.py` of Section 5 of the text. The theorems of (C1) are in one module per statement; a module that
-collects them, and a build with lake, do not exist yet.
+Not part of (C1) in Lean, and not needed: the bookkeeping of `prepcheck.py` (the 23,237 cases of Flyspeck's list
+cover the entries; the Lean statements are about the entries themselves). The program `ox3q1h.py` of Section 5 of
+the text is replaced by a decision tree in Lean (`Kepler/Analytic/Cells/Open*.lean`). The theorems of (C1) are in
+one module per statement; `Kepler/Final.lean` imports the 757 entries and the 4 corner cases that the proof uses.
 
-## For work on the analytic part
+## How the analytic part uses the computer parts
 
-The analytic proof may use the results of the computer parts as hypotheses without the checkers.
+The analytic part uses the computer parts through these statements; `Kepler/Final.lean` discharges them with the
+theorems of the kernel runs.
 
 * (C1): import `Kepler.Ineq.Statements` (it needs Mathlib and `Kepler/Nonlinear/MatanReal.lean`,
   `AtanReal.lean` only). The functions are those of Flyspeck's list in the variables `x_i = y_i²`: for instance
@@ -43,18 +46,18 @@ The analytic proof may use the results of the computer parts as hypotheses witho
   part of the analytic work (Lemma `CM` and Section 5 of the text). `hminus` is the number
   `1.2317544220903043901` of Section 1.
 * (C3): `Kepler/LP/Sound.lean` (it needs Mathlib and the files `Basic` to `Check` of `Kepler/LP`):
-  `Refutable`, `Feasible`, `Refutable.not_realized`. To use the claim one shows, for the property "a
+  `Refutable`, `Feasible`, `Refutable.not_realized`. Section 9 (`S9.lp_not_realized`) shows, for the property "a
   contravening packing realizes the branch": the deductions of `propagate` hold, one branch of every
   applicable rule of `applySplit` is realized, and the point of the packing satisfies every row of `rowAt`
   (the relations (L1) to (L5) of Section 9; all numbers are those of `lpmodel.py` times `cD`).
-* (C2): `Kepler/Tame/Claim.lean` (`classification`) and `Refuted.lean` (`tame_refuted`). To use them one
+* (C2): `Kepler/Tame/Claim.lean` (`classification`) and `Refuted.lean` (`tame_refuted`). The analytic part
   shows that the plane graph of a contravening packing is, up to an isomorphism, a final graph `g` with
   `Reach M (seed M) g` (the completeness of the generation, for the choice of face and vertex of
-  `Kepler/Tame/Basic.lean`), and that it is `Tame` (Theorem `tame` of the text; the constants of `Tame` are at
+  `Kepler/Tame/Basic.lean`: `Kepler/Complete/`), and that it is `Tame` (Theorem `tame` of the text; the constants of `Tame` are at
   most those of the text). `isoOK` then gives the graph of the list, and `archNum` its list of faces, for which
   (C3) speaks.
 
-## The analytic part (in progress since 4 December 2026)
+## The analytic part (4 and 5 December 2026)
 
 The top of the proof is `Kepler/Analytic/Main.lean`: **`kepler_of_main : MainEstimate → NegligibleG →
 KeplerConjecture`** (Lean verified, three axioms). The two hypotheses are the two halves of the text:
@@ -62,12 +65,15 @@ KeplerConjecture`** (Lean verified, three axioms). The two hypotheses are the tw
 * `MainEstimate` (Theorem `main-estimate`: `𝓛(V, v) ≤ 12`), Sections 6 to 9 with (C1) to (C3);
 * `NegligibleG` (Theorem `G`: the function `G` of Lemma `accounting` is negligible), Sections 4 and 5 with (C1).
 
+Rows marked "given …" or "with the hypotheses" state theorems with hypotheses. Each such hypothesis is proved in
+another row, and `Kepler/Final.lean` puts them together.
+
 | File | Contents | State |
 |---|---|---|
 | `Kepler/Analytic/Reduction.lean` | Section 3: saturated packings (Zorn), Lemma `count` (1), Voronoi cells, Lemma `reduction` (`density_bound_of_G`), `kepler_of_G` | Lean verified |
 | `Kepler/Analytic/Constants.lean` | `h₀`, `L`, bounds for `σ₀`, `τ₀ > 0`, `m₂ > 0`, `8 m₁ - 96 m₂ = 4 √2` | Lean verified |
 | `Kepler/Analytic/Main.lean` | `MainEstimate`, `NegligibleG`, Lemma `accounting` (1), `kepler_of_main` | Lean verified |
-| `Kepler/Analytic/Geom/Simplex.lean` | Section 2: coordinates, `Δ = 4 det²`, the identities of Lemma `CM`, the dihedral angle and `dihV_eq_dihatn` | Lean verified (Lemma `CM` (1), (3)); the rest of Section 2 to do |
+| `Kepler/Analytic/Geom/Simplex.lean` | Section 2: coordinates, `Δ = 4 det²`, the identities of Lemma `CM`, the dihedral angle and `dihV_eq_dihatn` | Lean verified (Lemma `CM` (1), (3); the rest of Section 2 in the rows below, as far as the proof uses it) |
 | `Kepler/Analytic/Geom/Cyl.lean` | orthonormal frames; cylindrical coordinates preserve volume; polar coordinates; the volume of an angular wedge of the unit ball is `(2/3)·(angle)` | Lean verified |
 | `Kepler/Analytic/Geom/Azim.lean` | cross product; the azimuth `azim v u w ∈ [0, 2π)`; `azim ∈ (0, π)` iff `det(v, u, w) > 0` (`azim_pos_lt_pi_iff`); then it is the dihedral angle (`azim_eq_dihV`); additivity mod `2π` (`azim_add`) | Lean verified |
 | `Kepler/Analytic/Annulus/Basic.lean` | Section 6: packings in `𝔹`, Lemma `reduce-annulus` (`main_of_annulus`), Lemma `segment-triangle`, Lemma `planar` | Lean verified |
@@ -100,7 +106,7 @@ KeplerConjecture`** (Lean verified, three axioms). The two hypotheses are the tw
 | `Kepler/Analytic/Final/Realize.lean` | The interface of Section 9: a packing realizes a graph of the list (`Realizes`) | definition |
 | `Kepler/Analytic/Cells/*.lean` (`Cells/PLAN.md`, generators `Cells/gen/`) | Sections 4–5 from the hypothesis `MarchalCells` (the cell decomposition): Theorem `G`, Theorem `cluster`, the cluster claims from (C1) (`negligibleG_of_entries`, `negligibleG_of`, `kepler_of_cells`) | Lean verified (given `MarchalCells`, `ClaimsOpen`) |
 | `Kepler/Analytic/Marchal/*.lean` (52 files, `Check.lean` prints the axioms of 78 results) | **Section 4**: the Marchal cells (`Defs`), Lemma `sqrt2`, the volume of a tetrahedron, the cells overlap in measure zero (`cells_aedisjoint`, Rogers decomposition, power functions), vertex sets, `cells_sub_closedBall`, covering for 3- and 4-cells (`cap_sub_triCone4`), measurability and finiteness, the angle sums (`sol_sum`, `dih_sum`), `cellSystem`, `shapes`, `marchalCells_of_clusters`; the cluster data (`Cl*.lean`): the dihedral angles around a short edge sum to 2π (`dih_sum_eq`), the contributions of the cells (`contrib_3`, `contrib_4`), the leaves sorted by their angle about the edge, Lemma `wedges` (`ClWedge`), Lemma `23cell` (`ClRot`, rotation and the intermediate value theorem), the cluster data and Γ(e) = Σ g (`ClData`, `ClGam`), `clusters`, **`marchalCells : MarchalCells`** | Lean verified |
-| `Kepler/Final.lean`, `Kepler/Tame/RefutedOK.lean` | **The final assembly**: **`kepler : KeplerConjecture`** (three axioms), via `kepler_of_geo : P5NGeoD02 → P5NGeo01' → P5NGeo23 → KeplerConjecture`, `kepler_of_R2 : P5TwoR2 → KeplerConjecture`, `kepler_of_last2 : P5TwoR2 → P6sIIrest → KeplerConjecture`, `kepler_of_str : P5str → P6str → KeplerConjecture`, `kepler_of_open7 : Q4M7 → P5str → P6str → KeplerConjecture` and `kepler_of_main_local : MainLocal → KeplerConjecture` (with `Marchal.marchalCells`, `q4M6b`, `m78_q4M8`, `p6T1`, `main_local_of_open5` and 87 more entry modules), `kepler_of_local_cells : MainLocal → MarchalCells → KeplerConjecture` (and `kepler_of_open` with `Cells.ClaimsOpen`), with all entries of (C1) (422 modules `Nonlinear/Gen/I*`), (C2) and (C3) discharged; `tame_refuted_ok` (with `listOK`, `Tame/Gen/LinkOK*.lean` generated by `certgen/tamegen.py linkok`). Built in `Kepler-Verification/Lean` (the copy with the generated modules); `scripts/sync.sh` now copies with `rsync -rlc` so that local file times cannot make the generated modules stale | **Lean verified** |
+| `Kepler/Final.lean`, `Kepler/Tame/RefutedOK.lean` | **The final assembly**: **`kepler : KeplerConjecture`** (three axioms), via `kepler_of_geo : P5NGeoD02 → P5NGeo01' → P5NGeo23 → KeplerConjecture`, `kepler_of_R2 : P5TwoR2 → KeplerConjecture`, `kepler_of_last2 : P5TwoR2 → P6sIIrest → KeplerConjecture`, `kepler_of_str : P5str → P6str → KeplerConjecture`, `kepler_of_open7 : Q4M7 → P5str → P6str → KeplerConjecture` and `kepler_of_main_local : MainLocal → KeplerConjecture` (with `Marchal.marchalCells`, `q4M6b`, `m78_q4M8`, `p6T1`, `main_local_of_open5` and 87 more entry modules), `kepler_of_local_cells : MainLocal → MarchalCells → KeplerConjecture` (and `kepler_of_open` with `Cells.ClaimsOpen`), with all entries of (C1) (757 modules `Nonlinear/Gen/I*`), (C2) and (C3) discharged; `tame_refuted_ok` (with `listOK`, `Tame/Gen/LinkOK*.lean` generated by `certgen/tamegen.py linkok`). Built in `Kepler-Verification/Lean` (the copy with the generated modules); `scripts/sync.sh` now copies with `rsync -rlc` so that local file times cannot make the generated modules stale | **Lean verified** |
 | `Kepler/Analytic/Cells/Open*.lean` (generator `Cells/gen/gen_q13.py`) | The four claims of Section 5 from (C1): `claimTSK3_of`, `claimTSK4_of`, `claimQ8_of`, `claimQ13_of`, `claimsOpen_of`; Eriksson's formula `sol_eriksson` | Lean verified |
 | `Kepler/Analytic/Geom/Slice.lean` | Slicing a convex polygon along a diagonal: the pieces are convex (`ConvPoly.sub`, `ConvPoly.chord_pos`) and `τ` is additive (`tauP_split`) | Lean verified |
 | `Kepler/Analytic/Local/TriTau.lean` | `τ` of a convex triangle is the function `τ_tri` of the list at its simplex (`ConvPoly.tri_tau_eq`) | Lean verified |
@@ -122,12 +128,10 @@ KeplerConjecture`** (Lean verified, three axioms). The two hypotheses are the tw
 | `Kepler/Analytic/Annulus/Contra.lean` | Lemma `contravening` from Lemma `13-15` (`exists_contravening`); `kepler_of_parts`: `KeplerConjecture` from `Lemma1315`, `NoContravening` and `NegligibleG` | Lean verified |
 | `Kepler/Analytic/Geom/Girard.lean` | `solid K = 3 vol(K ∩ B(0,1))`; the solid angle of the dihedral wedge of a simplex is `2 dihV` (`solid_wedgeA`); **Girard's formula** for a trihedral cone (`solid_triCone`, Lemma `CM` (5)) | Lean verified |
 
-What remains for a proof of `KeplerConjecture`: by `Kepler.kepler_of_parts` (Lean verified) it follows from three
-statements, `Lemma1315` (Lemma `13-15` of the text), `NoContravening` (there is no contravening packing: Sections 7
-to 9 with the computer parts) and `NegligibleG` (Sections 4 and 5). Still open inside them: Lemma `13-15` (with
-Lemma `disks` and Lemma `poly-area`), Sections 4, 5, 7, 8, 9, and the parts that (C1) to (C3) leave open: the
-completeness of the plane graph generation (for (C2)), the node bounds (`nodelp.py`), the step from each entry of
-(C1) and each row of (C3) to the geometric quantities it is about, and `ox3q1h.py`.
+Nothing remains for `KeplerConjecture`. `Kepler.kepler` (`Kepler/Final.lean`) proves it by `Kepler.kepler_of_parts`
+from `Lemma1315` (`Final.lemma1315_ok`), `NoContravening` (`Final.noContravening`, from `MainLocal`) and
+`NegligibleG` (`negligibleG_of_entries`, with `Marchal.marchalCells`). All three are proved, and the generated
+modules discharge the entries of (C1), (C2) and (C3).
 
 ## (C1) Nonlinear inequalities
 
@@ -244,7 +248,8 @@ nonfinal face, its first vertex with the most faces). The text cites the complet
 development of Nipkow, Bauer and Schultz, which is stated for their choice (the vertex of least height); that
 the choice does not matter is part of that theory and not proved here. `Tame` has the conditions of Definition
 `tame` on the numbers of vertices and faces at a vertex and on the weights; the shape of the graph is the
-business of the generation.
+business of the generation. The completeness is Lean verified separately, for the choice of `Basic.lean`
+(`Kepler.Complete.PMap.completeness`, `Kepler/Complete/`), so the proof does not need the Isabelle theorem.
 
 ## Runs
 
@@ -289,6 +294,8 @@ bash scripts/phase_tame.sh                               # (C2): the search, its
 python3 certgen/tamegen.py all Kepler/Tame/Gen           # (C2): the module that collects the four series
 python3 certgen/tamegen.py link Kepler/Tame/Gen          # (C2), (C3): the graphs of the list are those of (C3)
 bash scripts/phase_tame_final.sh                         # `Kepler.Tame.Refuted`, work/summary_C2.txt
+python3 certgen/tamegen.py linkok Kepler/Tame/Gen        # the list graphs pass `listOK` (Tame/Gen/LinkOK*.lean)
+python3 scripts/build.py Kepler.Final                    # the analytic part and `Kepler.kepler` with its axioms
 ```
 
 Modules with many kernel theorems are compiled with one thread (`LEAN_NUM_THREADS=1`) and
