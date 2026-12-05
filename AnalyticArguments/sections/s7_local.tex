@@ -209,7 +209,8 @@ In each case use lateral motion of the indicated vertex, with the base triangle 
 and its neighbours (for 684 with $k=5$ two successive constructions).  By
 Computation~\ref{comp:deform} the function has no interior local minimum along the motion, so a
 minimizer of smallest index has the edge at an end of its range; the angle conditions guarantee
-that the deformed polygon stays nonreflexive.
+that the deformed polygon stays nonreflexive.  (Next to straight vertices the precise conditions are
+those of Lemma~\ref{lem:str-def}.)
 \end{proof}
 
 \begin{lemma}\label{lem:generic}
@@ -301,30 +302,37 @@ Lemmas~\ref{lem:odx}--\ref{lem:generic}, which show that a minimizer lies in the
 \begin{itemize}
 \item Hexagons.  If some diagonal is $\le\stab$, subdivide and slice:
 $D(6I1,\{0,2\})\Ra\{5M1,3M1\}$ and $D(6I1,\{0,3\})\Ra\{4M2\}$ (the two halves are equivalent).
-Otherwise all diagonals exceed $\stab$, $\v$ is generic, some edge has length $2$, and by
-propagation all edges have length $2$: $6I1\Ra6T1$.
+Otherwise all diagonals exceed $\stab$.  A minimizer with a straight vertex is treated by
+Lemma~\ref{lem:str-6}.  Otherwise $\v$ is strictly convex and generic, some edge has length $2$, and
+by propagation all edges have length $2$: $6I1\Ra6T1$.
 \item Pentagons.  For $s\in\{5I1,5I2,5I3,5M1\}$: if all diagonals exceed $\stab$, $s$ transfers to
 5M2; otherwise subdivide and slice:
 $D(5I1,\{0,2\})\Ra\{4M2,3M1\}$, $D(5I2,\{0,2\})\Ra\{4M3,3T1\}$, $D(5M1,\{0,2\})\Ra\{4M2,3T4\}$,
 $D(5M1,\{0,3\})\Ra\{4M4,3M1\}$, $D(5M1,\{2,4\})\Ra\{4M5,3M1\}$, and $5I3$ transfers to $5M1$.
 For 5M2: a diagonal $\le\stab$ leads, according to the length of the distinguished edge, to the
-previous systems or to $\{4M6,3T4\}$, $\{3T1,4M7\}$, $\{3T1,4M8\}$; otherwise $\v$ is generic, all
+previous systems or to $\{4M6,3T4\}$, $\{3T1,4M7\}$, $\{3T1,4M8\}$.  Otherwise, if $\v$ has a straight
+vertex, Lemma~\ref{lem:str-5} gives $\{5M2\}\Ra\{4M6,4M7,4M8,3T1,3T4\}$; if not, $\v$ is generic, all
 standard edges have length $2$ (Lemma~\ref{lem:generic}), and the distinguished edge is minimal by
-Lemma~\ref{lem:imj} or Lemma~\ref{lem:482}(3): $5M2\Ra5T1$.
+Lemma~\ref{lem:482}(3) (turn the ear $\v_{p+4},\v_p$ rigidly about $\R\v_{p+3}$, as in
+Lemma~\ref{lem:str-def}(3)): $5M2\Ra5T1$.
 \item Quadrilaterals.  $4I1\Ra\{4I2,D(4I1,\{0,2\})\}$ and $D(4I1,\{0,2\})\Ra3M1$ by slicing.
 $4I2\Ra\{4T1,4T2\}$: if both diagonals exceed $\stab$, all edges are $2$; otherwise the shorter
 diagonal lies in $[3,\stab]$, no vertex is straight (\ID{2485876245b}), and either both diagonals
 are $3$ (4T2) or Lemma~\ref{lem:482}(1) makes all edges $2$ (4T1).  $4I3\Ra\{4T4,4M6\}$ since
 $D(4I3,\{0,2\})$ is equivalent to 4T4.  $4M2\Ra\{3M1,3T4,4M6\}$, $4M3\Ra\{3T1,3T6,4M6\}$,
 $4M4\Ra\{3T4,3M1,3T3,4M7\}$, $4M5\Ra\{3T4,4M8\}$ by slicing along a diagonal $\le\stab$ or transfer.
-For $4M6,4M7,4M8$ with both diagonals $>\stab$: $\v$ is generic with at most one straight vertex;
-by Lemma~\ref{lem:482}(2),(3) each edge is extremal and standard edges have length $2$ (for a
-straight vertex both of its edges are minimal, by Lemma~\ref{lem:imj} and the computations
-\ID{6184614449}, \ID{1348932091}, \ID{5557288534}, \ID{2073661826}, \ID{8405387449},
-\ID{9368433105}, \ID{5550839403} that exclude the remaining configurations).  A nonstandard edge
-of length $2\hz$ transfers the system to 4M6 (resp.\ is excluded by \ID{8495326405}), and two
-nonstandard edges of length $\stab$ give 4T3 or, after slicing along the shorter diagonal, which is
-$\le3.62$ (\ID{2171548893}), 3T7.  If a diagonal equals $\stab$, slicing gives
+For $4M6,4M7,4M8$ with both diagonals $>\stab$: a minimizer with a straight vertex is treated by
+Lemma~\ref{lem:str-4} (which replaces the computations cited for this case in~\cite{DSP}).
+Otherwise $\v$ is strictly convex and generic; by Lemma~\ref{lem:482}(2),(3) each edge is extremal
+and standard edges have length $2$.  A nonstandard edge of length $2\hz$ lies in the standard range,
+so $\v\in\BB_{4M6}$ with $\tau^*(4M6,\v)<0$ and $\MM_{4M6}\ne\emptyset$ (the edge ranges are not
+nested, so this uses $\MM_{4M6}=\emptyset$, i.e.\ the bound on all of $\BB_{4M6}$, not
+Lemma~\ref{lem:operations}(2)); in 4M6 itself such an edge is excluded by \ID{8495326405}.  An edge
+of length $\stab$ in 4M6 gives 4T3.  In 4M7 the two edges at $\v_0$ cannot both have length $\stab$:
+then $\abs{\v_1-\v_3}<3.915$ (\ID{6459846571}), and turning $\v_0$ about $\R\v_3$ in the sense that
+shortens $\v_0\v_1$ decreases $\tau$ (Lemma~\ref{lem:482}(3), \ID{6843920790}).  In 4M8 two edges of
+length $\stab$ give, after slicing along the shorter diagonal, which is $\le3.62$
+(\ID{2171548893}), two triangles 3T7.  If a diagonal equals $\stab$, slicing gives
 $\{4T5\}$, $\{3M1,3T3,3T4\}$ or $\{3T4\}$.
 \item Triangles.  $3I1\Ra\{3T2,3T5\}$ and $3M1\Ra\{3T1,3T5\}$: by Lemma~\ref{lem:482}(2) the edges
 are extremal, i.e.\ of length $2$ or $2\hz$.
@@ -457,6 +465,8 @@ $\MM_s=\emptyset$ for $s=5T1$.
 
 \begin{proof}
 Let $\v\in\BB_s$: a pentagon $\v_0,\dots,\v_4$ with edges $2$ and diagonals $>\stab$, $d(s)=0.616$.
+It has no straight vertex: for a straight vertex $\v_0$ with both edges $2$ the projection bounds in
+the proof of Lemma~\ref{lem:str-5} give $\abs{\v_2-\v_3}\ge2.06$.
 
 \emph{(a) A vertex with two short diagonals.}  Let $t=\abs{\v_0-\v_2}$ be a shortest diagonal.
 Ptolemy's inequality for $\v_0,\v_2,\v_3,\v_4$ gives
@@ -508,7 +518,8 @@ $\MM_s=\emptyset$ for $s=6T1$.
 
 \begin{proof}
 Suppose $\v\in\MM_s$: a hexagon $\v_0,\dots,\v_5$ with edges $2$, diagonals $>\stab$, and
-$\tau(\v)<d(s)=0.712$.
+$\tau(\v)<d(s)=0.712$.  If $\v$ has a straight vertex, Lemma~\ref{lem:6T1w} below applies; so let $\v$
+be strictly convex, so that the outer simplices below have $\Delta>0$.
 
 \emph{(a)} Since $\rho\ge1$, $\tau(\v)\ge\sigma(\v)-4\solz$, so the area satisfies
 $\sigma(\v)<0.712+4\solz<\pi$.  By \ID{6459846571} (a triangle with two edges $2$ and norms in
@@ -531,7 +542,15 @@ minimizer $z_1$ of $\tau_d$ over the apex norms with $\Delta\ge0$.  At an interi
 point $\tau_d>0$ (\ID{9692636487} gives $\Delta>15$ there, then \ID{6877738680}), and at $z=2\hz$,
 $\tau_d=\mu\sqrt\Delta\ge0$; both contradict $\tau(T)<0$.  Hence $z_1=2$, where
 $\tau_d=\mu_2\sqrt{D_0}-\solz\ge\beta_2,\beta_3,\beta_4$ according to $D_0$ (on $[16,100]$ the
-square root lies above its secant), or $\Delta=0$ at $z_1$, where $\tau_d=\phi(z_1)=\beta_0$.
+square root lies above its secant), or $\Delta=0$ at $z_1$, where $\tau_d=\phi(z_1)=\beta_0$.  Here
+$D_0>0$, which the regimes $2,3,4$ need: with $a=\abs\u^2$, $b=\abs\w^2$, $t=\abs{\u-\w}^2$,
+\[
+D_0=(a-4)(b-4)(16-t)+4(a+b-t)(16-a-b)+4(t-4)(16-t),
+\]
+so $D_0\le0$ forces $t>a+b$, and then
+$\Delta(z)-D_0=(z^2-4)\,t\,(a+b+4-t-z^2)\le0$ for all apex norms $z\ge2$, contrary to $\Delta(T)>0$.
+Since $\Delta$ is a concave quadratic function of $z^2$ with $\Delta=D_0>0$ at $z=2$, a point $z_1$
+with $\Delta=0$ is the larger root $z_0$, and $\Delta\le0$ at $2\hz$, as regime $0$ requires.
 
 \emph{(d)} The inequalities \ID{7550003505 a b c} ($0\le a\le b\le c\le4$, $35$ statements) state
 $\tau(C)+\beta_a+\beta_b+\beta_c>0.712$ for the three outer simplices on the box
@@ -540,6 +559,8 @@ regimes coincide, the corresponding diagonals are ordered, which is no loss sinc
 of $C$ permute the outer simplices together with their regimes.  Hence $\tau(\v)>0.712$, a
 contradiction.
 \end{proof}
+
+\input{sections/s7_straight}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main-local}]
 By Lemma~\ref{lem:scs-basic}, a counterexample gives $\MM_s\ne\emptyset$ for some $s\in\smain$;

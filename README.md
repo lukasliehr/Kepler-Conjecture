@@ -74,7 +74,7 @@ What is verified, part by part, and what has to be trusted: [STATUS.md](STATUS.m
 
 ## The proof
 
-The proof is in [AnalyticArguments/kepler.pdf](AnalyticArguments/kepler.pdf) (43 pages,
+The proof is in [AnalyticArguments/kepler.pdf](AnalyticArguments/kepler.pdf) (50 pages,
 source [AnalyticArguments/kepler.tex](AnalyticArguments/kepler.tex)).  It follows Hales's proof
 in the form of *Dense Sphere Packings* and the Flyspeck project, with Marchal's cell
 decomposition:

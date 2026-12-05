@@ -100,8 +100,10 @@ Bauer and Schultz~\cite{Nipkow} literally (the Isabelle definitions \texttt{Seed
 starting from a seed consisting of a final face with $m\in\{3,4,5,6\}$ vertices and its nonfinal
 complement, the smallest nonfinal face $f$ and its vertex $v$ of least height are fixed, and all
 ways of inserting a new final face with $3$ to $m$ vertices into $f$ along the edge ending at $v$
-are generated.  Every plane graph whose largest face has $m$ vertices arises in this way (this is
-the completeness theorem of the Isabelle development).  A partial graph is discarded when it has
+are generated.  Every plane graph whose largest face has $m$ vertices arises in this way, up to
+isomorphism.  The Isabelle development proves this for its choice of face and vertex; the argument
+of Lemma~\ref{lem:gen-complete} below, which was formalized in the verification, works for every
+choice.  A partial graph is discarded when it has
 more than $15$ vertices, a vertex in more than $7$ faces, a vertex all of whose faces are final with
 fewer than $3$ faces or of a forbidden type, or when the following lower bound for the admissible
 weight of every completion reaches $\tgt$: the sum of $d(k)$ over the final faces plus the excesses
@@ -113,6 +115,38 @@ graph).  Accepted graphs are identified up to orientation preserving or reversin
 canonical code (the lexicographically smallest breadth-first labelling over all darts and both
 orientations).  The constants used are those of the Flyspeck archive, which are at most those of
 Definition~\ref{def:tame}; so the enumeration covers the tame graphs of the text.
+
+\begin{lemma}[completeness of the generation]\label{lem:gen-complete}
+Let $H$ be a plane graph (a connected graph with a rotation system satisfying Euler's formula) with
+at most $15$ vertices, whose faces are bounded by simple cycles of length at most $m$, one of them of
+length $m$.  Then, for every rule that picks a nonfinal face and a vertex of it, $H$ arises up to
+orientation preserving isomorphism as a final graph of the generation from the seed with $m$
+vertices.
+\end{lemma}
+
+\begin{proof}
+\emph{Jordan curve theorem for plane maps.}  A simple cycle of $H$ bounds a set of faces, its left
+side: the faces to its left are connected around the cycle, and a path in the dual graph from the
+left to the right side would give a cycle of odd intersection number mod $2$, while the incidence
+matrices satisfy $\partial^2=0$ and, by Euler's formula, every dual cycle is a boundary mod $2$.  A
+region bounded by a simple cycle and cut by a path through its inside is the disjoint union of the
+two regions bounded by the two new cycles.
+
+\emph{Invariant.}  A partial graph $g$ with an injective map $\varphi$ from its vertices to those of
+$H$ such that every final face of $g$ is mapped onto a face of $H$, every nonfinal face onto a
+simple cycle of $H$, and every face of $H$ is a final face or lies in the region of exactly one
+nonfinal face.  The seed (a face of $H$ with $m$ vertices and its complement) satisfies it.
+
+\emph{Step.}  Let the rule pick the nonfinal face $Y=(y_0,\dots,y_{L-1})$ and a vertex of it, and let
+$F$ be the face of $H$ in the region of $Y$ that contains the edge from $y_{L-1}$ to $y_0$ (as
+oriented by the rule).  Walking along $F$ from this edge, the vertices of $F$ that are already in $g$
+appear in increasing order along $Y$, and $F$ cuts the region of $Y$ into $F$ and regions bounded by
+simple cycles.  The item list of this walk (old vertices, and the numbers of new vertices between
+them) is one of the candidates of the step, since the candidate tables list all item lists of
+length $\le m$ in lexicographic order.  So $g$ has a child in which $F$ is final and which satisfies
+the invariant.  The number of faces of $H$ that are not final decreases; when it is $0$, $\varphi$
+is an isomorphism of $g$ onto $H$.
+\end{proof}
 
 \emph{Result.}  The four series $m=3,4,5,6$ produce $8$, $1{,}142$, $15{,}961$ and $2{,}371$ tame
 graphs, $19{,}482$ in total, after $7.1\cdot10^7$, $4.3\cdot10^8$ and $1.3\cdot10^8$ search nodes for

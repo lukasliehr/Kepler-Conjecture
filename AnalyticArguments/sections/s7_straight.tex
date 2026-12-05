@@ -1,0 +1,355 @@
+\subsection{Straight vertices at minimizers}\label{sec:straight}
+
+The reductions of Proposition~\ref{prop:completeness} for the systems 4M6, 4M7, 4M8, 5M2 and for
+hexagons with all diagonals $>\stab$ need an argument for minimizers with straight vertices, which
+Lemma~\ref{lem:imj} alone does not give: by Lemma~\ref{lem:generic}(1) a pentagon may have two and a
+hexagon three straight vertices, and Lemma~\ref{lem:482}(1) does not apply next to them.  The
+arguments of this subsection were found necessary in the formal verification (the folder
+\file{Lean}); they replace the corresponding sentences of the proof of
+Proposition~\ref{prop:completeness}.
+
+\emph{Setting.}  Let $s$ be one of 4M6, 4M7, 4M8, 5M2, or the hexagon system 6M with all edges
+standard and all diagonals in $[\stab,4\hz^+]$ (the part of 6I1 left after the slices along
+diagonals $\le\stab$).  Then every edge range lies in $[2,\stab]$, no two consecutive edges are
+nonstandard, all diagonals are $\ge\stab$, $J=\emptyset$, and $\tau^*(s,\cdot)=\tau-d(s)$; so a
+$\v\in\MM_s$ minimizes $\tau$ on $\BB_s$.  For $\v\in\BB_s$ all determinants
+$\det(\v_n,\v_{n+1},\v_m)$ are $\ge0$, since $P(\v)$ is convex.  Write
+$D_i=\det(\v_{i-1},\v_i,\v_{i+1})$; the vertex $\v_i$ is straight iff $D_i=0$.  For a triangle with a
+straight vertex (a flat outer simplex below) $\tau$ is computed with the dihedral angles
+$\pi,0,0$, that is, $\tau=(\rho(\abs{\v_i})-1)\pi-\solz$ at the straight vertex $\v_i$; with this
+convention $\tau$ is additive under slicing along a diagonal whenever the dihedral angles add, which
+holds when the relevant determinants are $\ge0$ and the angle being split is positive.  We put
+$\theta_e=\arccos0.6851$: two points of norm in $[2,2\hz]$ at distance $\ge2$ subtend an angle
+$\ge\theta_e$ at $\0$.
+
+\begin{lemma}[geometry of straight vertices]\label{lem:str-geo}
+Let $\v\in\BB_s$.
+\begin{enumerate}
+\item If some $\det(\v_n,\v_{n+1},\v_m)$ vanishes, some vertex is straight.  A straight vertex lies
+in the open cone of its neighbours: $\v_i=\alpha\v_{i-1}+\beta\v_{i+1}$ with $\alpha,\beta>0$.
+\item If $\mathbf S=\alpha\mathbf A+\beta\mathbf B$ ($\alpha,\beta\ge0$), all three norms lie in
+$[2,2\hz]$ and $\abs{\mathbf S-\mathbf A},\abs{\mathbf S-\mathbf B}\ge2$, then $\alpha+\beta>1$,
+$\langle\mathbf A,\mathbf B\rangle<0$, and $\abs{\mathbf A-\mathbf B}\ge3.106>\stab$.  In particular
+the diagonal across a straight vertex exceeds $\stab$.
+\item If $\v_i$ is straight, $\tau(\v)=\tau(\v^{(i)})+(\rho(\abs{\v_i})-1)\pi-\solz$, where
+$\v^{(i)}$ is the polygon with $\v_i$ removed.
+\item If all vertices are straight (all $\v_i$ in a plane through $\0$), then
+$\tau(\v)\ge2\pi-(k-2)\solz\ge1$ for $k\le6$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $\det(\v_n,\v_{n+1},\v_{n+l})=0$ with $l\ge3$, write $\v_{n+l}=a\v_n+b\v_{n+1}$ (consecutive
+vertices are independent).  If $a,b\ge0$, $\v_{n+l}$ would lie in the cone over the edge, which the
+rhombus argument of Lemma~\ref{lem:scs-basic} excludes.  If $a<0$, then
+$0\le\det(\v_{n+1},\v_{n+2},\v_{n+l})=a D_{n+1}$ forces $D_{n+1}=0$; if $b<0$, then
+$0\le\det(\v_{n-1},\v_n,\v_{n+l})=bD_n$ forces $D_n=0$.  If $D_i=0$, the neighbours of $\v_i$ are
+independent: if $\v_{i-1}=-c\v_{i+1}$ ($c>0$), then for the standard edge, say $\v_i\v_{i+1}$,
+$\langle\v_i,\v_{i+1}\rangle\ge(8-4\hz^2)/2$ and
+$\abs{\v_i-\v_{i-1}}^2\ge8+2c\langle\v_i,\v_{i+1}\rangle>\stab^2$.  So
+$\v_i=\alpha\v_{i-1}+\beta\v_{i+1}$; taking inner products with the neighbours gives $\beta>0$ from the
+standard edge and $\alpha\ge0$ by the rhombus argument once more, and $\alpha=0$ would make $\v_i$
+parallel to $\v_{i+1}$.
+
+(2) If $\sigma=\alpha+\beta\le1$, then $\abs{\mathbf S}^2\le2.35$.  With $\mathbf S-\sigma\mathbf A=
+\beta(\mathbf B-\mathbf A)$ and
+$\abs{\mathbf S-\sigma\mathbf A}^2=(1-\sigma)\abs{\mathbf S}^2+\sigma\abs{\mathbf S-\mathbf A}^2+
+\sigma(\sigma-1)\abs{\mathbf A}^2\ge4\sigma^2-\sigma^2\abs{\mathbf S}^2/4$ (the difference is
+$\abs{\mathbf S}^2(1-\sigma/2)^2$), one gets $\beta\abs{\mathbf A-\mathbf B}\ge1.553\sigma$, likewise
+$\alpha\abs{\mathbf A-\mathbf B}\ge1.553\sigma$, and adding, $\abs{\mathbf A-\mathbf B}\ge3.106$.  As
+$\mathbf S$ lies in the cone of $\mathbf A,\mathbf B$,
+$\angle(\mathbf A,\mathbf B)=\angle(\mathbf A,\mathbf S)+\angle(\mathbf S,\mathbf B)\ge2\theta_e>\pi/2$,
+so $\langle\mathbf A,\mathbf B\rangle<0$.
+
+(3) The angles $\angle_j$ of $P(\v)$ and $P(\v^{(i)})$ agree for $j\ne i$ (the planes through $\0$,
+$\v_{i\pm1}$ and $\v_i$ coincide), $\angle_i=\pi$, and $k$ drops by one.
+
+(4) Every angle $\angle_i$ is $\pi$, so with $\rho\ge1$,
+$\tau\ge k\pi-(\pi+\solz)(k-2)=2\pi-(k-2)\solz$, and $2\pi-4\solz>1$.
+\end{proof}
+
+\begin{lemma}[deformations at straight vertices]\label{lem:str-def}
+Let $\v\in\MM_s$ with all diagonals $>\stab$.
+\begin{enumerate}
+\item \emph{(Radial contraction of a straight vertex.)}  If $\v_i$ is straight and $\abs{\v_i}>2$,
+then both edges at $\v_i$ have length $2$.
+\item \emph{(Lateral motion.)}  Turning $\v_p$ about the axis $\R\v_{p-1}$ (fixed $\abs{\v_p}$ and
+$\abs{\v_p-\v_{p-1}}$) in the sense that shortens $\v_p\v_{p+1}$ decreases $\tau$ and stays in
+$\BB_s$, provided the edge $\v_p\v_{p+1}$ is standard and longer than $2$,
+$2\le\abs{\v_p-\v_{p-1}}\le\stab$, the determinants containing $\v_p$ other than $D_{p-1},D_{p+1}$
+are positive, and either $D_{p+1}>0$ or the angle at $\v_p$ is obtuse,
+$\abs{\v_p}^2\langle\v_{p-1},\v_{p+1}\rangle<\langle\v_p,\v_{p-1}\rangle\langle\v_p,\v_{p+1}\rangle$.
+Hence at $\v$ such an edge has length $2$.
+\item \emph{(Ear rotation, ``684''.)}  If $\abs{\v_q-\v_{q+1}}=\abs{\v_{q+1}-\v_{q+2}}=2$, turning the
+ear $\v_q,\v_{q+1}$ rigidly about the axis $\R\v_{q+2}$ (resp.\ the mirror image) in the sense that
+shortens the edge $\v_{q-1}\v_q$ decreases $\tau$, as long as the polygon stays in $\BB_s$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Replacing $\v_i$ by any $\mathbf y=\alpha'\v_{i-1}+\beta'\v_{i+1}$ ($\alpha',\beta'>0$) within the
+bounds of a vertex gives an element of $\BB_s$ (the determinants containing $\mathbf y$ are nonnegative
+combinations of those of $\v$) with $\tau$ changed by $(\rho(\abs{\mathbf y})-\rho(\abs{\v_i}))\pi$, by
+Lemma~\ref{lem:str-geo}(3).  The radial contraction $\mathbf y=(1-t)\v_i$ shortens both edges (as
+$\alpha+\beta>1$) and decreases $\tau$, so one edge is at its lower bound $2$.  Turning $\v_i$ in
+the plane $\R\v_{i-1}+\R\v_{i+1}$ at fixed norm keeps $\tau$, lengthens the edge towards one
+neighbour and shortens the other; if one edge is $2$ and the other $>2$, a small turn towards the
+longer edge gives a minimizer with both edges $>2$, to which the radial contraction applies.
+(Moving $\v_i$ orthogonally to $\v_i-\v_{i-1}$ in this plane decreases $\abs{\v_i}$ and
+$\abs{\v_i-\v_{i+1}}$, while $\abs{\v_i-\v_{i-1}}$ changes only to second order.)
+
+(2) Along the motion $\tau$ changes only through $\tau_{tri}$ of the triangle
+$\v_{p-1},\v_p,\v_{p+1}$, which increases with the edge $\v_p\v_{p+1}$ by \ID{4828966562} (the
+diagonal $\v_{p-1}\v_{p+1}$ is $\ge\stab>3$).  The positive determinants stay positive.  A straight
+$\v_{p-1}=\alpha\v_{p-2}+\beta\v_p$ becomes strictly convex automatically, since the derivative of
+$D_{p-1}$ is a positive multiple of $\det(\v_{p-2},\v_{p-1},\v_{p-1}\times\v_p)=
+\alpha\beta\abs{\v_{p-2}\times\v_p}^2>0$; a straight $\v_{p+1}=\gamma\v_p+\delta\v_{p+2}$ becomes
+strictly convex because the derivative of $D_{p+1}$ is a positive multiple of
+$\gamma(\langle\v_{p-1},\v_p\rangle\langle\v_p,\v_{p+2}\rangle-\abs{\v_p}^2\langle\v_{p-1},
+\v_{p+2}\rangle)$, which is positive by the obtuse angle at $\v_p$.  When a straight pair
+$\v_{p+1},\v_{p+2}$ (or $\v_{p-2},\v_{p-1}$) makes further determinants containing $\v_p$ vanish,
+their derivatives are positive multiples of the same quantity (resp.\ of
+$\abs{\v_{p-2}}^2\abs{\v_p}^2-\langle\v_{p-2},\v_p\rangle^2$).
+
+(3) The ear moves rigidly, so in the fan from $\v_{q+2}$ only $\tau_{tri}$ of the triangle
+$\v_{q+2},\v_q,\v_{q-1}$ changes, through the edge $\v_{q-1}\v_q$; it increases with that edge by
+\ID{6843920790}: the projected fixed edge and the projected diagonal from $\v_{q+2}$ lie in
+$[2.38,\sqrt{15.53}]$, the diagonal being $\le3.915$ by \ID{6459846571} (two consecutive edges $2$).
+\end{proof}
+
+\subsubsection*{Pentagons}
+
+\begin{lemma}[two non-adjacent straight vertices: geometry]\label{lem:str-5geo}
+Let $\v_0=\alpha\v_4+\beta\v_1$ and $\v_2=\gamma\v_1+\delta\v_3$ (coefficients $>0$), all norms in
+$[2,2\hz]$, and let the diagonals $\v_0\v_3$, $\v_2\v_4$ be $\ge\stab$.
+\begin{enumerate}
+\item If the four edges at $\v_0$ and $\v_2$ have length $2$, then $\abs{\v_0-\v_2}\le\abs{\v_3-\v_4}$.
+\item If $\abs{\v_0-\v_1}=\abs{\v_1-\v_2}=\abs{\v_3-\v_4}=\abs{\v_4-\v_0}=2$, then
+$\abs{\v_0-\v_2}^2\le7.7<\stab^2$.
+\item If $\abs{\v_1-\v_2}=\abs{\v_2-\v_3}=\abs{\v_3-\v_4}=\abs{\v_4-\v_0}=2$, $\abs{\v_0-\v_1}\le\stab$,
+and $\abs{\v_0}=2$ or $\abs{\v_0-\v_1}=2$, then $\abs{\v_0-\v_2}<\stab$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $r_i=\abs{\v_i}$, $g_{ij}=\langle\v_i,\v_j\rangle$.  Projecting along $\v_1$,
+\begin{equation}\label{eqn:str-W}
+r_1^2g_{02}=g_{01}g_{12}+\alpha\delta W,\qquad W=r_1^2g_{34}-g_{41}g_{13}.
+\end{equation}
+
+(1) Equality holds at all norms $2$ ($\v_0=\v_4+\v_1$, $\v_2=\v_1+\v_3$).  From
+$\abs{\v_0-\alpha\v_4}=\beta r_1$ and $\abs{\v_0-\beta\v_1}=\alpha r_4$ one gets
+$\beta^2r_1^2=r_0^2-\alpha(r_0^2+r_4^2-4)+\alpha^2r_4^2$ and the symmetric relation, which force
+$\alpha\le1$ and $\beta r_1^2\ge3$; likewise for $\gamma,\delta$.  With
+$\eta=(\v_4-\v_3)-(\v_0-\v_2)=(\gamma-\beta)\v_1+(1-\alpha)\v_4-(1-\delta)\v_3$,
+$\abs{\v_3-\v_4}^2-\abs{\v_0-\v_2}^2=2\langle\v_0-\v_2,\eta\rangle+\abs\eta^2
+\ge(\gamma-\beta)(r_0^2-r_2^2)+(1-\alpha)X+(1-\delta)Y$, where $X=2\langle\v_0-\v_2,\v_4\rangle\ge
+r_0^2-r_2^2+5.0601$ and $Y=-2\langle\v_0-\v_2,\v_3\rangle\ge r_2^2-r_0^2+5.0601$ by the
+diagonals.  The difference of the relations for $\gamma^2r_1^2$ and $\beta^2r_1^2$ gives
+$W'(\gamma-\beta)=(4+\alpha r_4^2-r_0^2)(1-\alpha)-(4+\delta r_3^2-r_2^2)(1-\delta)$ with
+$W'=r_1^2(\beta+\gamma)\ge6$; substituting, the right side times $W'$ is
+$(1-\alpha)[W'(r_0^2-r_2^2+5.0601)+(r_0^2-r_2^2)(4+\alpha r_4^2-r_0^2)]$ plus the mirror term plus
+nonnegative terms, and both brackets are $\ge1.33$ on the box.
+
+(2) $g_{34}\ge r_3r_4/2$; the straight vertex $\v_0$ with two edges $2$ has
+$\angle(\v_4,\v_1)\in[\pi/2,2\pi/3]$, so $-r_4r_1/2\le g_{41}\le0$; and $g_{13}\ge-r_1r_3$.  Hence
+$W\ge0$, so $r_1^2g_{02}\ge g_{01}g_{12}$ by \eqref{eqn:str-W}, and
+$\abs{\v_0-\v_2}^2\le r_0^2+r_2^2-(r_0^2+r_1^2-4)(r_1^2+r_2^2-4)/(2r_1^2)\le7.7$.
+
+(3) If $\abs{\v_0-\v_1}=2$, all edges are $2$, and as in (2) with $\v_0,\v_2$ exchanged the angle
+at $\v_1$ between the planes $(\v_1,\v_4)$ and $(\v_1,\v_3)$ is at most $\pi/2$ ($g_{41}\le0$ at the
+straight vertex $\v_0$, $g_{13}\ge-r_1r_3/2$ at $\v_2$), and the bound of (2) applies.  If
+$\abs{\v_0}=2$, the cosine $c$ of that angle satisfies $c\ge\sqrt{1/4-Q^2}\ge0.19(r_2^2-4)$ with
+$Q=1-r_2^2/8$, by the Cauchy--Schwarz inequality in the plane $\v_1^\perp$; then
+\eqref{eqn:str-W} with $\alpha\sqrt{r_4^2r_1^2-g_{41}^2}=\sqrt{r_0^2r_1^2-g_{01}^2}\ge1.5r_1$,
+$\delta\sqrt{r_1^2r_3^2-g_{13}^2}=\sqrt{r_1^2r_2^2-g_{12}^2}\ge0.72r_1r_2$ and
+$g_{01}\ge(r_1^2-5.0601)/2$ gives $\abs{\v_0-\v_2}<\stab$ (a polynomial inequality on the box).
+\end{proof}
+
+\begin{lemma}[straight vertices of 5M2]\label{lem:str-5}
+Let $\v\in\MM_s$ for $s=$ 5M2 have a straight vertex.  Then a slice of $\v$ along a diagonal of length
+$\stab$ gives elements of $\BB_t$ with $\tau^*(t,\cdot)<0$ for some $t\in\{$4M6, 4M7, 4M8, 3T1,
+3T4$\}$; that is, $\{5M2\}\Ra\{4M6,4M7,4M8,3T1,3T4\}$ for such minimizers.
+\end{lemma}
+
+\begin{proof}
+By a cyclic shift and the reflection $(\v_0,\v_1,\dots,\v_4)\mapsto(-\v_0,-\v_4,\dots,-\v_1)$ (which
+preserves $\BB_s$, $\tau$ and minimality) let $\v_0=\alpha\v_4+\beta\v_1$, $\alpha,\beta>0$.  Suppose
+$\tau(\v)<0.616$.
+
+\emph{A diagonal $\stab$.}  The diagonal $\v_4\v_1$ exceeds $\stab$ (Lemma~\ref{lem:str-geo}(2)).  If
+$\v_0\v_2$ (or, by the reflection, $\v_0\v_3$) or $\v_2\v_4$ has length $\stab$, the slice gives a
+triangle with an edge $\stab$ and two edges in $[2,\stab]$, at least one standard, whose middle
+vertex is not straight by Lemma~\ref{lem:str-geo}(2) ($\tau>0.11$ by 3T1 or 3T4), and a quadrilateral in $\BB_{4M6}\cup\BB_{4M7}\cup\BB_{4M8}$ (straight vertices
+allowed), with $\tau\ge0.513$ unless the corresponding $\MM_t\ne\emptyset$; then
+$\tau(\v)\ge0.623$.  If $\v_1\v_3$ has length $\stab$, use the reflection.  So let all diagonals
+exceed $\stab$.
+
+\emph{One straight vertex.}  Let $\v_1,\dots,\v_4$ be strictly convex.  By Lemma~\ref{lem:str-def}(2)
+(moving $\v_2$ or $\v_3$, which keeps $\v_0$ straight) the standard ones among the edges
+$\v_1\v_2,\v_2\v_3,\v_3\v_4$ have length $2$; if the distinguished edge is one of them, it has length
+$2$ by an ear rotation (Lemma~\ref{lem:str-def}(3); for $\v_2\v_3$ the ear $\v_1,\v_2$ turns about
+$\R\v_0$, which makes $\v_0$ strictly convex).  By Lemma~\ref{lem:str-def}(1), $\abs{\v_0}=2$ or both
+edges at $\v_0$ have length $2$.  Put $\mathbf S=\v_0$, $\mathbf A=\v_4$, $\mathbf B=\v_1$,
+$\mathbf C=\v_2$, $\mathbf D=\v_3$, and let $\u$ be the unit vector in the plane of
+$\0,\mathbf A,\mathbf B$ orthogonal to $\mathbf S$, pointing to $\mathbf B$.  If both edges at
+$\mathbf S$ are standard, the constraints $\abs{\mathbf B-\mathbf C}=\abs{\mathbf A-\mathbf D}=2$,
+$\abs{\mathbf S-\mathbf C},\abs{\mathbf S-\mathbf D}\ge\stab$ give $\langle\mathbf C,\u\rangle\ge1.03$
+and $\langle\mathbf D,\u\rangle\le-1.03$, so $\abs{\v_2-\v_3}\ge2.06$, contrary to
+$\abs{\v_2-\v_3}=2$.  Otherwise the distinguished edge is at $\v_0$, say $\v_0\v_1$ (reflection),
+longer than $2\hz$, and $\abs{\v_0}=2$.  If the angle at $\v_1$ between the planes $(\v_1,\v_4)$ and
+$(\v_1,\v_3)$ is obtuse, turn the ear $\v_4,\v_0$ rigidly about $\R\v_3$ in the sense that shortens
+$\v_0\v_1$: $\v_0$ becomes strictly convex (the derivative of $D_0$ is a positive multiple of
+$\langle\v_4,\v_1\rangle\langle\v_1,\v_3\rangle-\abs{\v_1}^2\langle\v_4,\v_3\rangle>0$), and $\tau$
+decreases by Lemma~\ref{lem:str-def}(3), contradicting minimality.  If that angle is at most
+$\pi/2$, then $\langle\mathbf S,\mathbf D\rangle>0$ when $\langle\mathbf S,\mathbf B\rangle<0$, hence
+$\abs{\mathbf D}^2>5.0601$ and the sharper bounds $\langle\mathbf D,\u\rangle\le-1.27$,
+$\langle\mathbf C,\u\rangle\ge0.74$ hold (and $\langle\mathbf C,\u\rangle\ge1$,
+$\langle\mathbf D,\u\rangle\le-1.03$ when $\langle\mathbf S,\mathbf B\rangle\ge0$); again
+$\abs{\v_2-\v_3}\ge2.01$.
+
+\emph{Two adjacent straight vertices}, $\v_0=\alpha\v_4+\beta\v_1$, $\v_1=\gamma\v_0+\delta\v_2$.  Then
+$\beta\delta\v_2=(1-\beta\gamma)\v_0-\alpha\v_4$, so $\det(\v_2,\v_3,\v_4)$ is
+$(1-\beta\gamma)/(\beta\delta)$ times $\det(\v_3,\v_4,\v_0)$.  If $\beta\gamma>1$, both vanish, $\v$ is
+planar and $\tau\ge1$ (Lemma~\ref{lem:str-geo}(4)).  If $\beta\gamma\le1$, then
+$(1-\beta\gamma)\v_1=\alpha\gamma\v_4+\delta\v_2$: the points $\v_4,\v_0,\v_1,\v_2$ lie on an arc of
+at most a half turn of a plane through $\0$, and $\v_3$ cannot reach $\v_4$ and $\v_2$ while staying
+$\stab$ away from $\v_1$.  Indeed, with $t=\abs{\v_3}^2$ and unit vectors $\hat\v_i$: if both edges
+at $\v_3$ are standard, $\langle\v_3,\hat\v_4\rangle,\langle\v_3,\hat\v_2\rangle\ge(t-2.3504)/4$, while
+$\langle\v_3,\hat\v_1\rangle\le(t-2.7097)/5.04$ and $c\,\hat\v_1=p\hat\v_4+q\hat\v_2$ with $c\ge0$,
+$p,q>0$, $c\le p+q$, a contradiction.  If the distinguished edge is $\v_3\v_4$ (the case $\v_2\v_3$ is
+its mirror image), then $\langle\v_3,\hat\v_4\rangle\ge L_4=(t-5.0601)/4$,
+$\langle\v_3,\hat\v_2\rangle\ge L_2=(t-2.3504)/4$, and $\hat\v_1=a\hat\v_4+b\hat\v_2$ with $a,b>0$;
+the angle $A=\angle(\v_4,\v_1)\ge2\theta_e$ (two edges $\ge2$ at the straight vertex $\v_0$, so
+$\cos A\le-0.06$) and $B=\angle(\v_1,\v_2)$ with $\cos B\in[0.2,0.6851]$ satisfy
+$\sin B\,(L_4-U\cos A)+\sin A\,(L_2-U\cos B)>0$ with $U=25(t-2.7097)/126$ (the expression increases
+with $t$; at $t=4$ it is checked on the arc of $(\cos A,\sin A)$ by concavity, with margin $0.055$),
+which gives $\langle\v_3,\hat\v_1\rangle>(t-2.7097)/5.04$, contrary to $\abs{\v_1-\v_3}\ge\stab$.
+
+\emph{Two non-adjacent straight vertices}, $\v_0=\alpha\v_4+\beta\v_1$, $\v_2=\gamma\v_1+\delta\v_3$,
+$\v_1,\v_3,\v_4$ strictly convex (more straight vertices give an adjacent pair).  The four standard
+edges have length $2$: a straight vertex of norm $>2$ has both edges $2$ by
+Lemma~\ref{lem:str-def}(1); otherwise Lemma~\ref{lem:str-def}(2) applies to $\v_1\v_2$ (moving $\v_1$
+about $\R\v_0$ when $\abs{\v_2}=2$; the angle at $\v_1$ is obtuse, since $\abs{\v_0}=2$ or
+$\abs{\v_0-\v_1}=2$ and
+$2x(y-5.0601)\le(x+y-4)(x-2.3504)$ on $[4,4\hz^2]^2$ for $x=\abs{\v_1}^2$, $y=\abs{\v_0}^2$), to
+$\v_3\v_4$ (moving $\v_3$ about $\R\v_2$), to $\v_4\v_0$ when $\abs{\v_3-\v_4}=2$ (moving $\v_4$ about
+$\R\v_3$), and to the remaining edges by the reflection about $\v_1$ ($\v_n\mapsto-\v_{2-n}$) and
+by turning a straight vertex in its plane.  Now, according to the distinguished edge: $\v_3\v_4$
+gives $\abs{\v_0-\v_2}\le\abs{\v_3-\v_4}\le\stab$ (Lemma~\ref{lem:str-5geo}(1)); $\v_2\v_3$ gives
+$\abs{\v_0-\v_2}<\stab$ (Lemma~\ref{lem:str-5geo}(2)); $\v_0\v_1$ gives $\abs{\v_0-\v_2}<\stab$
+(Lemma~\ref{lem:str-5geo}(3); $\abs{\v_0}=2$ or $\abs{\v_0-\v_1}=2$ by Lemma~\ref{lem:str-def}(1));
+$\v_1\v_2$ and $\v_4\v_0$ are the reflections of these.  Each contradicts the diagonals $>\stab$.
+\end{proof}
+
+\subsubsection*{Hexagons}
+
+\begin{lemma}[weakly convex hexagons]\label{lem:str-6geo}
+Let $\v\in\BB_s$ for $s=$ 6M.  Then $\det(\v_0,\v_2,\v_4)>0$ unless $\v$ is planar, and if
+$\det(\v_0,\v_2,\v_4)>0$, then $\tau(\v)=\tau(C)+\sum_{i=1,3,5}\tau(T_i)$ with
+$C=\{\0,\v_0,\v_2,\v_4\}$ and the outer simplices $T_i$ (apex $\v_i$, base $\v_{i-1}\v_{i+1}$), the
+flat ones evaluated with the dihedral angles $\pi,0,0$.
+\end{lemma}
+
+\begin{proof}
+If $\det(\v_0,\v_2,\v_4)<0$, the relations of convexity at $\v_0,\v_2,\v_4$ (Plücker's relation
+$\det(\mathbf a,\mathbf b,\mathbf d)\det(\mathbf a,\mathbf c,\mathbf e)=\det(\mathbf a,\mathbf
+b,\mathbf c)\det(\mathbf a,\mathbf d,\mathbf e)+\det(\mathbf a,\mathbf b,\mathbf e)\det(\mathbf
+a,\mathbf c,\mathbf d)$) make six determinants vanish, so $\v_0\parallel\v_3$, $\v_2\parallel\v_5$,
+$\v_4\parallel\v_1$ or all points lie in a plane.  If $\det(\v_0,\v_2,\v_4)=0$, write
+$\v_4=c\v_0+d\v_2$: mixed signs of $c,d$ give three consecutive straight vertices, which contradicts
+$\langle\mathbf A,\mathbf B\rangle<0$ of Lemma~\ref{lem:str-geo}(2) (two steps from a straight vertex
+exceed $\pi/2$), and $c,d<0$ gives the planar case.  For the slicing, the dihedral angle at $\v_0$
+(and at $\v_2,\v_4$) is the sum of the angles of the three triangles at $\v_0$: the dihedral angles
+add when the three determinants involved are $\ge0$ and the angle to be split is positive, which
+$\det(\v_0,\v_2,\v_4)>0$ guarantees.
+\end{proof}
+
+\begin{lemma}[6T1 for weakly convex hexagons]\label{lem:6T1w}
+$\tau(\v)\ge0.712$ for every hexagon $\v$ with all edges $2$ and all diagonals $\ge\stab$ whose
+determinants $\det(\v_n,\v_{n+1},\v_m)$ are $\ge0$ (straight vertices allowed).
+\end{lemma}
+
+\begin{proof}
+If $\v$ is planar, $\tau\ge1$ (Lemma~\ref{lem:str-geo}(4)).  Otherwise slice as in
+Lemma~\ref{lem:str-6geo}.  A non-flat outer simplex is in one of the regimes of the proof of
+Lemma~\ref{lem:6T1}.  A flat outer simplex $T$ (straight apex of norm $z$) has
+$\tau(T)=(\rho(z)-1)\pi-\solz=\phi(z)$; its value $D_0$ of $\Delta$ at apex norm $2$ satisfies
+$D_0\ge0$ by the identity of step (c) of Lemma~\ref{lem:6T1}, since $\Delta=0$ at $z$; if $D_0>0$,
+$z$ is the larger root of $\Delta=0$ and $\Delta\le0$ at $2\hz$ ($\Delta$ is a concave quadratic
+function of $z^2$; regime $0$), and if $D_0=0$, then $\tau(T)=\phi(z)\ge\phi(2)=-\solz$ (regime $4$).  Every outer simplex has $\tau\ge-\solz$ (the angle sum of a spherical triangle is
+$\ge\pi$), so $\sigma(C)<0.712+4\solz<\pi$ and $\mathcal A(C)>0$, and the $35$ inequalities
+\ID{7550003505 a b c} conclude as in Lemma~\ref{lem:6T1}.
+\end{proof}
+
+\begin{lemma}[straight vertices of hexagons]\label{lem:str-6}
+Let $\v\in\MM_s$ for $s=$ 6M have a straight vertex.  Then $\{6M\}\Ra\{5M2,4M6,3T1\}$, or
+$\tau(\v)\ge0.712$.
+\end{lemma}
+
+\begin{proof}
+\emph{Case I: a diagonal $\stab$.}  If $\abs{\v_0-\v_2}=\stab$, then
+$\tau(\v)=\tau(T)+\tau(\v_0,\v_2,\v_3,\v_4,\v_5)$ with the triangle $T$ of $\v_0,\v_1,\v_2$
+($\v_1$ is not straight by Lemma~\ref{lem:str-geo}(2)) and a pentagon of $\BB_{5M2}$
+($\det(\v_0,\v_2,\v_4)\ge0$ by Lemma~\ref{lem:str-6geo}); so $\tau\ge0.11+0.616$ unless
+$\MM_{3T1}\ne\emptyset$ or $\MM_{5M2}\ne\emptyset$.  If $\abs{\v_0-\v_3}=\stab$, the two halves lie in
+$\BB_{4M6}$ and $\tau\ge2\cdot0.513$ unless $\MM_{4M6}\ne\emptyset$.
+
+\emph{Case II: all diagonals $>\stab$.}  If $\v$ is planar, $\tau\ge1$.  Otherwise three consecutive
+straight vertices are impossible (Lemma~\ref{lem:str-6geo}), and a vanishing non-corner determinant
+$\det(\v_n,\v_{n+1},\v_{n+3})$ (resp.\ $\det(\v_n,\v_{n+1},\v_{n+4})$) forces the straight pair
+$\v_{n+1},\v_{n+2}$ (resp.\ $\v_{n-1},\v_n$), by the argument of Lemma~\ref{lem:str-geo}(1).  We
+show that all edges have length $2$; then Lemma~\ref{lem:6T1w} gives $\tau\ge0.712$.  An edge
+between two non-straight vertices has length $2$ by Lemma~\ref{lem:str-def}(2) (with the variant for
+straight pairs).  A straight vertex of norm $>2$ has both edges $2$ (Lemma~\ref{lem:str-def}(1)).
+Let $\v_1$ be straight with $\abs{\v_1}=2$.  For a neighbour $\mathbf B$ of $\v_1$ whose other edge
+$\mathbf B\mathbf C$ has length $2$, the angle at $\mathbf B$ is obtuse,
+$\abs{\mathbf B}^2\langle\mathbf C,\v_1\rangle<\langle\mathbf B,\mathbf C\rangle\langle\mathbf
+B,\v_1\rangle$, because $\abs{\v_1-\mathbf C}\ge\stab$ (margin $0.15/4$); so an edge from a
+non-straight vertex to $\v_1$ has length $2$ by Lemma~\ref{lem:str-def}(2).  If $\v_0$ is not
+straight, then $\abs{\v_0-\v_1}=2$, and $\abs{\v_1-\v_2}>2$ would allow a turn of $\v_1$ in its plane
+towards $\v_2$ to a minimizer with $\abs{\v_0-\v_1}>2$, contradicting what was just shown; so both
+edges at $\v_1$ are $2$.  If $\v_0$ is straight too ($\v_5$ is not), then $\abs{\v_0-\v_1}=2$ by
+the previous case at $\v_0$, and a turn of $\v_1$ towards $\v_2$ (which keeps $\v_0$ straight)
+contradicts that case unless $\abs{\v_1-\v_2}=2$.
+\end{proof}
+
+\subsubsection*{Quadrilaterals}
+
+\begin{lemma}[G]\label{lem:qG}
+Let $\x_0,\dots,\x_3$ have norms in $[2,2\hz]$, $\x_2=a\x_1+b\x_3$ with $a,b\ge0$,
+$\abs{\x_0-\x_1}\le\stab$, $\abs{\x_1-\x_2}\ge2$ and $\abs{\x_3-\x_0}=2$.  Then
+$\abs{\x_0-\x_2}<\stab$.
+\end{lemma}
+
+\begin{proof}
+With the unit vectors, $\hat\x_2=\lambda\hat\x_1+\mu\hat\x_3$ ($\lambda,\mu\ge0$), $\gamma=\langle
+\hat\x_1,\hat\x_2\rangle\le0.6852$ (from $\abs{\x_1-\x_2}\ge2$) and $c=\langle\hat\x_1,\hat\x_3\rangle$:
+$\mu^2(1-c^2)=1-\gamma^2$, so $\mu\ge0.7266$, and $\lambda=\gamma-\mu c\le0.6852+\mu$.  With
+$N=\abs{\x_0}^2$ and $X_i=\langle\x_0,\hat\x_i\rangle$: $X_1\ge(N-5.0601)/4$ and $X_3\ge N/4$, while
+$\abs{\x_0-\x_2}\ge\stab$ would give $\lambda X_1+\mu X_3=X_2\le(N-2.7097)/5.04$; these are
+incompatible.
+\end{proof}
+
+\begin{lemma}[straight vertices of 4M6, 4M7, 4M8]\label{lem:str-4}
+Let $\v\in\MM_s$ for $s\in\{$4M6, 4M7, 4M8$\}$ have a straight vertex and both diagonals $>\stab$.
+Then $\{s\}\Ra\{4M6,4T5,3T1,3T3,3T4\}$.
+\end{lemma}
+
+\begin{proof}
+Two opposite vertices are not both straight: otherwise all points lie in a plane through $\0$, both
+lie in the cone of the other two (Lemma~\ref{lem:str-geo}(1)) on the same side, and
+$\abs{\v_1-\v_3}\ge\stab$ fails by the rhombus argument.  Let $\v_3=\alpha\v_2+\beta\v_0$ be straight
+and $\v_1$ not, with the edge $\v_1\v_2$ standard; by a cyclic shift and the reflection
+$\v\mapsto(-\v_1,-\v_0,-\v_3,-\v_2)$ every straight vertex can be brought into this position, except
+in 4M7 the vertex between the two standard edges, treated at the end.  If $\abs{\v_1-\v_3}=\stab$, the slice along $\v_1\v_3$ gives two
+triangles of 3T1, 3T3, 3T4 (4M7: $3T1+3T3$; 4M8: two 3T4) or, for 4M6, the system 4T5.  If
+$\abs{\v_1-\v_2}=2$, Lemma~\ref{lem:qG} ($\x_0,\x_1,\x_2,\x_3=\v_1,\v_0,\v_3,\v_2$) gives
+$\abs{\v_1-\v_3}<\stab$, a contradiction.  Otherwise the lateral motion of $\v_1$ about $\R\v_0$,
+which keeps $\v_3$ straight, decreases $\tau$ (\ID{4828966562}), contradicting minimality.  For 4M7
+with the straight vertex $\v_2$ between the two standard edges ($\v_0$ is then not straight): a
+diagonal $\stab$ gives two triangles 3T4; otherwise the lateral motions of $\v_0$ about $\R\v_3$ and
+about $\R\v_1$, which keep $\v_2$ straight, make both long edges $2\hz$ or $\stab$ and not both $\stab$
+(\ID{1834976363}, \ID{6843920790}), and an edge $2\hz$ puts $\v$ into $\BB_{4M6}$ with
+$\tau^*(4M6,\v)<0$.
+\end{proof}

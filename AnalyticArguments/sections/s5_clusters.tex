@@ -257,12 +257,35 @@ quarter is cancelled by the $3$-cell at that leaf (\ref{q:quqy}); different quar
 $3$-cells, and by~\ref{q:cell3} all other contributions are $\ge0$, so $\Gamma>0$.  Hence some
 quarter $Q$ with $g_Q<0$ has $4$-cells on both sides.  Since every $4$-cell has $\alpha<2.8$
 and $2(2.8)<2\pi$, there are $k\ge3$ $4$-cells.  If $k\ge5$, then by~\ref{q:ztg4},
-\ref{q:cell3} and $0.008>b_5$, $\Gamma>k a_5+2\pi b_5\ge5a_5+2\pi b_5>0$.  If $k\in\{3,4\}$ and the
-$4$-cells do not form one block of consecutive wedges, then $k=4$ in blocks of $3$ and $1$, there
-are two $23$-cells, each with $\alpha>0.606$ (\ref{q:c4}), and
-$\Gamma>2(0.606)(0.008)+4a_5+(2\pi-1.212)b_5>0.0077$.  Thus the configuration is one of
-$C_{3,3},C_{4,4},C_{4,3},C_{5,4}$, where $C_{n,k}$ has $n$ leaves, $k$ consecutive $4$-cells and
-$n-k\le1$ $23$-cells.
+\ref{q:cell3} and $0.008>b_5$, $\Gamma>k a_5+2\pi b_5\ge5a_5+2\pi b_5>0$.  More precisely, by~\ref{q:ztg4},
+\ref{q:cell3} and~\ref{q:c4} ($g>a_5+b_5\alpha$ for $4$-cells, $g\ge0.008\alpha$ and $\alpha>0.606$
+for $23$-cells, $\sum\alpha=2\pi$),
+\[
+\Gamma>k a_5+2\pi b_5+(0.008-b_5)\,0.606\,d,
+\]
+where $d$ is the number of $23$-cells; this is positive if $k=4$ and $d\ge2$ (it exceeds $0.0077$),
+and if $k=3$ and $d\ge4$.  The quarter $Q$ and its two neighbours are consecutive $4$-cells, so for
+$k=3$ the $4$-cells form one block, and for $k=4$ they form one block or blocks of $3$ and $1$ (then
+$d\ge2$).  Thus the configuration is one of $C_{3,3},C_{4,3},C_{5,3},C_{6,3},C_{4,4},C_{5,4}$, where
+$C_{n,k}$ has $n$ leaves, $k$ consecutive $4$-cells and $n-k$ $23$-cells.  (The configurations
+$C_{5,3}$ and $C_{6,3}$, which this estimate does not exclude, were found missing in the formal
+verification; they are treated next.)
+
+\emph{$C_{5,3}$ and $C_{6,3}$} (cells $A|Q|C$ followed by two or three $23$-cells).  If the neighbour
+$A$ of $Q$ is a non-quarter, it has the small leaf it shares with $Q$; if its other leaf $\ell$ is not
+small, $g_A>\varepsilon$ (\ref{q:qx}), and otherwise $g_A+g_3(\ell)>\varepsilon$ (\ref{q:quqy}).
+Either way $A$ cancels $Q$ (\ref{q:qu}), while $C$ together with $g_3$ at its leaf next to a
+$23$-cell contributes $\ge0$ (\ref{q:quqy}, \ref{q:qx}) and the $23$-cells cover their $g_3$
+(\ref{q:cell3}); so $\Gamma>0$.  Hence $A$ and $C$ are quarters, and their leaves are small.  If the
+leaf of $A$ (or $C$) next to a $23$-cell has type $\eta^+$, then $g_A>\varepsilon$ (\ref{q:fhbv2})
+cancels $Q$; so these two leaves are small of type $\eta^-$.  Now the three $4$-cells have
+$g>a_5+b_5\alpha$ (\ref{q:ztg4}), a $23$-cell next to $A$ or $C$ with $\alpha\le1.074$ has
+$g>a_5+b_5\alpha$ (\ref{q:pem}), and every $23$-cell has $g\ge0.008\alpha$ and $\alpha>0.606$.
+Summing with $\sum\alpha=2\pi$: if both $23$-cells next to $A$ and $C$ have $\alpha\le1.074$,
+$\Gamma>5a_5+2\pi b_5>0$ (for $C_{6,3}$ plus $(0.008-b_5)0.606$ from the middle $23$-cell); if one of
+them has $\alpha>1.074$, $\Gamma>4a_5+2\pi b_5+(0.008-b_5)1.074>0.0004$; if both,
+$\Gamma>3a_5+2\pi b_5+(0.008-b_5)2.148>0.0009$.  The other configurations are treated in Steps
+2--6.
 
 \emph{Step 2: all leaves are small.}  Let $\ell$ be a non-small leaf; it is $\eta^+$
 (\ref{q:jsp}) and no quarter has $\ell$ as a leaf.  A non-quarter with exactly one small leaf
